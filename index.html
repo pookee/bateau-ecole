@@ -9442,7 +9442,7 @@ function accueil(){
       if(go==="escale-noel-demo"){NoelVoyageUI.essaiEscale();}
       else if(go==="kraken-demo"){KrakenMer.reset();S.seance=null;if(Math.max(...S.escalesVues)>=ESCALES.length-1){S.escalesVues=[0];S.milles=0;}delete S.kraken;Kraken.debut(S);S.reglages.kraken=true;S.reglages.nbQ=3;S.krakenEssai=true;rituel("matin");}
       else if(go==="reprendre-kraken")rituel(S.seance.mode,true);
-      else if(go==="matin") rituel("matin"); else if(go==="tempete") rituel("tempete");
+      else if(go==="matin"){delete S.krakenEssai;rituel("matin");} else if(go==="tempete") rituel("tempete");
       else if(go==="noel"){accueil();NoelUI.essais();}
       else if(go==="reprendre-vendredi"){ if(S.rythme?.arrivee) verifArrivee(); else rituel(S.seance?.mode||"tempete",true); }
       else if(go==="tresor"||go==="tresor-complet"){
@@ -9517,6 +9517,11 @@ async function demoFlotte(){
 }
 
 /* ---------- choix des questions ---------- */
+function questionsRituelDemo(){
+  // Toujours les cinq questions choisies, dans cet ordre, même si la banque
+  // de la classe a été adaptée ou certaines notions décochées.
+  return [0,623,235,228,831].map(questionDefaut);
+}
 function choisirQuestions(n){
   const pool = S.questions.filter(q=>questionActive(q) && q.c.length>=2 && q.q.trim());
   const now = Date.now();
@@ -9775,6 +9780,8 @@ let orageForce = 100;
 function majOrage(){ const j=$("#o-j"), p=$("#o-pct"); if(j) j.style.width=Math.max(0,orageForce)+"%"; if(p) p.textContent=Math.max(0,Math.round(orageForce))+" %"; }
 async function rituel(mode, reprise=false){
   if (enJeu) return;
+  // Garder le choix du rituel, même si Noël le transforme ensuite en tempête.
+  const demoRituel=DEMO && mode==="matin" && !S.krakenEssai;
   if(!reprise && !S.seance?.noelVoyage && window.Noel?.choix()==="off" && S.kraken?.noelVoyage){Kraken.retourNoel(S);sauve();}
   Kraken.normalise(S);
   const nouvelEssaiVendredi=DEMO && mode==="tempete" && !reprise;
@@ -9810,7 +9817,7 @@ async function rituel(mode, reprise=false){
   if(preparee) mode=preparee.mode;
   Son.init(); Son.mer(true);
   const n = mode==="tempete" ? S.reglages.stormQ : mode==="tresor" ? (DEMO&&S.ileDemoCourte?3:12) : S.reglages.nbQ;
-  const qs = reprise ? S.seance.qs : preparee ? preparee.questions : choisirQuestions(n);
+  const qs = reprise ? S.seance.qs : preparee ? preparee.questions : demoRituel ? questionsRituelDemo() : choisirQuestions(n);
   if (!qs.length){ toast("Aucune question sélectionnée : coche des questions dans Réglages › Questions."); enJeu=false; return accueil(); }
   const p = position(S.milles);
   const escaleDemo=DEMO && !NoelVoyage.actif() && (mode==="tempete"||mode==="tresor") ? (reprise ? S.seance.escaleDemo : mode==="tresor" ? ESCALES.findIndex(e=>e.v==="Lisbonne") : nbEscales()<ESCALES.length-1 ? nbEscales()+1 : 1) : null;
