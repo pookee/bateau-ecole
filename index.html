@@ -1136,12 +1136,12 @@ img{max-width:100%}
 .noel-voyage-a-tamponner>b{margin-top:12px;padding:10px 15px;border-radius:30px;background:#a53742;color:#fff8df;font-size:1rem}
 .noel-voyage-a-tamponner:hover{background:#ffedc2}
 .noel-voyage-album figure{min-width:0;margin:0;padding:16px 12px;border:1px solid #b9cbb5;border-radius:15px;background:#f0f5e8;text-align:center}
-.noel-voyage-animal{display:block;width:100%;max-width:260px;max-height:220px;margin:0 auto}
+.noel-voyage-animal{display:block;width:100%;max-width:260px;height:220px;object-fit:contain;margin:0 auto}
 .noel-voyage-album figcaption strong{display:block;margin-top:10px;font:800 1.1rem/1.25 var(--display)}
 .noel-voyage-album figcaption>span{display:block;margin-top:6px;color:#6b755f;font-size:.9rem}
 .noel-voyage-mystere{display:grid;place-items:center;height:150px;color:#a6b69b;font:800 4rem var(--display)}
 .noel-voyage-decouverte{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:center;margin:24px 0}
-.noel-voyage-illustration{display:block;width:100%;border:5px solid #fff0cb;border-radius:16px;box-shadow:0 4px 0 #c6a56733}
+.noel-voyage-illustration{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#e4efee;border:5px solid #fff0cb;border-radius:16px;box-shadow:0 4px 0 #c6a56733}
 .noel-ui .noel-voyage-decouverte>p{font-size:1.3rem;line-height:1.6}
 .noel-voyage-culture{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .noel-voyage-culture>section{min-width:0;padding:18px;border:1px solid #d9be86;border-radius:14px;background:#fbf0d7}
@@ -1152,7 +1152,7 @@ img{max-width:100%}
 .noel-voyage-message{color:#984230;font-weight:700}
 .noel-voyage-invitation{text-align:center}
 .noel-voyage-animal-decouvert{text-align:center;max-width:700px;margin:25px auto}
-.noel-voyage-animal-decouvert .noel-voyage-animal{max-width:320px;max-height:280px}
+.noel-voyage-animal-decouvert .noel-voyage-animal{max-width:320px;height:280px}
 .noel-voyage-retour{text-align:center;max-width:750px;margin:auto}
 .noel-voyage-retour>img{width:120px;height:155px;object-fit:contain}
 .noel-voyage-retour>p{font-size:1.3rem;line-height:1.65}
@@ -7624,7 +7624,28 @@ const PORTS = {
 
 const Ports = (() => {
   const images = new Map(), vues = new Map();
+  function vueNoel(ville){
+    if(!window.NoelVoyage?.actif())return null;
+    const escale=window.NoelDonnees?.escales.find(e=>e.ville===ville);
+    if(!escale)return null;
+    const cle="noel:"+escale.id;
+    if(!vues.has(cle)){
+      // Une même côte accompagne l'arrivée puis le départ suivant. Le cadrage
+      // provisoire réserve sa place sans afficher l'île de sable en attendant.
+      const v={noel:true,repere:escale.nom,zone:[0,0,3,2],image:null};
+      const chemin=window.NoelImages?.src(escale.image);
+      if(chemin){
+        const im=new Image();im.decoding="async";
+        im.onload=()=>{v.zone=[0,0,im.naturalWidth,im.naturalHeight];};
+        im.onerror=()=>window.NoelImages?.indisponible(escale.image);
+        v.image=im;im.src=chemin;
+      }
+      vues.set(cle,v);
+    }
+    return vues.get(cle);
+  }
   function vue(ville){
+    const noel=vueNoel(ville);if(noel)return noel;
     if(vues.has(ville)) return vues.get(ville);
     const p=PORTS[ville];
     if(!p) return null;
@@ -8105,10 +8126,10 @@ window.Navires = (() => {
   return {liste,niveau,image,imageDessus:(n,id)=>image(n,id,true),apercu:image,accessoires,actualise,verifie};
 })();
 
-window.NOEL_IMAGES=["noel-case-01.webp", "noel-case-02.webp", "noel-case-03.webp", "noel-case-04.webp", "noel-case-05.webp", "noel-case-06.webp", "noel-case-07.webp", "noel-case-08.webp", "noel-case-09.webp", "noel-case-10.webp", "noel-case-11.webp", "noel-courrier.webp", "noel-fond-calendrier.webp", "noel-porte-fermee.webp", "noel-porte-ouverte.webp"];
+window.NOEL_IMAGES=["noel-animal-ours-polaire.webp", "noel-animal-renard-polaire.webp", "noel-animal-renne.webp", "noel-case-01.webp", "noel-case-02.webp", "noel-case-03.webp", "noel-case-04.webp", "noel-case-05.webp", "noel-case-06.webp", "noel-case-07.webp", "noel-case-08.webp", "noel-case-09.webp", "noel-case-10.webp", "noel-case-11.webp", "noel-courrier.webp", "noel-fond-calendrier.webp", "noel-islande.webp", "noel-laponie.webp", "noel-pole-nord.webp", "noel-porte-fermee.webp", "noel-porte-ouverte.webp"];
 /* Les images de Noël sont facultatives : le build annonce uniquement les fichiers présents. */
 window.NoelImages = (() => {
-  const objets = ["bateau","perroquet-salut","perroquet-bravo","perroquet-tempete","bouteille","courrier","porte-fermee","porte-ouverte","fond-calendrier","islande","laponie","pole-nord","timbre","tampon","coffre-ferme","coffre-ouvert"];
+  const objets = ["bateau","perroquet-salut","perroquet-bravo","perroquet-tempete","bouteille","courrier","porte-fermee","porte-ouverte","fond-calendrier","islande","laponie","pole-nord","animal-renard-polaire","animal-renne","animal-ours-polaire","timbre","tampon","coffre-ferme","coffre-ouvert"];
   const noms = new Set([...objets.map(n=>"noel-"+n),...Array.from({length:11},(_,i)=>"noel-case-"+String(i+1).padStart(2,"0"))]);
   const disponibles = new Set((window.NOEL_IMAGES||[]).filter(n=>typeof n==="string"));
   const echecs = new Set();
@@ -9179,8 +9200,8 @@ const Mer = (() => {
     const p=Ports.vue(ville);
     if(!p){ return sprite(secours,x,y,w,"bas",1,0,Themes.get().scene.portTint) || w*.55; }
     const [sx,sy,sw,sh]=p.zone, h=w*sh/sw;
-    if(pret(p.image)) g.drawImage(nuit(p.image,Themes.get().scene.portTint),sx,sy,sw,sh,x-w/2,y-h,w,h);
-    else sprite(secours,x,y,w,"bas",1,0,Themes.get().scene.portTint);
+    if(pret(p.image)) g.drawImage(nuit(p.image,p.noel?null:Themes.get().scene.portTint),sx,sy,sw,sh,x-w/2,y-h,w,h);
+    else if(!p.noel) sprite(secours,x,y,w,"bas",1,0,Themes.get().scene.portTint);
     return h;
   }
   function bande(im,y,h,decal,fond){
@@ -11220,6 +11241,7 @@ window.NoelDonnees = {
         "lat": 64.1466
       },
       "image": "noel-islande",
+      "imageAnimal": "noel-animal-renard-polaire",
       "texte": "Escale à Reykjavik, la capitale de l'Islande, une île tout près du cercle polaire. Volcans, glaciers et sources d'eau chaude : c'est le pays du feu et de la glace. Les nuits d'hiver, on peut y voir des aurores boréales danser dans le ciel.",
       "bonjour": "Góðan daginn (se dit « gôzann daïnn »)",
       "animal": "le renard polaire, le seul mammifère terrestre qui vivait en Islande avant l'arrivée des hommes.",
@@ -11240,6 +11262,7 @@ window.NoelDonnees = {
         "lat": 65.7364
       },
       "image": "noel-laponie",
+      "imageAnimal": "noel-animal-renne",
       "texte": "Le bateau accoste à Kemi, en Finlande, tout au nord de la mer Baltique. L'équipage file ensuite en traîneau à rennes jusqu'à Rovaniemi, sur le cercle polaire : c'est la Laponie !",
       "bonjour": "Hyvää päivää (se dit « hu-vaa païvaa »)",
       "animal": "le renne",
@@ -11260,6 +11283,7 @@ window.NoelDonnees = {
         "lat": 90
       },
       "image": "noel-pole-nord",
+      "imageAnimal": "noel-animal-ours-polaire",
       "texte": "Terre en vue… ou plutôt glace en vue ! Le bateau s'arrête au bord de la banquise. Au loin, on aperçoit les lumières de l'atelier du Père Noël.",
       "bonjour": "Joyeux Noël !",
       "animal": "l'ours polaire",
@@ -11866,10 +11890,8 @@ window.NoelVoyageUI = (() => {
     observe.observe(document.body,{childList:true,subtree:true});window.addEventListener("noel-voyage-change",rend);rend();
     return p;
   }
-  function animalSVG(e){
-    const renne=e.id==="laponie", renard=e.id==="islande";
-    const oreilles=renne?'<path d="M63 61L48 35L32 24M48 35L53 14M137 61L152 35L168 24M152 35L147 14" fill="none" stroke="#805139" stroke-width="8" stroke-linecap="round"/><path d="M63 70Q30 46 36 78L68 93M137 70Q170 46 164 78L132 93" fill="#bb8b62"/>':renard?'<path d="M50 77L40 23Q68 28 80 61M120 61Q132 28 160 23L150 77" fill="#f7faf1"/><path d="M52 56L48 37L67 56M133 56L152 37L148 56" fill="#c6d6d5"/>':'<circle cx="58" cy="61" r="22" fill="#fafaf1"/><circle cx="142" cy="61" r="22" fill="#fafaf1"/><circle cx="58" cy="61" r="10" fill="#cbdcdb"/><circle cx="142" cy="61" r="10" fill="#cbdcdb"/>';
-    return `<svg class="noel-voyage-animal" viewBox="0 0 200 170" role="img" aria-label="${ech(e.animal)}"><ellipse cx="100" cy="101" rx="88" ry="65" fill="#deeee5"/><g stroke="#46636a" stroke-width="2.5" stroke-linejoin="round">${oreilles}<path d="M49 73Q62 44 100 48Q138 44 151 73Q168 127 100 153Q32 127 49 73Z" fill="${renne?"#bf956d":"#fffdf3"}"/><path d="M66 110Q100 88 134 110Q132 140 100 145Q68 140 66 110Z" fill="${renne?"#ead4ad":"#e2eeea"}" stroke="none"/><ellipse cx="75" cy="92" rx="5" ry="7" fill="#233f49" stroke="none"/><ellipse cx="125" cy="92" rx="5" ry="7" fill="#233f49" stroke="none"/><path d="M87 116Q100 106 113 116Q109 129 100 129Q91 129 87 116Z" fill="#34515a"/><path d="M100 129V135M90 135Q100 141 110 135" fill="none" stroke-linecap="round"/></g></svg>`;
+  function animalHTML(e){
+    return window.NoelImages?.html(e.imageAnimal,e.animal,"noel-voyage-animal") || "";
   }
   function visibles(){return modele()&&(modele().actif()||Object.keys(etat().escales||{}).length);}
   function htmlPasseport(){
@@ -11878,7 +11900,7 @@ window.NoelVoyageUI = (() => {
   }
   function htmlAnimaux(){
     if(!visibles())return "";
-    return `<section class="noel-ui noel-voyage-souvenirs noel-voyage-animaux"><h3>Les animaux du Grand Nord</h3><div class="noel-voyage-album">${escales().map(e=>{const ok=acquis(e).tamponLe||acquis(e).termineeLe;return `<figure>${ok?animalSVG(e):'<span class="noel-voyage-mystere" aria-hidden="true">?</span>'}<figcaption><strong>${ok?ech(e.animal):"À découvrir"}</strong><span>${ech(e.nom)}</span></figcaption></figure>`;}).join("")}</div></section>`;
+    return `<section class="noel-ui noel-voyage-souvenirs noel-voyage-animaux"><h3>Les animaux du Grand Nord</h3><div class="noel-voyage-album">${escales().map(e=>{const ok=acquis(e).tamponLe||acquis(e).termineeLe;return `<figure>${ok?animalHTML(e):'<span class="noel-voyage-mystere" aria-hidden="true">?</span>'}<figcaption><strong>${ok?ech(e.animal):"À découvrir"}</strong><span>${ech(e.nom)}</span></figcaption></figure>`;}).join("")}</div></section>`;
   }
   async function sonsDisponibles(e){
     const resultat={};
@@ -11919,7 +11941,7 @@ window.NoelVoyageUI = (() => {
     let vue=acquis(e).tamponLe?"animal":"carte";
     while(gen()===generation){
       const entete=`<header><span class="noel-surtitre">Escale de Noël · ${ech(dateTexte(e.date))}</span><h2>${ech(e.nom)}</h2></header>`;
-      const html=vue==="carte"?`<section class="noel-voyage-escale" data-noel-escale="${ech(e.id)}">${carteHTML()}<footer class="noel-actions">${bouton("decouvrir","Découvrir l’escale",true)}${bouton("annuler","Retour à l’accueil")}</footer></section>`:vue==="decouverte"?decouverteHTML(e,sons):vue==="passeport"?`<section class="noel-voyage-escale" data-noel-escale="${ech(e.id)}">${entete}<p class="noel-voyage-invitation">Un nouveau souvenir dans notre passeport.</p><button class="noel-voyage-tampon noel-voyage-a-tamponner prim" data-go="noel-voyage-tamponner" data-noel-voyage-action="tamponner" data-noel-tampon="${ech(e.id)}"><strong>${ech(lieu(e))}</strong><span>${ech(dateTexte(e.date))}</span><b>Toucher pour tamponner</b></button><footer class="noel-actions">${bouton("annuler","Retour à l’accueil")}</footer></section>`:`<section class="noel-voyage-escale" data-noel-escale="${ech(e.id)}">${entete}<div class="noel-voyage-animal-decouvert">${animalSVG(e)}<h3>${ech(e.animal)}</h3><p>Dans notre album des animaux.</p></div><footer class="noel-actions">${bouton("continuer","Continuer",true)}${bouton("annuler","Retour à l’accueil")}</footer></section>`;
+      const html=vue==="carte"?`<section class="noel-voyage-escale" data-noel-escale="${ech(e.id)}">${carteHTML()}<footer class="noel-actions">${bouton("decouvrir","Découvrir l’escale",true)}${bouton("annuler","Retour à l’accueil")}</footer></section>`:vue==="decouverte"?decouverteHTML(e,sons):vue==="passeport"?`<section class="noel-voyage-escale" data-noel-escale="${ech(e.id)}">${entete}<p class="noel-voyage-invitation">Un nouveau souvenir dans notre passeport.</p><button class="noel-voyage-tampon noel-voyage-a-tamponner prim" data-go="noel-voyage-tamponner" data-noel-voyage-action="tamponner" data-noel-tampon="${ech(e.id)}"><strong>${ech(lieu(e))}</strong><span>${ech(dateTexte(e.date))}</span><b>Toucher pour tamponner</b></button><footer class="noel-actions">${bouton("annuler","Retour à l’accueil")}</footer></section>`:`<section class="noel-voyage-escale" data-noel-escale="${ech(e.id)}">${entete}<div class="noel-voyage-animal-decouvert">${animalHTML(e)}<h3>${ech(e.animal)}</h3><p>Dans notre album des animaux.</p></div><footer class="noel-actions">${bouton("continuer","Continuer",true)}${bouton("annuler","Retour à l’accueil")}</footer></section>`;
       const action=await attend(cible,html,sons);if(action==="annuler"||gen()!==generation)return false;
       if(action==="decouvrir")vue="decouverte";
       else if(action==="passeport")vue="passeport";
