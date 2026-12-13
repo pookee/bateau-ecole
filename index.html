@@ -503,6 +503,36 @@ input[type=text],input[type=number],textarea,select{border-color:var(--theme-bor
   body:not(.rituel-en-cours) #scr-tbi .layer>.rappel{width:min(760px,calc(100% / 1.25))}
 }
 
+/* L'accueil du voyage laisse toute la hauteur du tableau au navire.
+   Les rappels éventuels défilent avec les commandes, jamais avec le bateau. */
+.menu-voyage{display:contents}
+.vue-bateau{display:flex;align-items:flex-end;justify-content:center;padding:0;background:transparent;color:var(--nuit)}
+.vue-bateau span{display:inline-flex;align-items:center;gap:.55em;background:var(--papier);border:2px solid var(--sable);box-shadow:0 4px 0 #04142345;border-radius:99px;padding:.43em 1em;font:800 clamp(1.05rem,1.55vw,1.55rem)/1.15 var(--display)}
+.vue-bateau svg{width:1.25em;height:1.25em}
+.vue-bateau:hover span,.vue-bateau:focus-visible span{background:var(--soleil)}
+@media(min-width:900px) and (min-height:480px){
+  #scr-tbi #layer:has(>.vue-bateau){display:grid;grid-template-columns:48% 52%;grid-template-rows:100%;padding:0;gap:0;overflow:hidden;align-items:stretch}
+  .vue-bateau{padding-bottom:clamp(14px,2vh,28px)}
+  .vue-bateau:focus-visible{outline-offset:-5px}
+  .menu-voyage{display:flex;flex-direction:column;align-items:center;overflow:auto;gap:clamp(12px,1.8vh,22px);padding:0 1vw 22px 2.5vw}
+  .menu-voyage>*{flex:none}
+  body:not(.rituel-en-cours) #scr-tbi .menu-voyage .accueil{width:min(55vh,76%);margin-left:18%}
+  body:not(.rituel-en-cours) #scr-tbi .menu-voyage .accueil .perro{height:auto;max-width:31%;bottom:0}
+  [data-theme="noel"] body:not(.rituel-en-cours) #scr-tbi .menu-voyage .accueil{width:min(62vh,94%);margin-left:0}
+  .menu-voyage .pancarte .k{font-size:4.7cqw}
+  .menu-voyage .pancarte .t{font-size:11cqw}
+  .menu-voyage .pancarte .s{font-size:5.3cqw}
+  #scr-tbi #layer .menu-voyage .home-cta{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vh,20px)}
+  #scr-tbi .menu-voyage .home-cta .btn:first-child:nth-last-child(odd){grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:.7em}
+  body:not(.rituel-en-cours) #scr-tbi .menu-voyage .home-cta .btn.big{font-size:clamp(1.3rem,2.1vw,2.5rem);padding:.38em .3em;text-wrap:balance}
+  #scr-tbi .menu-voyage .home-cta small{font-size:clamp(.95rem,1.25vw,1.4rem);line-height:1.12;margin-top:.18em}
+  .menu-voyage>.coffre-compact{width:100%;font-size:clamp(1rem,1.3vw,1.4rem);padding-block:.4em}
+  .menu-voyage .coffre-compact strong{font-size:1.16em}
+  .menu-voyage .coffre-compteur{font-size:1em}
+  .menu-voyage .home-preparation{margin:0}
+  .menu-voyage .home-preparation .btn{font-size:clamp(1.05rem,1.45vw,1.5rem)}
+}
+
 /* Les cérémonies : grandes cartes lisibles au TBI, sans détails individuels de lecture. */
 .eq-consigne{max-width:42ch;font-size:clamp(1rem,1.5vw,1.4rem)}
 .eq-perles{font:700 clamp(1rem,1.4vw,1.3rem) var(--display);color:#735324;background:#FFF2C9;border-radius:99px;padding:5px 14px;margin-bottom:12px;width:fit-content}
@@ -783,6 +813,38 @@ img{max-width:100%}
 .panneau .carte.coffre-panneau{width:min(840px,100%);padding:22px 26px 28px;background:#FFFCF4;border-color:#DABF86;color:#183C4B}
 .coffre-panneau .panneau-entete{background:#FFFCF4;border-color:#E8D6AD}
 .coffre-panneau .panneau-entete h2{color:#2F4148}
+.coffre-voir-bateau{padding:.45em .8em;min-height:44px}
+@media(max-width:740px){
+  .coffre-panneau .panneau-entete{flex-wrap:wrap}
+  .coffre-voir-bateau{order:1;width:100%;font-size:1rem}
+}
+.coffre-panneau:has(.coffre-decouverte) .coffre-voir-bateau{display:none}
+.bateau-grand[open]{
+  box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;
+  padding:max(2vh,env(safe-area-inset-top)) max(2vw,env(safe-area-inset-right)) max(3vh,env(safe-area-inset-bottom)) max(2vw,env(safe-area-inset-left));
+  border:0;background:linear-gradient(transparent 85%,var(--mer)),var(--nuit) var(--theme-ciel) center/cover;
+  display:grid;grid-template-columns:32% minmax(0,1fr);grid-template-rows:100%;align-items:center;color:var(--nuit)
+}
+.bateau-grand canvas{grid-column:2;grid-row:1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 12px #04142355)}
+.bateau-grand section{grid-column:1;grid-row:1;display:grid;justify-items:center;gap:clamp(14px,3vh,36px);max-height:100%;overflow:auto;box-sizing:border-box;padding:10px}
+.bateau-grand h2{margin:0;color:white;background:var(--nuit);font:800 clamp(1.6rem,3vw,3.8rem)/1.1 var(--display);text-align:center;overflow-wrap:anywhere;padding:.35em .65em;border-radius:20px}
+.bateau-grand ul{list-style:none;padding:0 clamp(10px,1.3vw,22px);margin:0;border-radius:22px;border:3px solid var(--sable);box-shadow:0 6px 0 #04142340;background:var(--papier)}
+.bateau-grand ul:empty{display:none}
+.bateau-grand li{display:flex;align-items:center;gap:1vw;padding:.55vh 0;font:800 clamp(1.1rem,1.7vw,2rem)/1.15 var(--display);text-wrap:balance}
+.bateau-grand li+li{border-top:2px solid var(--sable)}
+.bateau-grand .coffre-objet-image{width:9vw;height:12vh;flex:none}
+.bateau-grand .btn{font-size:clamp(1rem,1.6vw,1.8rem)}
+@media(max-aspect-ratio:11/10){
+  .bateau-grand[open]{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto;gap:1vh}
+  .bateau-grand canvas{grid-column:1}
+  .bateau-grand section{grid-row:2;gap:1.6vh;max-height:50vh}
+  .bateau-grand h2{font-size:clamp(1.15rem,4.7vw,2rem)}
+  .bateau-grand ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2vw}
+  .bateau-grand li{font-size:clamp(.85rem,3.7vw,1.4rem)}
+  .bateau-grand li:nth-child(2){border:0}
+  .bateau-grand li:only-child{grid-column:1/-1}
+  .bateau-grand .coffre-objet-image{width:13vw;height:8vh}
+}
 .coffre-contenu{min-width:0}.coffre-panneau p{line-height:1.45}
 .coffre-reserve{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center;padding:20px 0}
 .coffre-reserve .coffre-dessin{width:100%}
@@ -9654,6 +9716,7 @@ const Mer = (() => {
   const gouttes = Array.from({length:180},()=>({x:Math.random(),y:Math.random(),v:.8+Math.random()*.6}));
   const flocons = Array.from({length:70},(_,i)=>({x:((i*47)%73)/73,y:((i*31)%71)/71,r:1+(i%3)*.7,v:.7+(i%5)*.15}));
   const mouvementReduit=window.matchMedia?.("(prefers-reduced-motion: reduce)");
+  let cadreAccueil=null;
   let derniereNeige=0;
   function taille(){ const r=cv.getBoundingClientRect(); if(!r.width||!r.height)return; if(W!==r.width||H!==r.height)st.combatPlace=false; dpr=Math.min(2,window.devicePixelRatio||1); W=r.width; H=r.height; cv.width=Math.max(1,W*dpr); cv.height=Math.max(1,H*dpr); g.setTransform(dpr,0,0,dpr,0,0); }
   window.addEventListener("resize", taille);
@@ -9709,7 +9772,11 @@ const Mer = (() => {
     const merC = st.merC==null ? H*st.haut : st.merC, sC = st.sC==null ? sDef : st.sC;
     if (st.merA==null){ st.merA=merC; st.sA=sC; }
     st.merA += (merC-st.merA)*.12; st.sA += (sC-st.sA)*.12;
-    const mer=st.merA, s=st.sA;
+    // Au départ le navire prend la place libre à côté des commandes. La mer
+    // garde sa propre échelle pour ne pas grossir les vagues et cacher la coque.
+    const cadre=combat?null:cadreAccueil;
+    const s=cadre?Math.min(1.5,W/1100):st.sA;
+    const mer=cadre?H-38*s-Math.max(74,H*.115):st.merA;
     // Chaque thème conserve son ciel ; le thème de base retrouve soleil et nuages animés.
     const theme=Themes.get(), original=theme.id==="base";
     const noel=!!window.Noel?.actif?.();
@@ -9740,23 +9807,31 @@ const Mer = (() => {
     bande(IMG["vague-claire"], mer-vh*.5, vh, t*(26+o*80), o>.5?"#10294F":theme.scene.seaBack);
     // Deux vues propres aux villes, conservées quand une arrivée devient le départ suivant.
     const fs=Math.max(15,Math.min(24,W*.015));
-    const wPort=Math.min(W*.22,Math.max(160,280*s)), wIle=wPort;
-    const xPort=Math.max(wPort*.5+4,W*.08), xIle=Math.min(W-wIle*.5-4,W*.92);
+    const wPort=cadre?cadre.largeur*.24:Math.min(W*.22,Math.max(160,280*s)), wIle=wPort;
+    const xPort=cadre?cadre.gauche+wPort*.5:Math.max(wPort*.5+4,W*.08), xIle=Math.min(W-wIle*.5-4,W*.92);
     const hPort=port(st.dep,xPort,mer+16*s,wPort,IMG.port), hIle=port(st.dest,xIle,mer+16*s,wIle,IMG.ile);
-    const eD = etiquette(st.dep,xPort,mer+16*s-hPort-8*s,fs), eA = etiquette(st.dest,xIle,mer+16*s-hIle-8*s,fs);
     // Le bateau saisonnier conserve le roulis et la progression du voyage.
-    const wB=combat?Math.min(320,W*.48,290*s):290*s;
-    const xMin = Math.max(xPort+wPort*.5+wB*.3, eD.x+eD.w/2+wB*.42);
-    const xMax = Math.max(xMin, Math.min(xIle-wIle*.5-wB*.25, eA.x-eA.w/2-wB*.45));
-    const xB = combat?W*.5:mix(xMin,xMax,Math.max(0,Math.min(1,st.progAff)));
-    const roul = Math.sin(t*1.5)*.035*(1+o*2.5), yB = mer+38*s+Math.sin(t*1.5)*4*s*(1+o)-(combat?8:0);
-    const hauteur=wB*(pret(IMG.bateau)?IMG.bateau.naturalHeight/IMG.bateau.naturalWidth:.9);
+    const ratio=pret(IMG.bateau)?IMG.bateau.naturalHeight/IMG.bateau.naturalWidth:1;
+    let wB=combat?Math.min(320,W*.48,290*s):290*s,xB;
+    if(cadre){
+      // Garder de la place pour le pavillon, la figure de proue et le roulis.
+      wB=Math.min(cadre.largeur*.86,(mer+38*s-26)/(ratio+.025));
+      xB=cadre.gauche+cadre.largeur*.5;
+    }else{
+      const eD=etiquette(st.dep,xPort,mer+8*s-hPort,fs), eA=etiquette(st.dest,xIle,mer+8*s-hIle,fs);
+      const xMin=Math.max(xPort+wPort*.5+wB*.3, eD.x+eD.w/2+wB*.42);
+      const xMax=Math.max(xMin, Math.min(xIle-wIle*.5-wB*.25, eA.x-eA.w/2-wB*.45));
+      xB=combat?W*.5:mix(xMin,xMax,Math.max(0,Math.min(1,st.progAff)));
+    }
+    const houle=cadre&&mouvementReduit?.matches?0:Math.sin(t*1.5);
+    const roul=houle*(cadre ? .016 : .035)*(1+o*2.5), yB=mer+38*s+houle*4*s*(1+o)-(combat?8:0);
+    const hauteur=wB*ratio;
     const k=combat?kraken.frame({now,W,H,mer,x:xB,y:yB,w:wB,h:hauteur,theme}):null;
     if(k)kraken.dessineDos(g,k);
     const bx=k?k.x:xB,by=k?k.y:yB,rotation=k?k.rotation:roul,alpha=k?k.alpha:1;
     const texture=im=>k?kraken.texture(im,k.coque):im;
     const premierNavire=!window.Navires?.niveau();
-    const bateauCalme=original&&premierNavire&&!(noel&&window.NoelImages?.src("bateau"));
+    const bateauCalme=!cadre&&original&&premierNavire&&!(noel&&window.NoelImages?.src("bateau"));
     if(bateauCalme)sprite(texture(IMG["bateau-calme"]),bx,by,wB,"bas",alpha,rotation);
     sprite(texture(IMG.bateau),bx,by,wB,"bas",alpha*(bateauCalme?Math.max(0,Math.min(1,(st.vent-.1)/.4)):1),rotation);
     if(alpha>.01&&window.CoffreUI?.dessineBateau){
@@ -9788,7 +9863,9 @@ const Mer = (() => {
     orage(k){ st.orage=k; },
     eclair(){ st.eclair=.9; },
     snap(){ st.progAff=st.prog; },
+    placeAccueil(gauche,largeur){cadreAccueil={gauche,largeur};},
     placeCombat(top){
+      cadreAccueil=null;
       if(!H)return;
       // Le HUD réserve le haut de l'écran, le même bateau occupe la baie du bas.
       st.combatTop=Math.max(0,Math.min(H-155,Number(top)||0));
@@ -9801,7 +9878,7 @@ const Mer = (() => {
       if(!st.combatPlace||st.sA>echelle){st.merA=st.merC;st.sA=echelle;st.combatPlace=true;}
       return {top:st.combatTop,hauteur:disponible,largeur};
     },
-    place(bas){ if(window.KrakenMer?.active())return this.placeCombat(bas); if(!H) return; const avail=H-bas; const sMax=Math.max(.45,Math.min(1.2,W/1100));
+    place(bas){ cadreAccueil=null; if(window.KrakenMer?.active())return this.placeCombat(bas); if(!H) return; const avail=H-bas; const sMax=Math.max(.45,Math.min(1.2,W/1100));
       const niveau=window.Navires?.niveau()||0,ratio=pret(IMG.bateau)?IMG.bateau.naturalHeight/IMG.bateau.naturalWidth:(niveau===4?1:5/6);
       // Les nouveaux navires réservent leur hauteur entière, plus 28 px pour le
       // roulis et la houle. Le bateau initial conserve exactement son cadrage.
@@ -9891,7 +9968,7 @@ function attendre(extra){
   return new Promise(res=>{
     const stop = ()=>{ layer.removeEventListener("click",h); document.removeEventListener("keydown",k); enAttente.delete(stop); };
     const h = e=>{ const b=e.target.closest("[data-go]"); if(!b||b.disabled) return; Son.init(); stop(); res(b.dataset.go); };
-    const k = e=>{ if(document.querySelector(".panneau"))return; if((e.key===" "||e.key==="Enter") && !/INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement.tagName)){ const b=layer.querySelector("[data-go].prim:not([disabled])")||layer.querySelector("[data-go]:not([disabled])"); if(b){ e.preventDefault(); b.click(); } } };
+    const k = e=>{ if(document.querySelector(".panneau,dialog[open]"))return; if((e.key===" "||e.key==="Enter") && !/INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement.tagName)){ const b=layer.querySelector("[data-go].prim:not([disabled])")||layer.querySelector("[data-go]:not([disabled])"); if(b){ e.preventDefault(); b.click(); } } };
     layer.addEventListener("click",h); document.addEventListener("keydown",k); enAttente.add(stop);
     if (extra) extra(res, stop);
   });
@@ -9965,7 +10042,9 @@ function accueil(){
     });
     return;
   }
-  layer.innerHTML = p.fin && !noel ? `
+  const menu=document.createElement("div");
+  menu.className="menu-voyage";
+  menu.innerHTML = p.fin && !noel ? `
     ${enseigne("Tour du monde terminé",`Bravo, l'équipage de ${esc(S.nom)} !`,"Le bateau est rentré à Marseille.","bravo")}
     <div class="home-cta"><button class="btn prim big" data-go="carte">Revoir la carte</button><button class="btn mer big" data-go="tresor">L’île au trésor · grande expédition</button></div>` : `
     ${pn ? enseigne("Le voyage de Noël",pn.fin?"Bienvenue au pôle Nord !":`Cap sur ${esc(pn.destination.ville)} !`,pn.fin?"":esc(pn.destination.nom),"salut") : port ? enseigne(`Escale ${port} sur ${ESCALES.length-1}`,`Bienvenue ${esc(aLieu(ESCALES[port].v))} !`,"","bravo") : enseigne(`Escale ${p.i+1} sur ${ESCALES.length-1} · ${esc(ESCALES[p.i].v)} → ${esc(ESCALES[p.i+1].v)}`,`Cap sur ${esc(ESCALES[p.i+1].v)} !`,`Encore <b class="num">${Math.ceil(p.reste)}</b> milles.`)}
@@ -9973,15 +10052,19 @@ function accueil(){
       </div>`:""}
     <div class="home-cta">${S.kraken?.phase==="naufrage"?`<button class="btn prim big" data-go="revanche">Préparer notre revanche</button><button class="btn mer big" data-go="tresor">L’île au trésor · grande expédition</button>`:boutons()}</div>
     ${sansPrenoms||nbVues===0?`<div class="carte" style="max-width:640px;padding:12px 18px"><p class="note" style="margin:0">${nbVues===0?"Aucune notion n'est cochée comme « déjà vue » : ouvre Réglages › Questions.":"Astuce : entre les prénoms des élèves dans Réglages › Élèves (numéro de carte = élève)."}</p></div>`:""}`;
-  layer.insertAdjacentHTML("beforeend",CoffreUI.compact());
-  layer.insertAdjacentHTML("beforeend",'<div class="home-preparation"><button class="btn mer" data-go="noel">Calendrier de Noël</button></div>');
+  menu.insertAdjacentHTML("beforeend",CoffreUI.compact());
+  menu.insertAdjacentHTML("beforeend",'<div class="home-preparation"><button class="btn mer" data-go="noel">Calendrier de Noël</button></div>');
   const arrivee=rythmeVoyage(S).arrivee;
-  if(noel && Object.values(NoelVoyage.get().escales).some(e=>e.commenceeLe&&!e.termineeLe))layer.insertAdjacentHTML("beforeend",`<div class="home-preparation"><button class="btn prim" data-go="escale-semaine">Reprendre l’escale de Noël</button></div>`);
+  if(noel && Object.values(NoelVoyage.get().escales).some(e=>e.commenceeLe&&!e.termineeLe))menu.insertAdjacentHTML("beforeend",`<div class="home-preparation"><button class="btn prim" data-go="escale-semaine">Reprendre l’escale de Noël</button></div>`);
   if(!noel && (arrivee || S.carteAEcrire)){
     const k=arrivee?.k||S.carteAEcrire;
-    layer.insertAdjacentHTML("beforeend",`<div class="carte rappel"><img src="${imgEscale(k)}" alt=""><div><b>La carte postale ${esc(deLieu(ESCALES[k].v))}</b></div><button class="btn prim" data-go="${arrivee?"escale-semaine":"carte-postale"}">${arrivee && arrivee.etape!=="ecriture"?"Reprendre l'escale":"Écrire la carte"}</button></div>`);
+    menu.insertAdjacentHTML("beforeend",`<div class="carte rappel"><img src="${imgEscale(k)}" alt=""><div><b>La carte postale ${esc(deLieu(ESCALES[k].v))}</b></div><button class="btn prim" data-go="${arrivee?"escale-semaine":"carte-postale"}">${arrivee && arrivee.etape!=="ecriture"?"Reprendre l'escale":"Écrire la carte"}</button></div>`);
   }
-  if(S.seance) layer.insertAdjacentHTML("beforeend", `<div class="home-preparation"><button class="btn prim" data-go="reprendre">${S.seance.index<S.seance.qs.length ? `Reprendre la séance — question ${S.seance.index+1} sur ${S.seance.qs.length}` : "Reprendre le bilan de la séance"}</button></div>`);
+  if(S.seance) menu.insertAdjacentHTML("beforeend", `<div class="home-preparation"><button class="btn prim" data-go="reprendre">${S.seance.index<S.seance.qs.length ? `Reprendre la séance — question ${S.seance.index+1} sur ${S.seance.qs.length}` : "Reprendre le bilan de la séance"}</button></div>`);
+  layer.replaceChildren(menu);
+  layer.insertAdjacentHTML("beforeend",`<button class="vue-bateau" data-go="voir-bateau" data-voir-bateau aria-haspopup="dialog"><span>${iconeLucide("telescope")}Voir le bateau en grand</span></button>`);
+  // Le gros plan est consultable plusieurs fois sans consommer le choix du rituel.
+  layer.querySelector(".vue-bateau").onclick=e=>{e.stopPropagation();CoffreUI.voirBateau();};
   attendre().then(async go=>{ if(go==="noel"){accueil();NoelUI.calendrier();}else if(go==="revanche"){if(S.seance?.krakenActif){rituel(S.seance.mode,true);}else{Kraken.revanche(S);sauve();rituel("matin");}}else if(go==="escale-semaine") verifArrivee(); else if(go==="reprendre") rituel(S.seance.mode,true); else if(go==="matin") rituel("matin"); else if(go==="tempete") rituel("tempete"); else if(go==="carte") ouvreCarte(); else if(go==="bapteme") bapteme(); else if(go==="tresor") rituel("tresor"); else if(go==="carte-postale") ecrireCarte(S.carteAEcrire); });
 }
 function modeDemo(on){
@@ -10581,6 +10664,12 @@ function ajusteMer(){
   const combat=!!(enJeu && S.seance?.krakenActif && (direct || layer.querySelector(".qc")));
   stage.classList.toggle("kraken-live",combat);KrakenMer.active(combat);
   if(combat)KrakenMer.sync({...Kraken.normalise(S),phase:direct?.dataset.krakenPhase||S.kraken.phase});
+  const vue=layer.querySelector(".vue-bateau");
+  if(vue && getComputedStyle(layer).display==="grid"){
+    const r=vue.getBoundingClientRect();
+    Mer.placeAccueil(r.left-st.left,r.width);
+    return;
+  }
   let b=0; for(const c of layer.children){ const r=c.getBoundingClientRect(); if(r.height>0) b=Math.max(b,r.bottom-st.top); }
   if(combat)Mer.placeCombat(Math.min(b,st.height));
   else Mer.place(Math.min(b,st.height));
@@ -13972,9 +14061,12 @@ window.CoffreUI = (() => {
   }
   function ouvre(options={}){
     if(typeof panneau!=="function")return null;
+    document.querySelector("dialog.bateau-grand[open]")?.close();
     precedent=document.activeElement;revele=null;avecReglages=options.reglages===true;
     dialogue=panneau('<h2 id="coffre-titre">Le coffre de la classe</h2><div class="coffre-contenu"></div>',"coffre-panneau");
     const d=dialogue;d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","coffre-titre");
+    d.querySelector("[data-x]").insertAdjacentHTML("beforebegin",`<button class="btn mer coffre-voir-bateau" data-voir-bateau aria-haspopup="dialog">${iconeLucide("telescope")} Voir le bateau en grand</button>`);
+    d.querySelector("[data-voir-bateau]").onclick=voirBateau;
     rafraichitDialogue();
     d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-x]"))ferme();});
     d.addEventListener("submit",e=>{
@@ -14011,12 +14103,15 @@ window.CoffreUI = (() => {
       else{if(bouton.dataset.coffreInstaller)Coffre.equipe(id,true);Coffre.vu(id);revele=null;}
     }finally{mutation=false;}
     actualise();
-    if(bouton.dataset.coffreEquiper)rafraichitDialogue(`[data-coffre-equiper="${id}"]`);
-    else if(resume().nouveaux.length)rafraichitDialogue("[data-coffre-reveler]");
-    else{ferme();if(typeof toast==="function")toast(bouton.dataset.coffreInstaller?(cible(connu(id))==="kiko"?"Accessoire installé sur Kiko !":"Accessoire installé sur notre bateau !"):"Notre trésor est gardé dans la collection.");}
+    if(bouton.dataset.coffreEquiper){rafraichitDialogue(`[data-coffre-equiper="${id}"]`);return;}
+    const suite=resume().nouveaux.length;
+    if(suite)rafraichitDialogue("[data-coffre-reveler]");else ferme();
+    if(bouton.dataset.coffreInstaller&&cible(connu(id))==="bateau")voirBateau();
+    else if(!suite&&typeof toast==="function")toast(bouton.dataset.coffreInstaller?"Accessoire installé sur Kiko !":"Notre trésor est gardé dans la collection.");
   });
   function actualise(){
     equipesCache=null;
+    actualiseBateau();
     actualiseKiko();
     const actif=document.activeElement,focusCompact=actif?.matches?.('[data-coffre-zone="compact"]');
     document.querySelectorAll('[data-coffre-zone="compact"]').forEach(el=>{el.outerHTML=compact();});
@@ -14066,6 +14161,40 @@ window.CoffreUI = (() => {
       imageDans(g,chargeImage(imageObjet(o)),p[0]*w,p[1]*h,p[2]*w,p[3]*h,p[4]);
     }
   }
+  // Le gros plan reprend les dessins et les repères du voyage. Une seule
+  // composition en pleine résolution suffit, même après rotation de l'écran.
+  function voirBateau(){
+    if(document.querySelector("dialog.bateau-grand[open]"))return;
+    const d=document.createElement("dialog");
+    d.className="bateau-grand";d.setAttribute("aria-labelledby","bateau-grand-nom");
+    d.innerHTML=`<canvas role="img" aria-label="Notre bateau décoré"></canvas>
+      <section><h2 id="bateau-grand-nom"></h2><ul></ul>
+        <button class="btn jaune" data-go="fermer-bateau" autofocus>Fermer le gros plan</button>
+      </section>`;
+    d.querySelector("button").onclick=()=>d.close();
+    d.addEventListener("close",()=>d.remove(),{once:true});
+    document.body.append(d);d.showModal();actualiseBateau();
+  }
+  async function actualiseBateau(){
+    const d=document.querySelector("dialog.bateau-grand[open]");
+    if(!d)return;
+    const cv=d.querySelector("canvas"),src=Themes.image("bateau");
+    const accessoires=equipes().map(connu).filter(o=>cible(o)==="bateau");
+    d.querySelector("h2").textContent=S.nomChoisi?S.nom:"Notre bateau";
+    const cle=[src,...accessoires.map(o=>o.id)].join("|");
+    if(cv.dataset.rendu===cle)return;
+    cv.dataset.rendu=cle;
+    d.querySelector("ul").innerHTML=accessoires.map(o=>`<li>${miniature(o.id)}${html(o.nom)}</li>`).join("");
+    const [base]=await Promise.all([chargeImage(src).pret,...accessoires.map(o=>chargeImage(imageObjet(o)).pret)]);
+    if(!base||!d.open||cv.dataset.rendu!==cle)return;
+    const im=base.image,w=im.naturalWidth,h=im.naturalHeight;
+    cv.width=Math.ceil(w*1.08);cv.height=h; // la figure de proue dépasse la coque
+    const g=cv.getContext("2d");
+    g.translate(cv.width/2,h);g.drawImage(im,-w/2,-h,w,h);
+    dessineBateau(g,{w,h});
+  }
+  window.addEventListener("themechange",actualiseBateau);
+  window.addEventListener("navirechange",actualiseBateau);
   const posesKiko={
     base:{salut:{x:.52,y:.54,taille:.145},bravo:{x:.60,y:.61,taille:.13},tempete:{x:.60,y:.55,taille:.145}},
     halloween:{salut:{x:.56,y:.585,taille:.13},bravo:{x:.60,y:.595,taille:.13},tempete:{x:.595,y:.54,taille:.13}},
@@ -14103,7 +14232,7 @@ window.CoffreUI = (() => {
   window.addEventListener("themechange",()=>actualiseKiko());
   new MutationObserver(changements=>{for(const m of changements)for(const n of m.addedNodes)if(n.nodeType===1)actualiseKiko(n);}).observe(document.documentElement,{subtree:true,childList:true});
   actualiseKiko();
-  return {compact,bilan,ouvre,miniature,coffre,actualise,dessineBateau,objets,kikoPorte,actualiseKiko,imageRecompense:id=>imageObjet(connu(id))};
+  return {compact,bilan,ouvre,miniature,coffre,actualise,dessineBateau,voirBateau,objets,kikoPorte,actualiseKiko,imageRecompense:id=>imageObjet(connu(id))};
 })();
 
 /* Le coffre voyage entre le téléphone et le tableau sans remplacer une séance
@@ -15482,17 +15611,17 @@ const Accueil = (() => {
     const layer = document.getElementById("layer"); let dernier = "", t = null;
     useCap("room").then(room=>{ if (!room || !layer) return;
       const estIndice = cible => cible.matches('dialog.noel-indice-dialog[open]');
-      const zone = () => document.querySelector('dialog.noel-indice-dialog[open]') || document.querySelector('.panneau:has(.noel-ui)') || layer;
+      const zone = () => document.querySelector('dialog.bateau-grand[open],dialog.noel-indice-dialog[open]') || document.querySelector('.panneau:has(.noel-ui)') || layer;
       // Un dialog natif rend son arrière-plan inerte, y compris à distance.
       // Les rectangles couvrent aussi les boutons d'un dialog en top layer.
       const commandes = cible => [...cible.querySelectorAll(estIndice(cible)?'[data-go="noel-fermer-indice"]':'[data-go]')]
         .filter(b=>b.getClientRects().length && !b.disabled && b.textContent.trim());
       const lis = () => {
         if(courant!=="scr-tbi")return [];
-        const cible=zone(), indice=estIndice(cible);
+        const cible=zone();
         return commandes(cible).map(b=>({go:b.dataset.go, t:b.textContent.trim().replace(/\s+/g," ").slice(0,48), p:b.classList.contains("prim")?1:0}))
           .filter((x,i,l)=>l.findIndex(y=>y.go===x.go)===i).slice(0,cible===layer?10:20)
-          .concat(cible===layer||indice?[]:[{go:"noel-fermer-panneau",t:"Fermer le calendrier",p:0}]);
+          .concat(cible.matches(".panneau")?[{go:"noel-fermer-panneau",t:"Fermer le calendrier",p:0}]:[]);
       };
       const envoie = force => { const l = lis(), j = JSON.stringify(l); if (!force && j===dernier) return; dernier = j; room.emit("ecran", {boutons:l}).catch(()=>{}); };
       new MutationObserver(()=>{ clearTimeout(t); t = setTimeout(()=>envoie(false), 250); }).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:["disabled","hidden","class","open"]});
