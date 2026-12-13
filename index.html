@@ -434,8 +434,6 @@ input[type=text],input[type=number],textarea,select{border-color:var(--theme-bor
 [data-theme="printemps"],[data-theme="oeufs"]{--theme-wave-filter:hue-rotate(-22deg) saturate(.8)}
 
 #stage>.layer{z-index:1}
-/* À Noël, les personnages sont à bord du bateau, sans silhouettes flottantes. */
-[data-theme="noel"] .accueil>.perro{display:none}
 /* Une grille lisible à l'écran comme sur le téléphone, avec de vrais boutons radio. */
 .panneau .carte.theme-panneau{width:min(940px,100%)}
 .theme-selecteur>.note{margin:0 0 18px;font-size:1rem;line-height:1.5;max-width:76ch}
@@ -506,6 +504,13 @@ input[type=text],input[type=number],textarea,select{border-color:var(--theme-bor
 /* L'accueil du voyage laisse toute la hauteur du tableau au navire.
    Les rappels éventuels défilent avec les commandes, jamais avec le bateau. */
 .menu-voyage{display:contents}
+body:not(.rituel-en-cours) #scr-tbi .menu-voyage .accueil{display:grid;grid-template-columns:24% minmax(0,1fr);width:min(82vh,100%);align-items:end}
+.vue-kiko{position:relative;z-index:1;width:118%;padding:0;background:transparent;border-radius:35%}
+.menu-voyage .vue-kiko .perro{display:block;position:static;width:100%;height:auto}
+.vue-kiko:hover .perro,.vue-kiko:focus-visible .perro{filter:drop-shadow(0 0 7px var(--soleil))}
+.menu-voyage .pancarte .k{font-size:4.7cqw}
+.menu-voyage .pancarte .t{font-size:11cqw}
+.menu-voyage .pancarte .s{font-size:5.3cqw}
 .vue-bateau{display:flex;align-items:flex-end;justify-content:center;padding:0;background:transparent;color:var(--nuit)}
 .vue-bateau span{display:inline-flex;align-items:center;gap:.55em;background:var(--papier);border:2px solid var(--sable);box-shadow:0 4px 0 #04142345;border-radius:99px;padding:.43em 1em;font:800 clamp(1.05rem,1.55vw,1.55rem)/1.15 var(--display)}
 .vue-bateau svg{width:1.25em;height:1.25em}
@@ -516,12 +521,6 @@ input[type=text],input[type=number],textarea,select{border-color:var(--theme-bor
   .vue-bateau:focus-visible{outline-offset:-5px}
   .menu-voyage{display:flex;flex-direction:column;align-items:center;overflow:auto;gap:clamp(12px,1.8vh,22px);padding:0 1vw 22px 2.5vw}
   .menu-voyage>*{flex:none}
-  body:not(.rituel-en-cours) #scr-tbi .menu-voyage .accueil{width:min(55vh,76%);margin-left:18%}
-  body:not(.rituel-en-cours) #scr-tbi .menu-voyage .accueil .perro{height:auto;max-width:31%;bottom:0}
-  [data-theme="noel"] body:not(.rituel-en-cours) #scr-tbi .menu-voyage .accueil{width:min(62vh,94%);margin-left:0}
-  .menu-voyage .pancarte .k{font-size:4.7cqw}
-  .menu-voyage .pancarte .t{font-size:11cqw}
-  .menu-voyage .pancarte .s{font-size:5.3cqw}
   #scr-tbi #layer .menu-voyage .home-cta{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vh,20px)}
   #scr-tbi .menu-voyage .home-cta .btn:first-child:nth-last-child(odd){grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:.7em}
   body:not(.rituel-en-cours) #scr-tbi .menu-voyage .home-cta .btn.big{font-size:clamp(1.3rem,2.1vw,2.5rem);padding:.38em .3em;text-wrap:balance}
@@ -819,26 +818,42 @@ img{max-width:100%}
   .coffre-voir-bateau{order:1;width:100%;font-size:1rem}
 }
 .coffre-panneau:has(.coffre-decouverte) .coffre-voir-bateau{display:none}
-.bateau-grand[open]{
+.coffre-grand[open]{
   box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;
   padding:max(2vh,env(safe-area-inset-top)) max(2vw,env(safe-area-inset-right)) max(3vh,env(safe-area-inset-bottom)) max(2vw,env(safe-area-inset-left));
   border:0;background:linear-gradient(transparent 85%,var(--mer)),var(--nuit) var(--theme-ciel) center/cover;
   display:grid;grid-template-columns:32% minmax(0,1fr);grid-template-rows:100%;align-items:center;color:var(--nuit)
 }
-.bateau-grand canvas{grid-column:2;grid-row:1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 12px #04142355)}
-.bateau-grand section{grid-column:1;grid-row:1;display:grid;justify-items:center;gap:clamp(14px,3vh,36px);max-height:100%;overflow:auto;box-sizing:border-box;padding:10px}
-.bateau-grand h2{margin:0;color:white;background:var(--nuit);font:800 clamp(1.6rem,3vw,3.8rem)/1.1 var(--display);text-align:center;overflow-wrap:anywhere;padding:.35em .65em;border-radius:20px}
+.bateau-grand canvas,.kiko-grand>.coffre-kiko-apercu{grid-column:2;grid-row:1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 12px #04142355)}
+.coffre-grand section{grid-column:1;grid-row:1;display:grid;justify-items:center;gap:clamp(14px,3vh,36px);max-height:100%;overflow:auto;box-sizing:border-box;padding:10px}
+.coffre-grand h2{margin:0;color:white;background:var(--nuit);font:800 clamp(1.6rem,3vw,3.8rem)/1.1 var(--display);text-align:center;overflow-wrap:anywhere;padding:.35em .65em;border-radius:20px}
 .bateau-grand ul{list-style:none;padding:0 clamp(10px,1.3vw,22px);margin:0;border-radius:22px;border:3px solid var(--sable);box-shadow:0 6px 0 #04142340;background:var(--papier)}
 .bateau-grand ul:empty{display:none}
 .bateau-grand li{display:flex;align-items:center;gap:1vw;padding:.55vh 0;font:800 clamp(1.1rem,1.7vw,2rem)/1.15 var(--display);text-wrap:balance}
 .bateau-grand li+li{border-top:2px solid var(--sable)}
 .bateau-grand .coffre-objet-image{width:9vw;height:12vh;flex:none}
-.bateau-grand .btn{font-size:clamp(1rem,1.6vw,1.8rem)}
+.coffre-grand .btn{font-size:clamp(1rem,1.6vw,1.8rem)}
+.kiko-grand[open]{grid-template-columns:38% minmax(0,1fr)}
+.kiko-grand figure{display:grid;justify-items:center;gap:1.5vh;margin:0;padding:2.5vh 2vw;border-radius:30px;background:var(--papier);border:4px solid var(--sable);box-shadow:0 6px 0 #04142340}
+.kiko-grand figure:empty{display:none}
+.kiko-grand .coffre-objet-image{width:min(27vw,39vh);height:min(27vw,39vh);filter:drop-shadow(0 6px 5px #66380540)}
+.kiko-grand figcaption{font:800 clamp(1.2rem,2.4vw,2.9rem)/1.1 var(--display);text-align:center;text-wrap:balance}
+@media(max-height:420px) and (orientation:landscape){
+  .kiko-grand section{gap:2vh;padding:4px}
+  .kiko-grand h2{font-size:1.25rem;padding:.2em .7em}
+  .kiko-grand figure{padding:1.5vh 2vw;border-radius:20px;gap:1vh}
+  .kiko-grand .coffre-objet-image{width:34vh;height:34vh}
+  .kiko-grand figcaption{font-size:1rem}
+  .kiko-grand .btn{font-size:.95rem;min-height:44px;padding:.4em .8em}
+}
 @media(max-aspect-ratio:11/10){
-  .bateau-grand[open]{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto;gap:1vh}
-  .bateau-grand canvas{grid-column:1}
-  .bateau-grand section{grid-row:2;gap:1.6vh;max-height:50vh}
-  .bateau-grand h2{font-size:clamp(1.15rem,4.7vw,2rem)}
+  .coffre-grand[open]{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto;gap:1vh}
+  .bateau-grand canvas,.kiko-grand>.coffre-kiko-apercu{grid-column:1}
+  .coffre-grand section{grid-row:2;gap:1.6vh;max-height:50vh}
+  .coffre-grand h2{font-size:clamp(1.15rem,4.7vw,2rem)}
+  .kiko-grand figure{display:flex;align-items:center;padding:1vh 4vw;gap:3vw;border-radius:20px}
+  .kiko-grand .coffre-objet-image{flex:none;width:min(28vw,15vh);height:min(28vw,15vh)}
+  .kiko-grand figcaption{font-size:clamp(1rem,4.7vw,2rem)}
   .bateau-grand ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2vw}
   .bateau-grand li{font-size:clamp(.85rem,3.7vw,1.4rem)}
   .bateau-grand li:nth-child(2){border:0}
@@ -9988,7 +10003,11 @@ function chrono(on){ const b=$("#b-chrono"); clearInterval(chronoT); b.hidden=!o
   const f=()=>{ const s=Math.floor((Date.now()-t0)/1000); b.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); b.style.background = s>720 ? "rgba(232,93,63,.35)" : ""; }; f(); chronoT=setInterval(f,1000); }
 
 const perro = (k,cls) => `<img class="perro ${cls||""}" data-theme-image="perroquet-${k}" src="${Themes.image("perroquet-"+k)}" alt="Kiko, le perroquet">`;
-function enseigne(k,t,s,pk){ return `<div class="accueil">${perro(pk||"salut")}<div class="pancarte"><div class="k">${k}</div><div class="t">${t}</div>${s?`<div class="s">${s}</div>`:""}</div></div>`; }
+function enseigne(k,t,s,pk){
+  const kiko=perro(pk||"salut");
+  return `<div class="accueil">${DEMO?kiko:`<button class="vue-kiko" data-go="voir-kiko" aria-label="Voir Kiko en grand" aria-haspopup="dialog">${kiko}</button>`}
+    <div class="pancarte"><div class="k">${k}</div><div class="t">${t}</div>${s?`<div class="s">${s}</div>`:""}</div></div>`;
+}
 const avecPerro = (pk,max,html) => `<div class="carte avec-perro" style="max-width:${max}px">${perro(pk,"coin")}<div>${html}</div></div>`;
 /* retour au menu principal : on abandonne ce qui est en cours */
 let GEN = 0; const enAttente = new Set();
@@ -10107,6 +10126,7 @@ function accueil(){
   layer.insertAdjacentHTML("beforeend",`<button class="vue-bateau" data-go="voir-bateau" data-voir-bateau aria-haspopup="dialog"><span>${iconeLucide("telescope")}Voir le bateau en grand</span></button>`);
   // Le gros plan est consultable plusieurs fois sans consommer le choix du rituel.
   layer.querySelector(".vue-bateau").onclick=e=>{e.stopPropagation();CoffreUI.voirBateau();};
+  menu.querySelector(".vue-kiko").onclick=e=>{e.stopPropagation();CoffreUI.voirKiko();};
   attendre().then(async go=>{ if(go==="noel"){accueil();NoelUI.calendrier();}else if(go==="revanche"){if(S.seance?.krakenActif){rituel(S.seance.mode,true);}else{Kraken.revanche(S);sauve();rituel("matin");}}else if(go==="escale-semaine") verifArrivee(); else if(go==="reprendre") rituel(S.seance.mode,true); else if(go==="matin") rituel("matin"); else if(go==="tempete") rituel("tempete"); else if(go==="carte") ouvreCarte(); else if(go==="bapteme") bapteme(); else if(go==="tresor") rituel("tresor"); else if(go==="carte-postale") ecrireCarte(S.carteAEcrire); });
 }
 function modeDemo(on){
@@ -14221,7 +14241,8 @@ window.CoffreUI = (() => {
     const o=connu(id);return o?`<img class="coffre-objet-image" src="${html(imageObjet(o))}" alt="" loading="lazy" decoding="async">`:"";
   }
   function porteKiko(id,pose="salut"){
-    return `<img class="coffre-kiko-apercu" data-coffre-kiko-apercu="${html(id)}" data-coffre-kiko-pose="${pose}" src="${html(Themes.image("perroquet-"+pose))}" alt="Kiko portant ${html(connu(id)?.nom||"sa broche")}" decoding="async">`;
+    const alt=id?`Kiko portant ${connu(id)?.nom||"sa broche"}`:"Kiko, le perroquet";
+    return `<img class="coffre-kiko-apercu" data-coffre-kiko-apercu="${html(id)}" data-coffre-kiko-pose="${pose}" src="${html(Themes.image("perroquet-"+pose))}" alt="${html(alt)}" decoding="async">`;
   }
   function recompense(id){
     const o=connu(id);return cible(o)==="kiko"?`<div class="coffre-kiko-recompense">${porteKiko(id)}<div class="coffre-broche-detail">${miniature(id)}<span>Sa nouvelle broche</span></div></div>`:miniature(id);
@@ -14285,7 +14306,7 @@ window.CoffreUI = (() => {
   }
   function ouvre(options={}){
     if(typeof panneau!=="function")return null;
-    document.querySelector("dialog.bateau-grand[open]")?.close();
+    grosPlanOuvert()?.close();
     precedent=document.activeElement;revele=null;avecReglages=options.reglages===true;
     dialogue=panneau('<h2 id="coffre-titre">Le coffre de la classe</h2><div class="coffre-contenu"></div>',"coffre-panneau");
     const d=dialogue;d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","coffre-titre");
@@ -14333,12 +14354,13 @@ window.CoffreUI = (() => {
     }
     const suite=resume().nouveaux.length;
     if(suite)rafraichitDialogue("[data-coffre-reveler]");else ferme();
-    if(bouton.dataset.coffreInstaller&&cible(connu(id))==="bateau")CoffreLiaison.projette(id,voirBateau());
-    else if(!suite&&typeof toast==="function")toast(bouton.dataset.coffreInstaller?"Accessoire installé sur Kiko !":"Notre trésor est gardé dans la collection.");
+    if(bouton.dataset.coffreInstaller)CoffreLiaison.projette(id,voirAccessoire(id));
+    else if(!suite&&typeof toast==="function")toast("Notre trésor est gardé dans la collection.");
   });
   function actualise(){
     equipesCache=null;
     actualiseBateau();
+    actualisePortrait();
     actualiseKiko();
     const actif=document.activeElement,focusCompact=actif?.matches?.('[data-coffre-zone="compact"]');
     document.querySelectorAll('[data-coffre-zone="compact"]').forEach(el=>{el.outerHTML=compact();});
@@ -14406,23 +14428,30 @@ window.CoffreUI = (() => {
       g.restore();
     }
   }
-  // Le gros plan reprend les dessins et les repères du voyage. Une seule
-  // composition en pleine résolution suffit, même après rotation de l'écran.
-  function voirBateau(){
-    const ouvert=document.querySelector("dialog.bateau-grand[open]");
-    if(ouvert)return ouvert;
+  const grosPlanOuvert=()=>document.querySelector("dialog.coffre-grand[open]");
+  const voirAccessoire=id=>cible(connu(id))==="kiko"?voirKiko():voirBateau();
+  function grosPlan(sujet){
+    const ouvert=grosPlanOuvert();
+    if(ouvert?.classList.contains(sujet+"-grand"))return ouvert;
+    ouvert?.close();
     const d=document.createElement("dialog");
-    d.className="bateau-grand";d.setAttribute("aria-labelledby","bateau-grand-nom");
-    d.innerHTML=`<canvas role="img" aria-label="Notre bateau décoré"></canvas>
-      <section><h2 id="bateau-grand-nom"></h2><ul></ul>
-        <button class="btn jaune" data-go="fermer-bateau" autofocus>Fermer le gros plan</button>
+    const kiko=sujet==="kiko";
+    d.className="coffre-grand "+sujet+"-grand";d.setAttribute("aria-labelledby",sujet+"-grand-nom");
+    d.innerHTML=`${kiko?"":'<canvas role="img" aria-label="Notre bateau décoré"></canvas>'}
+      <section><h2 id="${sujet}-grand-nom">${kiko?"Kiko":""}</h2>${kiko?"<figure></figure>":"<ul></ul>"}
+        <button class="btn jaune" data-go="fermer-${sujet}" autofocus>Fermer le gros plan</button>
       </section>`;
     d.querySelector("button").onclick=()=>d.close();
     d.addEventListener("keydown",e=>e.stopPropagation());
     d.addEventListener("close",()=>{d.remove();CoffreLiaison.fermeProjection(d);},{once:true});
-    document.body.append(d);d.showModal();actualiseBateau();
+    document.body.append(d);d.showModal();
+    if(kiko)actualisePortrait();else actualiseBateau();
     return d;
   }
+  const voirBateau=()=>grosPlan("bateau");
+  const voirKiko=()=>grosPlan("kiko");
+  // Le gros plan reprend les dessins et les repères du voyage. Une seule
+  // composition en pleine résolution suffit, même après rotation de l'écran.
   async function actualiseBateau(){
     const d=document.querySelector("dialog.bateau-grand[open]");
     if(!d)return;
@@ -14444,11 +14473,21 @@ window.CoffreUI = (() => {
   window.addEventListener("themechange",actualiseBateau);
   window.addEventListener("navirechange",actualiseBateau);
   const posesKiko={
-    base:{salut:{x:.52,y:.54,taille:.145},bravo:{x:.60,y:.61,taille:.13},tempete:{x:.60,y:.55,taille:.145}},
-    halloween:{salut:{x:.56,y:.585,taille:.13},bravo:{x:.60,y:.595,taille:.13},tempete:{x:.595,y:.54,taille:.13}},
-    noel:{salut:{x:.535,y:.53,taille:.13},bravo:{x:.60,y:.58,taille:.12},tempete:{x:.60,y:.525,taille:.13}}
+    base:{salut:{x:.535,y:.54,taille:.145},bravo:{x:.60,y:.61,taille:.13},tempete:{x:.60,y:.55,taille:.145}},
+    halloween:{salut:{x:.548,y:.54,taille:.13},bravo:{x:.60,y:.595,taille:.13},tempete:{x:.595,y:.54,taille:.13}},
+    noel:{salut:{x:.523,y:.527,taille:.13},bravo:{x:.60,y:.58,taille:.12},tempete:{x:.60,y:.525,taille:.13}}
   };
   function brocheEquipee(){return equipes().map(connu).find(o=>cible(o)==="kiko")?.id||null;}
+  function actualisePortrait(){
+    const d=document.querySelector("dialog.kiko-grand[open]");
+    if(!d)return;
+    const id=brocheEquipee()||"",portrait=d.querySelector(".coffre-kiko-apercu");
+    if(portrait?.dataset.coffreKikoApercu===id)return;
+    portrait?.remove();
+    d.insertAdjacentHTML("afterbegin",porteKiko(id));
+    d.querySelector("figure").innerHTML=id?`${miniature(id)}<figcaption>${html(connu(id).nom)}</figcaption>`:"";
+    actualiseKiko(d);
+  }
   function kikoPorte(id,pose="salut"){
     const o=connu(id),theme=Themes.actuel(),source=Themes.image("perroquet-"+pose),cle=`${theme}|${pose}|${id}|${source}`;
     if(!o||cible(o)!=="kiko")return Promise.resolve(source);
@@ -14480,7 +14519,7 @@ window.CoffreUI = (() => {
   window.addEventListener("themechange",()=>actualiseKiko());
   new MutationObserver(changements=>{for(const m of changements)for(const n of m.addedNodes)if(n.nodeType===1)actualiseKiko(n);}).observe(document.documentElement,{subtree:true,childList:true});
   actualiseKiko();
-  return {compact,bilan,ouvre,miniature,coffre,actualise,dessineBateau,voirBateau,objets,kikoPorte,actualiseKiko,imageRecompense:id=>imageObjet(connu(id))};
+  return {compact,bilan,ouvre,miniature,coffre,actualise,dessineBateau,voirBateau,voirKiko,voirAccessoire,grosPlanOuvert,objets,kikoPorte,actualiseKiko,imageRecompense:id=>imageObjet(connu(id))};
 })();
 
 /* Le coffre voyage entre le téléphone et le tableau sans remplacer une séance
@@ -14495,7 +14534,7 @@ window.CoffreLiaison=(()=>{
   // Seul le geste d’installer envoie cette invitation aux écrans déjà reliés.
   // Elle ne fait partie ni de la sauvegarde ni de la reprise du voyage.
   const PROJECTION="coffre:projection",derniere=new Map();
-  const decoration=id=>Coffre.CATALOGUE.some(o=>o.id===id&&o.cible==="bateau");
+  const decoration=id=>Coffre.CATALOGUE.some(o=>o.id===id);
   let salle,moi,ecrans=[],locale,attente,affichee;
   function brancheProjection(room){
     salle=room;
@@ -14540,10 +14579,10 @@ window.CoffreLiaison=(()=>{
     if(DEMO||attente.voyage!==S.voyage||performance.now()>attente.limite){attente=null;return;}
     const equipement=S.coffre?.equipement?.[attente.id];
     if(!equipement?.actif||equipement.maj!==attente.maj)return;
-    const {peer}=attente;attente=null;
-    const vue=document.querySelector("dialog.bateau-grand[open]");
-    if(vue&&vue!==affichee?.vue)return; // Le tableau garde la main sur un gros plan ouvert sur place.
-    affichee={peer,vue:vue||CoffreUI.voirBateau()};
+    const {peer,id}=attente;attente=null;
+    const avant=CoffreUI.grosPlanOuvert(),vue=CoffreUI.voirAccessoire(id);
+    if(vue===avant&&vue!==affichee?.vue)return; // Le tableau garde la main sur la vue déjà ouverte sur place.
+    affichee={peer,vue};
   }
 
   function gardeAcquis(avant,apres,recu){
@@ -15808,6 +15847,9 @@ const Accueil = (() => {
 .ec-tuile{width:clamp(260px,26vw,380px);background:var(--papier);border:4px solid var(--theme-border);border-radius:28px;padding:18px 20px 20px;display:grid;justify-items:center;gap:8px;text-align:center;box-shadow:0 8px 0 var(--theme-card-shadow),0 18px 40px rgba(8,25,35,.25);cursor:pointer;font-family:var(--texte);color:var(--encre);transition:transform .15s}
 .ec-tuile:hover{transform:translateY(-4px)} .ec-tuile:active{transform:translateY(4px)}
 .ec-tuile img{height:clamp(120px,15vh,180px);animation:aa-berce 3.4s ease-in-out infinite}
+.ec-equipage{display:flex;align-items:end;justify-content:center;gap:4%;width:100%;min-width:0}
+.ec-equipage img{max-width:54%;object-fit:contain}
+.ec-equipage .perro{max-width:40%;animation:none}
 .ec-tuile b{font:800 clamp(1.5rem,2vw,2rem)/1.05 var(--display);color:var(--nuit)}
 .ec-tuile em{font-style:normal;font-weight:700;color:var(--mer)}
 .ec-tuile .go{margin-top:6px;background:var(--corail);color:#fff;font:800 clamp(1.1rem,1.5vw,1.4rem)/1 var(--display);padding:.55em 1.5em;border-radius:999px;box-shadow:0 4px 0 var(--theme-button-shadow)}
@@ -15919,7 +15961,7 @@ const Accueil = (() => {
     const layer = document.getElementById("layer"); let dernier = "", t = null;
     useCap("room").then(room=>{ if (!room || !layer) return;
       const estIndice = cible => cible.matches('dialog.noel-indice-dialog[open]');
-      const zone = () => document.querySelector('dialog.bateau-grand[open],dialog.noel-indice-dialog[open]') || document.querySelector('.panneau:has(.noel-ui)') || layer;
+      const zone = () => document.querySelector('dialog.coffre-grand[open],dialog.noel-indice-dialog[open]') || document.querySelector('.panneau:has(.noel-ui)') || layer;
       // Un dialog natif rend son arrière-plan inerte, y compris à distance.
       // Les rectangles couvrent aussi les boutons d'un dialog en top layer.
       const libelle = b => b.textContent.trim() || b.getAttribute("aria-label") || "";
@@ -16217,7 +16259,9 @@ const Accueil = (() => {
     const s = section("aa-ecran", ""); montre("aa-ecran");
     s.innerHTML = `<div class="ec-haut"><div class="ec-classe">${esc(nomClasse())}</div><div class="ec-date">${esc(dateLongue())}</div><button class="btn petit ec-theme" id="ec-theme">${IC.theme}Thématique</button><span class="pastille" id="ec-tel"></span></div>
       <div class="ec-milieu"><h1>Que fait-on aujourd'hui ?</h1><div class="ec-tuiles">
-        ${ACTIVITES.map(a=>`<button class="ec-tuile ${a.bientot?"bientot":""}" data-act="${a.id}" ${a.bientot?'aria-disabled="true"':""}><img ${a.id==="bateau"?'data-theme-image="bateau"':""} src="${imgAct(a)}" alt=""><b>${esc(a.nom)}</b><em data-etat="${a.id}"></em><i class="go">${a.bientot?"Bientôt":"Jouer"}</i></button>`).join("")}
+        ${ACTIVITES.map(a=>`<button class="ec-tuile ${a.bientot?"bientot":""}" data-act="${a.id}" ${a.bientot?'aria-disabled="true"':""}>
+          ${a.id==="bateau"?`<div class="ec-equipage">${perro("salut")}<img data-theme-image="bateau" src="${imgAct(a)}" alt=""></div>`:`<img src="${imgAct(a)}" alt="">`}
+          <b>${esc(a.nom)}</b><em data-etat="${a.id}"></em><i class="go">${a.bientot?"Bientôt":"Jouer"}</i></button>`).join("")}
       </div></div><div class="mer"></div><div class="mer2"></div>`;
     s.onclick = e=>{ if (e.target.closest("#ec-theme")){ Themes.ouvre(); return; } const a = e.target.closest("[data-act]"); if (a) ouvreActivite(a.dataset.act); const p = e.target.closest("#ec-tel"); if (p && !tbiVuTel){ if (!tbiLance){ tbiLance = true; lanceTBI(); ajouteMaisonTBI(); montre("aa-ecran"); } ongletR = "tel"; montre("scr-tbi"); ouvreReglages(); } };
     const p = s.querySelector('[data-etat="pavillons"]'); if (p) p.textContent = "Tables, additions et soustractions";
