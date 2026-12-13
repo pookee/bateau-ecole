@@ -88,6 +88,7 @@ function nouvelleCamera(opt){
   let rappelImage=0, imageDisponible=0, imageAnalysee=0;
   let surLus=()=>{}, surVue=null, etatEl=null, choixEl=null, boutonEl=null, badgeEl=null, perimees=new Map();
   const vus = new Map(); // carte → {r:lettre, k:lectures, t:vue la dernière fois, c:coins}
+  let indisponibles=[];
   const orientation=orientationCamera(); let repere=null, stableApres=0;
   const CLE = "sorciers-essai-objectif";
   const lsG = k => { try { return localStorage.getItem(k); } catch(e){ return null; } };
@@ -228,7 +229,7 @@ function nouvelleCamera(opt){
     vus.forEach((v,n)=>{ if (t-v.t > 1600){ vus.delete(n); perimees.delete(n); return; }
       const p = perimees.get(n); // carte encore levée depuis la question d'avant : on attend qu'elle bouge
       if (p && (p.r!==v.r || t-p.t > 4500)) perimees.delete(n);
-      if (v.k>=2 && !perimees.has(n)) trouve[n] = v.r; });
+      if (v.k>=2 && !perimees.has(n) && !indisponibles.includes(v.r)) trouve[n] = v.r; });
     dessine(vw, vh);
     const nb = Object.keys(trouve).length;
     if (nb) surLus(trouve);
@@ -245,7 +246,7 @@ function nouvelleCamera(opt){
     const e = Math.max(2, vw/480);
     effaceApres=performance.now()+1000;
     vus.forEach((v,n)=>{ if (v.t!==imageVue) return; // une carte absente de la dernière image ne garde pas de cadre fantôme
-      const vieux = perimees.has(n) || v.k<2 || (opt.gris && opt.gris(n, v)), coul = vieux ? "#9AA9B4" : "#2F9E5B";
+      const vieux = perimees.has(n) || v.k<2 || indisponibles.includes(v.r) || (opt.gris && opt.gris(n, v)), coul = vieux ? "#9AA9B4" : "#2F9E5B";
       g.strokeStyle = coul; g.lineWidth = e*1.5; g.beginPath(); v.c.forEach((p,i)=>i ? g.lineTo(p.x,p.y) : g.moveTo(p.x,p.y)); g.closePath(); g.stroke();
       const cx = v.c.reduce((a,p)=>a+p.x,0)/4, cy = v.c.reduce((a,p)=>a+p.y,0)/4, r = e*9;
       g.fillStyle = coul; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI*2); g.fill();
@@ -253,7 +254,7 @@ function nouvelleCamera(opt){
   }
   return { monte,
     /* question ouverte : lecture rapide ; nouvelle question : les cartes encore levées ne comptent qu'une fois bougées */
-    question(ouverte, nouvelle){ rapide = !!ouverte; if (nouvelle){ revision++; const t = Date.now(); perimees = new Map(); vus.forEach((v,n)=>perimees.set(n, {r:v.r, t})); } },
+    question(ouverte, nouvelle, exclues=[]){ rapide = !!ouverte; indisponibles=exclues; if (nouvelle){ revision++; const t = Date.now(); perimees = new Map(); vus.forEach((v,n)=>perimees.set(n, {r:v.r, t})); } },
     oublie(){ revision++; vus.clear(); perimees.clear(); effaceMarques(); },
     /* une autre activité prend la caméra (ou on quitte l'écran) : elle s'éteint et ne se rallume plus toute seule */
     coupe(){ const v = voulu; voulu = false; if (actif || ouverture) arrete(true); return v; },

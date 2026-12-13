@@ -917,6 +917,69 @@ img{max-width:100%}
 @media(max-width:480px){.ile-tresor{border-radius:18px}.ile-entete h2{font-size:1.5rem}.ile-surtitre{font-size:.7rem;letter-spacing:.1em}.ile-embleme{display:none}.ile-lieu{font-size:.76rem!important;border-width:1px;gap:4px;padding:3px 6px 3px 3px;min-height:32px}.ile-lieu strong{width:22px;height:22px;font-size:.8rem}.ile-carte{min-height:210px}.ile-rose{right:8px;top:7px;font-size:10px}.ile-rose span{font-size:28px}.ile-lettre-scene>.ile-kiko{display:none}.ile-lettre-scene{padding:18px}.ile-lettre{padding:20px}.ile-intro-paysage{height:245px}.ile-intro-bas .btn{width:100%}.ile-intro-texte>span{font-size:1.55rem}.ile-trouvaille{gap:9px}.ile-objet{font-size:65px}.ile-objet.coffre{height:100px}}
 @media(prefers-reduced-motion:reduce){.ile-navire-brume{display:none}.ile-tresor,.ile-tresor *,.ile-tresor *::before,.ile-tresor *::after{animation:none!important;transition:none!important}.ile-particules{display:none}}
 
+/* L’île du Père Noël. Les quatre étiquettes occupent les zones de neige
+   réservées sous les lieux, même quand la carte tient sur un téléphone. */
+.ile-noel{--ile-nuit:#113e50;--ile-ivoire:#fffaf0;border-color:#e4cc94}
+.ile-noel .ile-entete{background:#fffaf0;border-color:#e4dac3}
+.ile-noel .ile-surtitre{color:#993439}
+.ile-noel .ile-embleme{color:#b57720}
+.ile-noel .ile-intro-paysage{height:auto;aspect-ratio:3}
+.ile-noel .ile-intro-paysage>img{display:block;animation:none}
+.ile-noel .ile-intro-voile{background:linear-gradient(0deg,#03263dd9,transparent 46%)}
+.ile-noel .ile-intro-texte{color:#fffdf5;text-shadow:0 2px 6px #00283e}
+.ile-noel .ile-intro-bas>p{max-width:48ch}
+.ile-noel .ile-carte{background:#f6fafc;align-self:center;min-height:0}
+.ile-noel .ile-carte:after{box-shadow:none}
+.ile-noel .ile-lieu{background:#113e50;color:white;border:2px solid white;box-shadow:0 2px 5px #0f395738}
+.ile-noel .ile-lieu strong{background:#fff5da;color:#13384a}
+.ile-noel .ile-lieu.fouille{background:#a12936}
+.ile-noel .ile-carnet{background:#fffaf0;gap:clamp(10px,1.3vw,20px)}
+.ile-noel .ile-carnet h3{color:#983438}
+.ile-noel[data-ile-etape="vote"] .ile-carnet{text-align:center}
+.ile-sac{display:flex;justify-content:center;gap:16px}
+.ile-sac img{width:clamp(72px,9vw,126px);height:clamp(90px,16vh,142px);object-fit:contain}
+.ile-noel .ile-objet{height:clamp(92px,17vh,155px)}
+.ile-noel .ile-trouvaille p{max-width:34ch;text-wrap:pretty}
+.ile-noel .ile-coffre-scene,.ile-noel .ile-celebration{background:radial-gradient(ellipse at 50% 33%,#275d75,#07283e 85%)}
+.ile-noel .ile-grand-coffre{width:min(310px,74%);height:clamp(180px,30vh,265px)}
+.ile-noel .ile-lettre-scene{background:linear-gradient(135deg,#d9ebf0,#fcf6e1)}
+.ile-noel .ile-navire-scene{background:linear-gradient(#071f3c,#318390 60%,#276484 61%,#063557)}
+@media(min-width:851px) and (max-height:800px){
+  .ile-noel .ile-intro-paysage{height:clamp(255px,46vh,396px);aspect-ratio:auto}
+  .ile-noel .ile-intro-paysage>img{object-position:center 32%}
+  .ile-noel .ile-intro-bas{padding:16px 24px}
+  .ile-noel .ile-carnet{padding:14px 22px;gap:11px}
+  .ile-noel .ile-vote-pied{flex-wrap:wrap;gap:8px}
+  .ile-noel .ile-departage .btn{padding:.62em .8em}
+}
+@media(max-width:850px){
+  .ile-noel .ile-messager{display:flex;flex-direction:row;width:auto}
+  .ile-noel .ile-messager .ile-kiko,.ile-noel .ile-coffre-ouvert{width:90px;height:95px;margin:0}
+  .ile-noel .ile-lettre-scene{flex-direction:column}
+  .ile-noel .ile-intro-texte{bottom:12px}
+  .ile-noel .ile-intro-texte>span{font-size:clamp(1.2rem,4vw,1.7rem)}
+  .ile-noel .ile-sac img{width:56px;height:56px}
+  .ile-noel .ile-objet{height:90px}
+  .ile-noel .ile-departage{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ile-noel .ile-departage .btn{padding:.65em .4em;font-size:1rem}
+  .ile-noel .ile-departage .btn:only-child{grid-column:1/-1}
+}
+@media(max-width:620px){
+  .ile-noel .ile-trouvaille{display:grid;grid-template-columns:66px 1fr;gap:8px 14px;padding:12px 18px;text-align:left}
+  .ile-noel .ile-trouvaille .ile-objet{height:66px}
+  .ile-noel .ile-trouvaille p{grid-column:1/-1}
+  .ile-noel .ile-intro-paysage{aspect-ratio:auto;background:#062e47}
+  .ile-noel .ile-intro-paysage>img{height:auto}
+  .ile-noel .ile-intro-texte{position:relative;inset:auto;text-align:center;padding:12px 8px}
+  .ile-noel .ile-intro-texte p{font-size:1rem;margin:2px 0 0}
+  .ile-noel .ile-intro-voile{display:none}
+  .ile-noel .ile-lieu{min-height:32px;font-size:clamp(.65rem,3.05vw,.94rem)!important;border-width:1px}
+}
+.ile-noel .ile-lieu.deja-fouille{background:#e2ecf0;color:#415866;border-color:#7893a0;box-shadow:none}
+.ile-noel .deja-fouille strong{background:#c9dce4;color:#415866}
+.ile-noel .deja-fouille small{display:block;font:600 .74em/1.1 var(--texte)}
+.ile-noel .deja-fouille span{line-height:1.04}
+
 .flotte-demo.carte{width:min(1240px,100%);max-width:1240px;background:#f5efdf;padding:24px;color:#21394a;border:1px solid #d6c9a3;box-shadow:0 24px 80px #071e3955}
 .flotte-demo-titre{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .flotte-demo h2{font:800 clamp(1.4rem,2.5vw,2.3rem)/1.1 var(--display);margin:5px 0}
@@ -1251,14 +1314,22 @@ img{max-width:100%}
 .noel-voyage-album figcaption strong{display:block;margin-top:10px;font:800 1.1rem/1.25 var(--display)}
 .noel-voyage-album figcaption>span{display:block;margin-top:6px;color:#6b755f;font-size:.9rem}
 .noel-voyage-mystere{display:grid;place-items:center;height:150px;color:#a6b69b;font:800 4rem var(--display)}
-.noel-voyage-decouverte{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:center;margin:24px 0}
+.noel-voyage-ecran:has(.noel-voyage-fiche){padding:clamp(14px,2vh,24px) clamp(14px,2vw,26px)!important;margin:auto}
+.noel-ui .noel-voyage-fiche h2{margin:4px 0 12px}
+.noel-voyage-decouverte{display:grid;grid-template-columns:min(38%,42vh) minmax(0,1fr);gap:26px;align-items:center;margin:0 0 18px}
 .noel-voyage-illustration{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#e4efee;border:5px solid #fff0cb;border-radius:16px;box-shadow:0 4px 0 #c6a56733}
-.noel-ui .noel-voyage-decouverte>p{font-size:1.3rem;line-height:1.6}
-.noel-voyage-culture{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.noel-voyage-culture>section{min-width:0;padding:18px;border:1px solid #d9be86;border-radius:14px;background:#fbf0d7}
-.noel-ui .noel-voyage-culture h3{font-size:1.3rem;margin-bottom:12px}
-.noel-voyage-culture p{font-size:1.08rem}
-.noel-voyage-culture .btn{font-size:.9rem;padding:9px 13px}
+.noel-ui .noel-voyage-decouverte>p{margin:0;font-size:clamp(1.1rem,1.75vw,1.5rem);line-height:1.4;text-wrap:pretty}
+.noel-voyage-culture{display:grid;grid-template-columns:1fr 1.8fr 1.1fr;gap:14px}
+.noel-voyage-culture>section{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;min-width:0;padding:14px;border:1px solid #d9be86;border-radius:14px;background:#fbf0d7;text-align:center}
+.noel-voyage-culture .noel-voyage-faune{display:grid;grid-template-columns:40% minmax(0,1fr);gap:12px;background:#f0f5e8;border-color:#b9cbb5;text-align:left}
+.noel-voyage-faune .noel-voyage-animal{height:clamp(140px,20vh,188px)}
+.noel-ui .noel-voyage-culture h3{font-size:clamp(1.2rem,1.75vw,1.5rem);margin:0}
+.noel-ui .noel-voyage-faune h3{margin-bottom:8px}
+.noel-ui .noel-voyage-culture p{font-size:clamp(1rem,1.45vw,1.25rem);line-height:1.28;margin:0;text-wrap:pretty}
+.noel-voyage-culture .btn{display:flex;align-items:center;justify-content:center;gap:.55em;font-size:1.05rem;padding:9px 13px;margin:2px 0 4px;box-shadow:0 3px 0 #123f34;border-color:#204d40}
+.noel-voyage-ecoute::before{content:"";flex:none;width:.76em;height:.9em;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.noel-voyage-ecoute[aria-pressed="true"]::before{clip-path:none;background:linear-gradient(to right,currentColor 34%,transparent 34% 66%,currentColor 66%)}
+.noel-voyage-fiche .noel-actions{margin-top:16px}
 .noel-voyage-message:empty{display:none}
 .noel-voyage-message{color:#984230;font-weight:700}
 .noel-voyage-invitation{text-align:center}
@@ -1267,7 +1338,33 @@ img{max-width:100%}
 .noel-voyage-retour{text-align:center;max-width:750px;margin:auto}
 .noel-voyage-retour>img{width:120px;height:155px;object-fit:contain}
 .noel-voyage-retour>p{font-size:1.3rem;line-height:1.65}
-@media(max-width:599px){.noel-voyage-ecran{padding:18px 14px!important}.noel-voyage-atlas{grid-template-columns:minmax(0,1fr);padding:12px;gap:15px}.noel-voyage-atlas>svg{max-height:330px}.noel-voyage-itineraire{gap:4px}.noel-voyage-itineraire li{padding:8px}.noel-voyage-itineraire strong{font-size:1.15rem}.noel-voyage-itineraire small{font-size:.8rem}.noel-voyage-cap{font-size:1.25rem}.noel-voyage-tampons,.noel-voyage-album{grid-template-columns:minmax(0,1fr)}.noel-voyage-tampon{min-height:150px}.noel-voyage-decouverte{grid-template-columns:minmax(0,1fr);gap:15px}.noel-ui .noel-voyage-decouverte>p{font-size:1.1rem}.noel-voyage-culture{grid-template-columns:minmax(0,1fr)}.noel-voyage-culture>section{padding:15px}.noel-voyage-retour>p{font-size:1.1rem}}
+@media(max-width:599px){.noel-voyage-ecran{padding:18px 14px!important}.noel-voyage-atlas{grid-template-columns:minmax(0,1fr);padding:12px;gap:15px}.noel-voyage-atlas>svg{max-height:330px}.noel-voyage-itineraire{gap:4px}.noel-voyage-itineraire li{padding:8px}.noel-voyage-itineraire strong{font-size:1.15rem}.noel-voyage-itineraire small{font-size:.8rem}.noel-voyage-cap{font-size:1.25rem}.noel-voyage-tampons,.noel-voyage-album{grid-template-columns:minmax(0,1fr)}.noel-voyage-tampon{min-height:150px}.noel-voyage-retour>p{font-size:1.1rem}}
+@media(max-width:850px){
+  .noel-voyage-decouverte{gap:15px}
+  .noel-voyage-culture{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .noel-voyage-culture .noel-voyage-faune{grid-area:1/1/2/-1}
+  .noel-voyage-culture>section{padding:12px}
+}
+@media(max-width:599px){
+  .noel-voyage-fiche{display:grid;grid-template-columns:39% minmax(0,1fr);gap:12px}
+  .noel-voyage-fiche>*{grid-column:1/-1}
+  .noel-voyage-fiche:has(.noel-voyage-illustration) header{grid-area:1/2;align-self:center}
+  .noel-voyage-fiche .noel-surtitre{display:block;font-size:.73rem;text-wrap:balance;letter-spacing:.06em}
+  .noel-ui .noel-voyage-fiche h2{font-size:1.45rem;margin:5px 0 0}
+  .noel-voyage-decouverte{display:contents}
+  .noel-voyage-illustration{grid-area:1/1;align-self:center;border-width:2px}
+  .noel-ui .noel-voyage-decouverte>p{grid-column:1/-1;font-size:1.03rem}
+  .noel-voyage-culture>section{padding:9px}
+  .noel-voyage-culture .btn{font-size:.96rem;gap:.36em;padding:8px}
+  .noel-voyage-faune .noel-voyage-animal{height:128px}
+  .noel-ui .noel-voyage-culture h3{font-size:1.13rem}
+  .noel-voyage-fiche .noel-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 6px}
+  .noel-voyage-fiche .noel-actions .btn{font-size:.98rem;padding:8px}
+}
+@media(max-width:359px){
+  .noel-voyage-culture{grid-template-columns:minmax(0,1fr)}
+  .noel-voyage-culture .noel-voyage-faune{grid-template-columns:minmax(0,1fr);text-align:center}
+}
 
 /* Les découpes suivent le battant du sprite carré : le cadre, le nœud et
    les guirlandes restent immobiles pendant l'ouverture. */
@@ -8812,6 +8909,8 @@ window.Themes = (() => {
   function image(nom,id){
     const affiche=id===undefined;
     if(!valide(id))id=etat.id;
+    // Pendant les défis de l’île, Kiko garde le même costume que sur la carte.
+    if(affiche && /^perroquet-(salut|bravo|tempete)$/.test(nom) && window.IleTresor?.enNoel())id="noel";
     // L'aventure de Noël habille temporairement la vue, jamais le choix enregistré.
     // Le bateau fourni remplace l'image, sans changer le navire ou le grade acquis.
     if(affiche&&window.Noel?.actif?.()&&(nom==="bateau"||/^perroquet-(salut|bravo|tempete)$/.test(nom))){
@@ -10045,7 +10144,8 @@ function accueil(){
   const modes=!noel?Object.keys(Preparation.modes):NoelVoyage.jourDuPole()?["tresor","tempete"]:
     [NoelVoyage.estJourEscale()?"tempete":"matin","tresor"];
   const boutons=()=>modes.map((mode,i)=>{
-    const s=Preparation.get(mode),titre=noel && mode==="tempete"?"La tempête de Noël":Preparation.modes[mode];
+    const s=Preparation.get(mode),titre=noel && mode==="tempete"?"La tempête de Noël":
+      noel && mode==="tresor"?IleTresor.titreNoel:Preparation.modes[mode];
     return `<button class="btn ${mode==="tempete"?"jaune":i===0?"prim":"mer"} big" data-go="${mode}"><span>${titre}</span><small>${s?`${s.questions.length} questions prêtes${s.automatique?" automatiquement":" · ton choix"}`:"Préparation automatique"}</small></button>`;
   }).join("");
   const sansPrenoms = S.eleves.every(e=>!e.prenom.trim());
@@ -10142,7 +10242,11 @@ function modeDemo(on){
 
 function demoIle(express){
   if(!DEMO)return;
-  S.seance=null;S.expeditions={v:1,niveau:0,acquis:{},noms:{0:S.nom}};S.ileDemoCourte=express;
+  // À Noël, on simule la promotion de la Toussaint déjà acquise.
+  // Chaque essai repart de Matelots et laisse Kiko promouvoir l'équipage.
+  const niveau=window.NoelVoyage?.actif()?1:0;
+  S.seance=null;S.expeditions={v:1,niveau,acquis:{},noms:{[niveau]:S.nom}};S.ileDemoCourte=express;
+  majBarre();majMer();
   return rituel("tresor");
 }
 
@@ -10203,12 +10307,14 @@ function corrigeLecture(d){
     QCUR.fixes={};for(const n in d.fixes){const v=d.fixes[n];if(+n>=1&&+n<=NB_CARTES&&(v===""||LET.slice(0,QCUR.q.c.length).includes(v)))QCUR.fixes[n]=v;}
   }
   for(const n in QCUR.fixes||{}){const v=QCUR.fixes[n];if(v)QCUR.rep[n]=v;else delete QCUR.rep[n];}
+  if(QCUR.indisponibles?.length)IleTresor.filtreVote(QCUR);
 }
 function nettoie(a,nb){ const o={}; if(a&&typeof a==="object") for(const k in a){ const n=+k, v=a[k]; if(Number.isInteger(n)&&n>=1&&n<=NB_CARTES&&typeof v==="string"&&LET.indexOf(v)>=0&&LET.indexOf(v)<nb) o[n]=v; } return o; }
 function emitQ(){
   if(!ROOM) return;
   const d = QCUR ? {qid:QCUR.qid, open:QCUR.open, txt:QCUR.q.q.slice(0,280), nb:QCUR.q.c.length,
       bonne: QCUR.revele ? LET[QCUR.bonne] : null, answers:QCUR.rep, fixes:QCUR.fixes||{}, choix:QCUR.q.c, vote:QCUR.bonne===-1||QCUR.type==="ile-vote",
+      ...(QCUR.indisponibles ? {indisponibles:QCUR.indisponibles} : {}),
       kraken:KrakenJeu.info(),
       coffre:Coffre.resume(),
       cartes: actifs().map(e=>[e.n,(e.prenom||"").slice(0,14)])} : {qid:null, podium:podiumRituel, reussites:reussitesRituel, coffre:Coffre.resume(), kraken:KrakenJeu.info()};
@@ -11887,7 +11993,7 @@ window.NoelDonnees = {
       "hymne": "Lofsöngur",
       "audio": {
         "bonjour": null,
-        "hymne": null
+        "hymne": "hymnes/noel-islande.mp3"
       }
     },
     {
@@ -11908,7 +12014,7 @@ window.NoelDonnees = {
       "hymne": "Maamme (hymne de la Finlande)",
       "audio": {
         "bonjour": null,
-        "hymne": null
+        "hymne": "hymnes/noel-laponie.mp3"
       }
     },
     {
@@ -11926,10 +12032,10 @@ window.NoelDonnees = {
       "texte": "Terre en vue… ou plutôt glace en vue ! Le bateau s'arrête au bord de la banquise. Au loin, on aperçoit les lumières de l'atelier du Père Noël.",
       "bonjour": "Joyeux Noël !",
       "animal": "l'ours polaire",
-      "hymne": "un chant de Noël instrumental (je fournirai le fichier)",
+      "hymne": "Vive le vent (version instrumentale)",
       "audio": {
         "bonjour": null,
-        "hymne": null
+        "hymne": "hymnes/noel-pole-nord.mp3"
       }
     }
   ],
@@ -12608,23 +12714,75 @@ window.NoelVoyageUI = (() => {
     if(!visibles())return "";
     return `<section class="noel-ui noel-voyage-souvenirs noel-voyage-animaux"><h3>Les animaux du Grand Nord</h3><div class="noel-voyage-album">${escales().map(e=>{const ok=acquis(e).tamponLe||acquis(e).termineeLe;return `<figure>${ok?animalHTML(e):'<span class="noel-voyage-mystere" aria-hidden="true">?</span>'}<figcaption><strong>${ok?ech(e.animal):"À découvrir"}</strong><span>${ech(e.nom)}</span></figcaption></figure>`;}).join("")}</div></section>`;
   }
-  async function sonsDisponibles(e){
-    const resultat={};
-    await Promise.all(Object.entries(e.audio||{}).filter(([,src])=>typeof src==="string"&&src.trim()).map(async([nom,src])=>{
-      const controle=new AbortController(),delai=setTimeout(()=>controle.abort(),2000);
-      try{const r=await fetch(src,{method:"HEAD",signal:controle.signal});if(r.ok&&!/text\/html/i.test(r.headers.get("content-type")||""))resultat[nom]=src;}catch(_){}finally{clearTimeout(delai);}
-    }));return resultat;
+  function ecouteHTML(e,type){
+    const src=e.audio?.[type];
+    if(typeof src!=="string"||!src.trim())return "";
+    const sujet=type==="bonjour"?"le bonjour":e.id==="pole-nord"?"la musique":"l’hymne";
+    return `<button class="btn mer noel-voyage-ecoute" data-go="noel-voyage-audio-${type}" data-noel-voyage-action="audio-${type}" aria-pressed="false">Écouter ${sujet}</button>
+      <audio preload="none" src="${ech(src)}"></audio>`;
   }
-  function attend(cible,html,sons={}){
+  // Les pistes sont embarquées. Le lecteur les ouvre au premier geste, y compris
+  // sous file://. Le libellé du bouton sert également à la télécommande.
+  function lecteur(racine){
+    const pistes=[...racine.querySelectorAll(".noel-voyage-ecoute")];
+    if(!pistes.length)return;
+    const message=racine.querySelector(".noel-voyage-message");
+    let active=null;
+    function pause(){
+      if(!active)return;
+      active.pause();
+      active=null;
+      window.AmbianceSonore?.suspendre("escale-noel",false);
+    }
+    for(const bouton of pistes){
+      const audio=bouton.nextElementSibling, titre=bouton.textContent;
+      const actualise=()=>{
+        const joue=!audio.paused&&!audio.ended;
+        bouton.setAttribute("aria-pressed",String(joue));
+        bouton.textContent=joue?"Mettre en pause":audio.currentTime&&!audio.ended?titre.replace("Écouter","Reprendre"):titre;
+        if(!joue&&active===audio)pause();
+      };
+      const erreur=()=>{
+        if(active!==audio)return;
+        pause();actualise();
+        message.textContent="Le son n’a pas pu être lu. Tu peux réessayer ou poursuivre l’escale.";
+      };
+      audio.volume=.9;
+      audio.onplay=audio.onpause=audio.onended=actualise;
+      audio.onerror=erreur;
+      bouton.onclick=()=>{
+        if(active===audio){pause();return;}
+        pause();
+        message.textContent="";
+        active=audio;
+        window.AmbianceSonore?.suspendre("escale-noel",true);
+        if(typeof Musique!=="undefined")Musique.stop();
+        if(typeof voixAu!=="undefined")voixAu?.pause();
+        window.speechSynthesis?.cancel();
+        window.AmbianceSonore?.suspendre("parole",false);
+        audio.play().catch(e=>{if(e.name!=="AbortError")erreur();});
+      };
+    }
+    const masque=()=>{if(document.hidden)pause();};
+    document.addEventListener("visibilitychange",masque);
+    window.addEventListener("pagehide",pause);
+    return ()=>{
+      document.removeEventListener("visibilitychange",masque);
+      window.removeEventListener("pagehide",pause);
+      pause();
+    };
+  }
+  function attend(cible,html){
     const generation=gen();
     cible.innerHTML=`<div class="carte noel-ui noel-voyage-ecran">${html}</div>`;cible.scrollTop=0;
     const racine=cible.firstElementChild,titre=racine.querySelector('h2');if(titre){titre.tabIndex=-1;titre.focus({preventScroll:true});}
     return new Promise(resolve=>{
-      let termine=false,audio=null;
-      const fin=action=>{if(termine)return;termine=true;audio?.pause();cible.removeEventListener('click',clic);document.removeEventListener('keydown',clavier);observe.disconnect();if(typeof enAttente!=="undefined")enAttente.delete(annule);resolve(gen()===generation?action:"annuler");};
+      let termine=false;
+      const coupeSon=lecteur(racine);
+      const fin=action=>{if(termine)return;termine=true;coupeSon?.();cible.removeEventListener('click',clic);document.removeEventListener('keydown',clavier);observe.disconnect();if(typeof enAttente!=="undefined")enAttente.delete(annule);resolve(gen()===generation?action:"annuler");};
       const annule=()=>fin("annuler");
       const clic=ev=>{const b=ev.target.closest('[data-noel-voyage-action]');if(!b||b.disabled||!racine.contains(b))return;ev.preventDefault();const action=b.dataset.noelVoyageAction;
-        if(action.startsWith("audio-")&&sons[action.slice(6)]){audio?.pause();audio=new Audio(sons[action.slice(6)]);audio.play().catch(()=>{const msg=racine.querySelector('[role="status"]');if(msg)msg.textContent="Le son n’a pas pu être lu.";});return;}
+        if(action.startsWith("audio-"))return;
         fin(action);
       };
       const clavier=ev=>{if(ev.key==="Escape"){ev.preventDefault();annule();}else if((ev.key==="Enter"||ev.key===" ")&&!/BUTTON|A|INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||"")){const b=racine.querySelector('.prim[data-noel-voyage-action]');if(b){ev.preventDefault();b.click();}}};
@@ -12636,19 +12794,29 @@ window.NoelVoyageUI = (() => {
     const tradition=donnees().portes.find(p=>p.date===e.date);
     return window.NoelImages?.src(e.image)||window.NoelImages?.src(tradition?.image||"");
   }
-  function decouverteHTML(e,sons){
-    const illustration=imageEscale(e), hymne=String(e.hymne||"").replace(/\s*\(je fournirai le fichier\)/i,"");
-    return `<section class="noel-voyage-escale" data-noel-escale="${ech(e.id)}"><header><span class="noel-surtitre">${ech(dateTexte(e.date))} · Escale de Noël</span><h2>${ech(lieu(e))}</h2></header><div class="noel-voyage-decouverte">${illustration?`<img class="noel-voyage-illustration" src="${ech(illustration)}" alt="${ech(e.nom)}">`:""}<p>${ech(e.texte)}</p></div><div class="noel-voyage-culture"><section><h3>Bonjour !</h3><p>${ech(e.bonjour)}</p>${sons.bonjour?bouton("audio-bonjour","Écouter le bonjour"):""}</section><section><h3>L’animal de l’escale</h3><p>${ech(e.animal)}</p></section>${hymne?`<section><h3>${e.id==="pole-nord"?"En musique":"L’hymne"}</h3><p>${ech(hymne)}</p>${sons.hymne?bouton("audio-hymne","Écouter"):""}</section>`:""}</div><p class="noel-voyage-message" role="status"></p><footer class="noel-actions">${bouton("passeport","Tamponner le passeport",true)}${bouton("annuler","Retour à l’accueil")}</footer></section>`;
+  function decouverteHTML(e){
+    const illustration=imageEscale(e);
+    return `<section class="noel-voyage-escale noel-voyage-fiche" data-noel-escale="${ech(e.id)}">
+      <header><span class="noel-surtitre">${ech(dateTexte(e.date))} · Escale de Noël</span><h2>${ech(lieu(e))}</h2></header>
+      <div class="noel-voyage-decouverte">${illustration?`<img class="noel-voyage-illustration" src="${ech(illustration)}" alt="${ech(e.nom)}">`:""}<p>${ech(e.texte)}</p></div>
+      <div class="noel-voyage-culture">
+        <section><h3>Bonjour !</h3><p>${ech(e.bonjour)}</p>${ecouteHTML(e,"bonjour")}</section>
+        <section class="noel-voyage-faune">${animalHTML(e)}<div><h3>L’animal de l’escale</h3><p>${ech(e.animal)}</p></div></section>
+        ${e.hymne?`<section><h3>${e.id==="pole-nord"?"En musique":"L’hymne"}</h3><p>${ech(e.hymne)}</p>${ecouteHTML(e,"hymne")}</section>`:""}
+      </div>
+      <p class="noel-voyage-message" role="status"></p>
+      <footer class="noel-actions">${bouton("passeport","Tamponner le passeport",true)}${bouton("annuler","Retour à l’accueil")}</footer>
+    </section>`;
   }
   async function parcoursEscale(cible=layer){
     const generation=gen(),e=modele().reserveEscale();if(!e)return true;
     actualiseVoyage();
-    const sons=await sonsDisponibles(e);if(gen()!==generation||!cible.isConnected)return false;
+    if(gen()!==generation||!cible.isConnected)return false;
     let vue=acquis(e).tamponLe?"animal":"carte";
     while(gen()===generation){
       const entete=`<header><span class="noel-surtitre">Escale de Noël · ${ech(dateTexte(e.date))}</span><h2>${ech(e.nom)}</h2></header>`;
-      const html=vue==="carte"?`<section class="noel-voyage-escale" data-noel-escale="${ech(e.id)}">${carteHTML()}<footer class="noel-actions">${bouton("decouvrir","Découvrir l’escale",true)}${bouton("annuler","Retour à l’accueil")}</footer></section>`:vue==="decouverte"?decouverteHTML(e,sons):vue==="passeport"?`<section class="noel-voyage-escale" data-noel-escale="${ech(e.id)}">${entete}<p class="noel-voyage-invitation">Un nouveau souvenir dans notre passeport.</p><button class="noel-voyage-tampon noel-voyage-a-tamponner prim" data-go="noel-voyage-tamponner" data-noel-voyage-action="tamponner" data-noel-tampon="${ech(e.id)}"><strong>${ech(lieu(e))}</strong><span>${ech(dateTexte(e.date))}</span><b>Toucher pour tamponner</b></button><footer class="noel-actions">${bouton("annuler","Retour à l’accueil")}</footer></section>`:`<section class="noel-voyage-escale" data-noel-escale="${ech(e.id)}">${entete}<div class="noel-voyage-animal-decouvert">${animalHTML(e)}<h3>${ech(e.animal)}</h3><p>Dans notre album des animaux.</p></div><footer class="noel-actions">${bouton("continuer","Continuer",true)}${bouton("annuler","Retour à l’accueil")}</footer></section>`;
-      const action=await attend(cible,html,sons);if(action==="annuler"||gen()!==generation)return false;
+      const html=vue==="carte"?`<section class="noel-voyage-escale" data-noel-escale="${ech(e.id)}">${carteHTML()}<footer class="noel-actions">${bouton("decouvrir","Découvrir l’escale",true)}${bouton("annuler","Retour à l’accueil")}</footer></section>`:vue==="decouverte"?decouverteHTML(e):vue==="passeport"?`<section class="noel-voyage-escale" data-noel-escale="${ech(e.id)}">${entete}<p class="noel-voyage-invitation">Un nouveau souvenir dans notre passeport.</p><button class="noel-voyage-tampon noel-voyage-a-tamponner prim" data-go="noel-voyage-tamponner" data-noel-voyage-action="tamponner" data-noel-tampon="${ech(e.id)}"><strong>${ech(lieu(e))}</strong><span>${ech(dateTexte(e.date))}</span><b>Toucher pour tamponner</b></button><footer class="noel-actions">${bouton("annuler","Retour à l’accueil")}</footer></section>`:`<section class="noel-voyage-escale" data-noel-escale="${ech(e.id)}">${entete}<div class="noel-voyage-animal-decouvert">${animalHTML(e)}<h3>${ech(e.animal)}</h3><p>Dans notre album des animaux.</p></div><footer class="noel-actions">${bouton("continuer","Continuer",true)}${bouton("annuler","Retour à l’accueil")}</footer></section>`;
+      const action=await attend(cible,html);if(action==="annuler"||gen()!==generation)return false;
       if(action==="decouvrir")vue="decouverte";
       else if(action==="passeport")vue="passeport";
       else if(action==="tamponner"){if(modele().tamponne(e.id)===false)return false;if(typeof Son!=="undefined"){Son.init();Son.tampon();}vue="animal";}
@@ -14675,6 +14843,24 @@ const IleTresor = (() => {
     "La cachette se trouve à droite de la rivière.",
     "Deux oiseaux de pierre gardent l'entrée."
   ];
+  const titreNoel = "L’île au trésor du Père Noël";
+  const lieuxNoel = [
+    {nom:"La grotte de glace",x:25,y:41,detail:"Derrière les stalactites, une lueur bleue danse sur la glace."},
+    {nom:"Le phare",x:75,y:41,detail:"Tout en haut du phare, Kiko soulève une petite trappe."},
+    {nom:"Le traîneau",x:25,y:88,detail:"Sous la couverture du traîneau, un ruban rouge dépasse."},
+    {nom:"L’atelier",x:75,y:88,detail:"Sur l’établi des lutins, une boîte à musique s’ouvre."}
+  ];
+  // À Noël, l’équipage choisit le lieu. Le numéro de la fouille détermine
+  // la découverte, y compris après une reprise de la séance.
+  const trouvailles = [
+    {id:"grelot",nom:"Le grelot d’or",
+      suite:"Secouez le grelot… Un éclat bleu traverse le ciel !"},
+    {id:"etoile",nom:"L’étoile de glace",
+      suite:"À la lumière de l’étoile, Kiko distingue un flocon gravé sur le coffre."},
+    {id:"cle",nom:"La clé du coffre",
+      suite:"La clé porte le même flocon que la serrure du coffre de Kiko !"}
+  ];
+  const enNoel = () => S.seance?.mode==="tresor" && !!S.seance.noelVoyage;
   const nomsDefaut = ["L'Étoile des mers","Le Grand Horizon","L'Intrépide","Le Rêve d'or"];
   const lettre = k => ["A","B","C","D"][k];
   const e = x => esc(String(x ?? ""));
@@ -14692,7 +14878,7 @@ const IleTresor = (() => {
   function normalise(){
     if(!S.seance) return null;
     if(!S.seance.ile || typeof S.seance.ile!=="object"){
-      const p=Expeditions.prevision(S);
+      const p=Expeditions.prevision(S,DEMO && enNoel()?new Date(Noel.date()+"T12:00:00"):undefined);
       S.seance.ile={v:1,niveau:p.niveau,periode:copieJeu(p.periode),nouveau:p.nouveau,grade:p.grade,manches:{},phase:"coffre"};
     }
     const st=S.seance.ile;
@@ -14704,38 +14890,90 @@ const IleTresor = (() => {
   const coffreRepere = (st,avant) => Object.entries(st.manches).some(([n,m])=>+n<avant && m.choix===3 && ["resultat","terminee"].includes(m.phase));
   function sauveEtape(){checkpointRituel();}
   function fermeVote(st){QCUR=null;if(st)delete st.vote;emitQ();}
-  function montre(html,etape){layer.innerHTML=`<section class="ile-tresor" data-ile-etape="${etape}" aria-label="L'île au trésor">${html}</section>`;}
+  function montre(html,etape){layer.innerHTML=`<section class="ile-tresor${enNoel()?" ile-noel":""}" data-ile-etape="${etape}" aria-label="${enNoel()?titreNoel:"L'île au trésor"}">${html}</section>`;}
   const titre = (petit,grand) => `<header class="ile-entete"><div><div class="ile-surtitre">${petit}</div><h2>${grand}</h2></div><span class="ile-embleme" aria-hidden="true">✦</span></header>`;
-  const kiko = (pose="salut") => `<img class="ile-kiko" src="${e(Themes.image("perroquet-"+pose))}" alt="Kiko">`;
+  const kiko = (pose="salut") => enNoel()
+    ? `<img class="ile-kiko" data-theme-preview src="img/theme-noel-perroquet-${pose}.png" alt="Kiko">`
+    : `<img class="ile-kiko" src="${e(Themes.image("perroquet-"+pose))}" alt="Kiko">`;
   const bouton = (go,texte,prim=true) => `<button class="btn ${prim?"prim":""} big" data-go="${go}">${texte}</button>`;
   const particules = () => `<div class="ile-particules" aria-hidden="true">${Array.from({length:18},(_,i)=>`<i style="--i:${i};--x:${(i*37)%100}%"></i>`).join("")}</div>`;
   const cles = n => `<div class="ile-cles" aria-label="${n} clés sur 3">${[1,2,3].map(k=>`<span class="${k<=n?"acquise":""}"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="12" r="7"/><path d="m18 17 15 15m-5-5 4-4m-9-1 4-4"/></g></svg><small>Clé ${k}</small></span>`).join("")}</div>`;
+  // Ne jamais renuméroter les autres lieux : la lettre lue sur la carte de
+  // l’élève et celle du tableau doivent rester identiques pendant les trois tours.
+  function visites(num){
+    if(!enNoel())return [];
+    return Object.entries(S.seance.ile.manches)
+      .filter(([n,m])=>+n<num && m.phase==="terminee" && Number.isInteger(m.choix))
+      .map(([,m])=>lettre(m.choix));
+  }
   function carte(num,choix=null,interactive=false){
-    return `<div class="ile-carte"><img class="ile-carte-image" src="img/ile-carte.webp" alt="Île : grotte en haut à gauche, volcan en haut à droite, épave en bas à gauche, temple gardé par deux oiseaux en bas à droite. Une rivière sépare les deux côtés."><div class="ile-brume" aria-hidden="true"></div><div class="ile-rose" aria-hidden="true"><b>N</b><span>✧</span></div>${lieux.map((l,k)=>`<button class="ile-lieu ${choix===k?"fouille":""}" style="--x:${l.x}%;--y:${l.y}%" ${interactive?`data-go="ile-choix-${k}"`:"disabled"} aria-label="${lettre(k)} — ${e(l.nom)}"><strong>${lettre(k)}</strong><span>${e(l.nom)}</span>${choix===k?'<i class="ile-ondes" aria-hidden="true"></i>':""}</button>`).join("")}<div class="ile-carte-legende">L'île des trois clés</div></div>`;
+    const noel=enNoel(), options=noel?lieuxNoel:lieux;
+    const faits=visites(num);
+    const fond=noel
+      ? '<img class="ile-carte-image" src="img/ile-noel-carte.webp" alt="Île enneigée. En haut, la grotte de glace et le phare. En bas, le traîneau et l’atelier.">'
+      : '<img class="ile-carte-image" src="img/ile-carte.webp" alt="Île : grotte en haut à gauche, volcan en haut à droite, épave en bas à gauche, temple gardé par deux oiseaux en bas à droite. Une rivière sépare les deux côtés."><div class="ile-brume" aria-hidden="true"></div><div class="ile-rose" aria-hidden="true"><b>N</b><span>✧</span></div>';
+    return `<div class="ile-carte">${fond}
+      ${options.map((l,k)=>{
+        const fait=faits.includes(lettre(k));
+        return `<button class="ile-lieu ${fait?"deja-fouille":choix===k?"fouille":""}" style="--x:${l.x}%;--y:${l.y}%"
+          ${interactive&&!fait?`data-go="ile-choix-${k}"`:"disabled"} aria-label="${lettre(k)} — ${e(l.nom)}${fait?", déjà fouillé":""}">
+          <strong>${lettre(k)}</strong><span>${e(l.nom)}${fait?"<small>Déjà fouillé</small>":""}</span>${choix===k?'<i class="ile-ondes" aria-hidden="true"></i>':""}</button>`;
+      }).join("")}
+      ${noel?"":'<div class="ile-carte-legende">L’île des trois clés</div>'}</div>`;
   }
   const listeIndices = num => `<ol class="ile-indices">${indices.slice(0,num).map((t,k)=>`<li class="${k===num-1?"nouveau":""}"><span>${k+1}</span><p>${e(t)}</p></li>`).join("")}</ol>`;
   function intro(n=12){
     const port=destination();
+    if(window.NoelVoyage?.actif()){
+      return `<section class="ile-tresor ile-intro ile-noel" data-ile-etape="intro">
+        ${titre("La grande expédition de Noël",titreNoel)}
+        <div class="ile-intro-paysage"><img src="img/ile-noel-accueil.webp" alt="Le Père Noël survole l’île enneigée en traîneau, près du phare et de son atelier.">
+          <div class="ile-intro-voile"></div><div class="ile-intro-texte"><span>Où est la clé de Kiko ?</span>
+          <p>${Math.max(1,n)} défis · 3 fouilles · 1 trésor</p></div></div>
+        <div class="ile-intro-bas"><p>Les lutins ont caché la clé du coffre de Kiko. À chaque fouille, votez pour un nouveau lieu.
+          ${port?`<small class="ile-suite-voyage">Puis cap sur ${e(port)} !</small>`:""}</p>
+          <div>${bouton("go","Débarquer sur l’île !")}${bouton("non","Pas maintenant",false)}</div></div>
+      </section>`;
+    }
     return `<section class="ile-tresor ile-intro" data-ile-etape="intro">${titre("Une expédition extraordinaire","L'île au trésor")}
       <div class="ile-intro-paysage"><img src="img/ile-carte.webp" alt="Une île mystérieuse avec une grotte, un volcan, une épave et un temple"><div class="ile-intro-voile"></div><div class="ile-intro-texte"><span>Un secret attend votre équipage.</span><p>${Math.max(1,n)} défis · 3 indices · 1 grand trésor</p></div></div>
       <div class="ile-intro-bas"><p>Gagnez les clés, observez la carte et votez ensemble pour choisir où fouiller.${port?`<small class="ile-suite-voyage">Puis cap sur ${e(port)}${window.NoelVoyage?.actif()?" !":" pour le passeport et la carte postale."}</small>`:""}</p><div>${bouton("go","Débarquer sur l'île !")}${bouton("non","Pas maintenant",false)}</div></div></section>`;
   }
   /* Un vote peut être lu par la caméra ou décidé au tableau. En cas d'égalité,
      aucun choix arbitraire : l'enseignante fait départager la classe. */
-  async function vote(st,cle,question,choix,affiche){
+  function filtreVote(v){
+    for(const reponses of [v.rep,v.fixes]){
+      for(const [n,valeur] of Object.entries(reponses||{})){
+        if(v.indisponibles.includes(valeur))delete reponses[n];
+      }
+    }
+  }
+  async function vote(st,cle,question,choix,affiche,indisponibles=[]){
     const generation=GEN, qid=`ile-vote:${S.seance.id}:${cle}`;
+    const permis=choix.map((_,k)=>k).filter(k=>!indisponibles.includes(lettre(k)));
     QCUR=st.vote?.qid===qid?copieJeu(st.vote):{qid,type:"ile-vote",vote:true,q:{q:question,c:choix,ok:-1,n:""},open:true,revele:false,bonne:-1,rep:{}};
+    // En reprenant un vote antérieur à la carte de Noël, conserver les cartes lues.
+    if(enNoel() && cle.startsWith("fouille:")){
+      QCUR.q={...QCUR.q,q:question,c:choix};
+      QCUR.indisponibles=indisponibles;
+      filtreVote(QCUR);
+    }
     QCUR.vote=true;QCUR.type="ile-vote";st.vote=copieJeu(QCUR);sauveEtape();
     affiche();emitQ();majLus();
-    if(QCUR.open){
+    while(QCUR.open){
       const go=await attendre();if(generation!==GEN)return null;
-      if(/^ile-choix-[0-3]$/.test(go)){const k=+go.slice(-1);fermeVote(st);return k;}
+      if(/^ile-choix-[0-3]$/.test(go)){
+        const k=+go.slice(-1);
+        if(!permis.includes(k))continue;
+        fermeVote(st);return k;
+      }
       if(go!=="reveal")return null;
       QCUR.open=false;QCUR.revele=true;st.vote=copieJeu(QCUR);sauveEtape();emitQ();
     }
     const votes=actifs().filter(el=>QCUR.rep[el.n]);
     const comptes=choix.map((_,k)=>votes.filter(el=>QCUR.rep[el.n]===lettre(k)).length);
-    const maximum=Math.max(...comptes), candidats=maximum?comptes.map((c,k)=>c===maximum?k:-1).filter(k=>k>=0):choix.map((_,k)=>k);
+    const maximum=Math.max(...permis.map(k=>comptes[k]));
+    const candidats=permis.filter(k=>comptes[k]===maximum);
     // Le vote est clos : seule la confirmation du résultat (ou le départage)
     // reste actionnable, y compris depuis la télécommande.
     layer.querySelectorAll('[data-go^="ile-choix-"]').forEach(b=>{b.disabled=true;b.removeAttribute("data-go");});
@@ -14743,16 +14981,40 @@ const IleTresor = (() => {
     if(pied){
       pied.innerHTML=`<p>${maximum?(candidats.length===1?`La classe choisit <strong>${e(choix[candidats[0]])}</strong> !`:`Égalité ! Départagez les ${candidats.length} choix.`):"Votez à main levée, puis choisissez ensemble."}</p><div class="ile-departage">${candidats.map(k=>bouton(`ile-choix-${k}`,`${lettre(k)} · ${e(choix[k])}${maximum?` (${comptes[k]})`:""}`,candidats.length===1)).join("")}</div>`;
     }
-    const go=await attendre();if(generation!==GEN)return null;
-    const k=+go.slice(-1);if(!candidats.includes(k))return null;
-    fermeVote(st);return k;
+    while(generation===GEN){
+      const go=await attendre();if(generation!==GEN)return null;
+      if(!/^ile-choix-[0-3]$/.test(go))return null;
+      const k=+go.slice(-1);if(!candidats.includes(k))continue;
+      fermeVote(st);return k;
+    }
+    return null;
+  }
+  function carnetNoel(num){
+    const acquis=trouvailles.slice(0,num-1);
+    if(!acquis.length)return `<div class="ile-sac">${kiko()}</div><h3>À vous de choisir !</h3>`;
+    return `<h3>Dans notre sac</h3>
+      <div class="ile-sac">${acquis.map(t=>`<img src="img/ile-noel-${t.id}.webp" alt="${t.nom}">`).join("")}</div>`;
+  }
+  function resultatNoel(num,choix){
+    const t=trouvailles[num-1], lieu=lieuxNoel[choix], fin=num===3;
+    montre(`${titre(`Fouille ${num} · ${lieu.nom}`,fin?"Vous avez trouvé la clé !":"Une trouvaille dans la neige !")}
+      <div class="ile-expedition ile-decouverte">${carte(num,choix)}
+        <aside class="ile-carnet ile-trouvaille" data-trouvaille="${t.id}">
+          <div class="ile-objet"><img src="img/ile-noel-${t.id}.webp" alt=""></div>
+          <h3>${t.nom}</h3><p>${lieu.detail}</p><p>${t.suite}</p>
+        </aside>
+      </div>
+      <footer class="ile-pied"><p>${fin?"Rejoignons Kiko et son coffre !":"Gardons cette trouvaille dans notre sac."}</p>
+        ${bouton("ile-resultat-suite",fin?"Approcher du coffre":"Continuer l’expédition")}</footer>`,"resultat");
   }
   async function manche(num,moy){
     const st=normalise();if(!st)return false;
     num=Math.max(1,Math.min(3,Math.floor(num)));const generation=GEN;
-    const m=st.manches[num] ||= {phase:"indice",moy:Number(moy)||0,essais:0};
+    const noel=enNoel(),repere=!noel && coffreRepere(st,num);
+    const m=st.manches[num] ||= {phase:noel?"vote":"indice",moy:Number(moy)||0,essais:0};
     if(m.phase==="terminee")return true;
-    const repere=coffreRepere(st,num);
+    // Reprendre directement au vote les anciennes séances de Noël en pause.
+    if(noel && m.phase==="indice")m.phase="vote";
     if(m.phase==="indice"){
       fermeVote(st);sauveEtape();
       montre(`${titre(`Expédition · étape ${num} sur 3`,repere?"Une clé de plus pour notre coffre !":"Une clé. Un nouvel indice.")}<div class="ile-expedition">${carte(num,repere?3:null)}<aside class="ile-carnet">${cles(num)}<h3>${repere?"Le coffre nous attend au temple":"Le carnet de Kiko"}</h3>${listeIndices(num)}<div class="ile-conseil">${kiko()}<p>${repere?"Ces indices confirment votre découverte ! Le coffre est au temple : réunissons les trois clés pour l'ouvrir.":num===1?"Regardez bien les quatre lieux. Lequel peut-on éliminer ?":num===2?"Croisez les deux indices. Où faut-il chercher maintenant ?":"Tous les indices sont réunis. À vous de trouver la cachette !"}</p></div></aside></div><footer class="ile-pied"><p>${m.moy>=.6?"L'équipage a gagné une nouvelle clé !":"Kiko vous confie la clé : chaque effort fait avancer l'expédition."}</p>${bouton("ile-indice-suite",repere?"Retrouver le coffre au temple":"Choisir où fouiller")}</footer>`,"indice");
@@ -14765,12 +15027,24 @@ const IleTresor = (() => {
     }
     while(m.phase==="vote"||m.phase==="resultat"){
       if(m.phase==="vote"){
-        const choix=await vote(st,`fouille:${num}:${m.essais}`,"Où allons-nous fouiller ?",lieux.map(l=>l.nom),()=>montre(`${titre(`Fouille ${num} · le choix de l'équipage`,"Où cache-t-il son trésor ?")}<div class="ile-expedition">${carte(num,null,true)}<aside class="ile-carnet"><h3>Les indices</h3>${listeIndices(num)}<p class="ile-consigne">Levez votre carte A, B, C ou D.</p></aside></div><footer class="ile-pied ile-vote-pied"><p>Discutez, observez… puis votez !</p>${bouton("reveal","Voir les résultats")}</footer>`,"vote"));
+        const options=(noel?lieuxNoel:lieux).map(l=>l.nom), faits=visites(num);
+        const lettres=options.map((_,k)=>lettre(k)).filter(l=>!faits.includes(l));
+        const consigne=lettres.slice(0,-1).join(", ")+" ou "+lettres.at(-1);
+        const choix=await vote(st,`fouille:${num}:${m.essais}`,"Où allons-nous fouiller ?",options,()=>montre(`
+          ${titre(`Fouille ${num} sur 3 · le choix de l’équipage`,noel?"Où allons-nous fouiller ?":"Où cache-t-il son trésor ?")}
+          <div class="ile-expedition">${carte(num,null,true)}
+            <aside class="ile-carnet">
+              ${noel?carnetNoel(num):`<h3>Les indices</h3>${listeIndices(num)}`}
+              <p class="ile-consigne">Levez votre carte ${consigne}.</p>
+            </aside>
+          </div>
+          <footer class="ile-pied ile-vote-pied"><p>Discutez, observez… puis votez !</p>${bouton("reveal","Voir les résultats")}</footer>`,"vote"),faits);
         if(generation!==GEN||choix===null)return false;
         m.choix=choix;m.phase="resultat";sauveEtape();Son.cloche();
       }
-      const l=lieux[m.choix],trouve=m.choix===3,fin=num===3;
-      montre(`${titre(`${repere?"Clé":"Fouille"} ${num} · ${e(l.nom)}`,trouve?(repere?"De retour au coffre du temple":"Vous avez trouvé le coffre !"):e(l.objet))}<div class="ile-expedition ile-decouverte">${carte(num,m.choix)}<aside class="ile-carnet ile-trouvaille"><div class="ile-objet ${trouve?"coffre":""}" aria-hidden="true">${trouve?'<img src="img/coffre-ferme.png" alt="">':l.icone}</div><h3>${trouve?(fin?"Les trois clés sont réunies !":"Trois serrures protègent le trésor"):e(l.objet)}</h3><p>${trouve?(fin?"Vous avez trouvé le bon endroit et réuni les trois clés. Le coffre peut maintenant s'ouvrir !":`Bravo, le trésor est bien ici ! Vous avez ${num} clé${num>1?"s":""} sur 3. Il manque encore ${3-num===1?"une clé":"deux clés"} pour l'ouvrir. Continuons les défis !`):e(l.texte)}</p>${fin&&!trouve?'<p class="ile-aide">Cherchez le lieu où deux oiseaux de pierre gardent l’entrée.</p>':cles(num)}</aside></div><footer class="ile-pied"><p>${fin&&!trouve?"Le carnet de Kiko garde tous vos indices.":trouve?(fin?"Le grand secret est à portée de clé !":"La cachette est trouvée : gagnons les clés restantes !"):"Chaque découverte nous rapproche du secret."}</p>${bouton("ile-resultat-suite",fin?(trouve?"Approcher du coffre":"Relire les indices et réessayer"):trouve?"Gagner la clé suivante":"Continuer l'expédition")}</footer>`,"resultat");
+      const l=lieux[m.choix],fin=num===3,trouve=noel?fin:m.choix===3;
+      if(noel)resultatNoel(num,m.choix);
+      else montre(`${titre(`${repere?"Clé":"Fouille"} ${num} · ${e(l.nom)}`,trouve?(repere?"De retour au coffre du temple":"Vous avez trouvé le coffre !"):e(l.objet))}<div class="ile-expedition ile-decouverte">${carte(num,m.choix)}<aside class="ile-carnet ile-trouvaille"><div class="ile-objet ${trouve?"coffre":""}" aria-hidden="true">${trouve?'<img src="img/coffre-ferme.png" alt="">':l.icone}</div><h3>${trouve?(fin?"Les trois clés sont réunies !":"Trois serrures protègent le trésor"):e(l.objet)}</h3><p>${trouve?(fin?"Vous avez trouvé le bon endroit et réuni les trois clés. Le coffre peut maintenant s'ouvrir !":`Bravo, le trésor est bien ici ! Vous avez ${num} clé${num>1?"s":""} sur 3. Il manque encore ${3-num===1?"une clé":"deux clés"} pour l'ouvrir. Continuons les défis !`):e(l.texte)}</p>${fin&&!trouve?'<p class="ile-aide">Cherchez le lieu où deux oiseaux de pierre gardent l’entrée.</p>':cles(num)}</aside></div><footer class="ile-pied"><p>${fin&&!trouve?"Le carnet de Kiko garde tous vos indices.":trouve?(fin?"Le grand secret est à portée de clé !":"La cachette est trouvée : gagnons les clés restantes !"):"Chaque découverte nous rapproche du secret."}</p>${bouton("ile-resultat-suite",fin?(trouve?"Approcher du coffre":"Relire les indices et réessayer"):trouve?"Gagner la clé suivante":"Continuer l'expédition")}</footer>`,"resultat");
       await attendre();if(generation!==GEN)return false;
       if(fin&&!trouve){m.essais++;m.phase="vote";sauveEtape();continue;}
       m.phase="terminee";sauveEtape();return true;
@@ -14779,22 +15053,23 @@ const IleTresor = (() => {
   }
   function navire(st){
     const fiche=window.Navires?.liste?.[st.niveau]||{};
-    return {image:window.Navires?.image(st.niveau,Themes.actuel())||Themes.image("bateau"),nom:fiche.nom||"Votre nouveau navire",grade:st.grade||fiche.grade||"Équipage d'explorateurs"};
+    return {image:window.Navires?.image(st.niveau,enNoel()?"noel":Themes.actuel())||Themes.image("bateau"),nom:fiche.nom||"Votre nouveau navire",grade:st.grade||fiche.grade||"Équipage d'explorateurs"};
   }
   async function finale(){
     const st=normalise();if(!st||st.phase==="terminee")return true;
     const generation=GEN;
-    // Une séance préparée très courte révèle tout de même les trois indices.
+    // Une séance préparée très courte permet quand même de terminer les trois manches.
     for(let n=1;n<=3;n++){if(st.manches[n]?.phase!=="terminee"){await manche(n,st.manches[n]?.moy??1);if(generation!==GEN)return false;}}
-    if(st.phase!=="bapteme")fermeVote(st);const n=navire(st);
+    if(st.phase!=="bapteme")fermeVote(st);const n=navire(st),noel=enNoel();
     if(st.phase==="coffre"){
-      montre(`${titre("Les trois clés · le dernier secret","Le trésor vous attend")}
-        <div class="ile-coffre-scene">${particules()}<div class="ile-halo"></div><img class="ile-grand-coffre" src="img/coffre-ferme.png" alt="Le coffre au trésor">${cles(3)}<p>Trois clés. Un seul équipage.<br>Prêts à découvrir ce qui se cache à l'intérieur ?</p></div><footer class="ile-pied ile-centre">${bouton("ile-coffre-ouvrir","Ouvrir le grand coffre")}</footer>`,"coffre");
+      montre(`${titre(noel?"L’île du Père Noël":"Les trois clés · le dernier secret",noel?"Le coffre de Kiko":"Le trésor vous attend")}
+        <div class="ile-coffre-scene">${particules()}<div class="ile-halo"></div><img class="ile-grand-coffre" src="${noel?"img/ile-noel-coffre-ferme.webp":"img/coffre-ferme.png"}" alt="Le coffre au trésor">
+        ${noel?`<p>Glissez la clé dans la serrure en forme de flocon.</p>`:`${cles(3)}<p>Trois clés. Un seul équipage.<br>Prêts à découvrir ce qui se cache à l'intérieur ?</p>`}</div><footer class="ile-pied ile-centre">${bouton("ile-coffre-ouvrir","Ouvrir le grand coffre")}</footer>`,"coffre");
       await attendre();if(generation!==GEN)return false;st.phase="lettre";sauveEtape();Son.fanfare();
     }
     if(st.phase==="lettre"){
       montre(`${titre("Le message secret de Kiko","Ce trésor, vous l'avez mérité")}
-        <div class="ile-lettre-scene"><div class="ile-messager">${kiko("bravo")}<img class="ile-coffre-ouvert" src="img/coffre-ouvert.png" alt="Le coffre est ouvert"></div><article class="ile-lettre"><span class="ile-cachet" aria-hidden="true">✦</span><p>À mon incroyable équipage,</p><p>Vous avez cherché, réfléchi et uni vos idées. Aujourd'hui, votre courage et votre entraide ouvrent une nouvelle page de notre voyage.</p><strong>${st.nouveau?"Je vous nomme":"Vous portez fièrement le titre de"}<br><em>${e(n.grade)}</em></strong><p>${st.nouveau?"Et un équipage comme le vôtre mérite un nouveau navire…":"Votre navire et son nom vous attendent. Célébrons cette nouvelle expédition !"}</p><span class="ile-signature">Votre fidèle Kiko</span></article></div><footer class="ile-pied ile-centre">${bouton("ile-lettre-suite",st.nouveau?"Découvrir notre nouveau navire":"Retrouver notre navire")}</footer>`,"lettre");
+        <div class="ile-lettre-scene"><div class="ile-messager">${kiko("bravo")}<img class="ile-coffre-ouvert" src="${noel?"img/ile-noel-coffre-ouvert.webp":"img/coffre-ouvert.png"}" alt="Le coffre est ouvert"></div><article class="ile-lettre"><span class="ile-cachet" aria-hidden="true">✦</span><p>À mon incroyable équipage,</p><p>Vous avez cherché, réfléchi et uni vos idées. Aujourd'hui, votre courage et votre entraide ouvrent une nouvelle page de notre voyage.</p><strong>${st.nouveau?"Je vous nomme":"Vous portez fièrement le titre de"}<br><em>${e(n.grade)}</em></strong><p>${st.nouveau?"Et un équipage comme le vôtre mérite un nouveau navire…":"Votre navire et son nom vous attendent. Célébrons cette nouvelle expédition !"}</p><span class="ile-signature">Votre fidèle Kiko</span></article></div><footer class="ile-pied ile-centre">${bouton("ile-lettre-suite",st.nouveau?"Découvrir notre nouveau navire":"Retrouver notre navire")}</footer>`,"lettre");
       await attendre();if(generation!==GEN)return false;st.phase="navire";sauveEtape();Son.fanfare();
     }
     if(st.phase==="navire"){
@@ -14821,12 +15096,12 @@ const IleTresor = (() => {
       Son.fanfare();
       const port=destination();
       const suite=port && !window.NoelVoyage?.actif()?`À ${e(port)}, le passeport et la carte postale vous attendent.`:"Un seul bateau. Tout un équipage. L'aventure continue.";
-      montre(`${titre("L'île a livré son secret","Hissez les voiles !")}<div class="ile-celebration">${particules()}<div class="ile-halo"></div><img class="ile-navire" src="${e(n.image)}" alt="${e(n.nom)}"><div class="ile-celebration-nom">« ${e(st.nom)} »</div><div class="ile-grade">${e(n.grade)}</div><p>${suite}</p></div><footer class="ile-pied ile-centre">${bouton("ile-celebration-fin",port?`Cap sur ${e(port)} !`:"Reprendre la mer !")}</footer>`,"celebration");
+      montre(`${titre(noel?"L’île du Père Noël a livré son secret":"L'île a livré son secret","Hissez les voiles !")}<div class="ile-celebration">${particules()}<div class="ile-halo"></div><img class="ile-navire" src="${e(n.image)}" alt="${e(n.nom)}"><div class="ile-celebration-nom">« ${e(st.nom)} »</div><div class="ile-grade">${e(n.grade)}</div><p>${suite}</p></div><footer class="ile-pied ile-centre">${bouton("ile-celebration-fin",port?`Cap sur ${e(port)} !`:"Reprendre la mer !")}</footer>`,"celebration");
       await attendre();if(generation!==GEN)return false;st.phase="terminee";sauveEtape();
     }
     return true;
   }
-  return {intro,manche,finale,normalise,lieux,indices};
+  return {intro,manche,finale,normalise,lieux,indices,titreNoel,enNoel,filtreVote};
 })();
 window.IleTresor=IleTresor;
 
@@ -14985,6 +15260,7 @@ function nouvelleCamera(opt){
   let rappelImage=0, imageDisponible=0, imageAnalysee=0;
   let surLus=()=>{}, surVue=null, etatEl=null, choixEl=null, boutonEl=null, badgeEl=null, perimees=new Map();
   const vus = new Map(); // carte → {r:lettre, k:lectures, t:vue la dernière fois, c:coins}
+  let indisponibles=[];
   const orientation=orientationCamera(); let repere=null, stableApres=0;
   const CLE = "bateau-ecole-objectif";
   const lsG = k => { try { return localStorage.getItem(k); } catch(e){ return null; } };
@@ -15125,7 +15401,7 @@ function nouvelleCamera(opt){
     vus.forEach((v,n)=>{ if (t-v.t > 1600){ vus.delete(n); perimees.delete(n); return; }
       const p = perimees.get(n); // carte encore levée depuis la question d'avant : on attend qu'elle bouge
       if (p && (p.r!==v.r || t-p.t > 4500)) perimees.delete(n);
-      if (v.k>=2 && !perimees.has(n)) trouve[n] = v.r; });
+      if (v.k>=2 && !perimees.has(n) && !indisponibles.includes(v.r)) trouve[n] = v.r; });
     dessine(vw, vh);
     const nb = Object.keys(trouve).length;
     if (nb) surLus(trouve);
@@ -15142,7 +15418,7 @@ function nouvelleCamera(opt){
     const e = Math.max(2, vw/480);
     effaceApres=performance.now()+1000;
     vus.forEach((v,n)=>{ if (v.t!==imageVue) return; // une carte absente de la dernière image ne garde pas de cadre fantôme
-      const vieux = perimees.has(n) || v.k<2 || (opt.gris && opt.gris(n, v)), coul = vieux ? "#9AA9B4" : "#2F9E5B";
+      const vieux = perimees.has(n) || v.k<2 || indisponibles.includes(v.r) || (opt.gris && opt.gris(n, v)), coul = vieux ? "#9AA9B4" : "#2F9E5B";
       g.strokeStyle = coul; g.lineWidth = e*1.5; g.beginPath(); v.c.forEach((p,i)=>i ? g.lineTo(p.x,p.y) : g.moveTo(p.x,p.y)); g.closePath(); g.stroke();
       const cx = v.c.reduce((a,p)=>a+p.x,0)/4, cy = v.c.reduce((a,p)=>a+p.y,0)/4, r = e*9;
       g.fillStyle = coul; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI*2); g.fill();
@@ -15150,7 +15426,7 @@ function nouvelleCamera(opt){
   }
   return { monte,
     /* question ouverte : lecture rapide ; nouvelle question : les cartes encore levées ne comptent qu'une fois bougées */
-    question(ouverte, nouvelle){ rapide = !!ouverte; if (nouvelle){ revision++; const t = Date.now(); perimees = new Map(); vus.forEach((v,n)=>perimees.set(n, {r:v.r, t})); } },
+    question(ouverte, nouvelle, exclues=[]){ rapide = !!ouverte; indisponibles=exclues; if (nouvelle){ revision++; const t = Date.now(); perimees = new Map(); vus.forEach((v,n)=>perimees.set(n, {r:v.r, t})); } },
     oublie(){ revision++; vus.clear(); perimees.clear(); effaceMarques(); },
     /* une autre activité prend la caméra (ou on quitte l'écran) : elle s'éteint et ne se rallume plus toute seule */
     coupe(){ const v = voulu; voulu = false; if (actif || ouverture) arrete(true); return v; },
@@ -17646,6 +17922,8 @@ function reponseCarte(m, rotation=0){
 }
 const Tel = (() => {
   let ROOMt=null, TQ=null, rep={}, fixes={}, tbiVu=false, det=null, envoiT=null;
+  // Les lieux déjà fouillés gardent leur lettre sur les cartes et dans la liste.
+  let indisponibles=[];
   const lien=$("#t-lien");
   function cartes(){ if (TQ && TQ.qid && Array.isArray(TQ.cartes)) return TQ.cartes;
     if (window.Classe && Classe.actifs().length) return Classe.presents().map(e=>[e.n,e.prenom]); // version autonome : la classe (appel du jour compris)
@@ -17671,33 +17949,41 @@ const Tel = (() => {
     grille.scrollTop=defilement;
     if (!TQ||!TQ.qid){ $("#t-qk").textContent="Pas de question en cours"; $("#t-qt").textContent= tbiVu ? "Lance le rituel sur le TBI." : (window.BATEAU_AUTONOME ? "Affiche le jeu sur l'ordinateur de la classe." : "Ouvre le jeu sur l'ordinateur du TBI (même lien, même compte)."); }
     else { $("#t-qk").textContent = TQ.vote ? (TQ.open ? "Vote en cours : levez les cartes !" : "Vote terminé") : (TQ.open ? "Question en cours : levez les cartes !" : (TQ.bonne ? "Réponse : "+TQ.bonne : "Question fermée")); $("#t-qt").innerHTML = texteMath(TQ.txt); }
+    if(TQ?.open && indisponibles.length){
+      const choix=LET.filter(l=>!indisponibles.includes(l));
+      $("#t-qk").textContent="Vote en cours · "+(choix.length>1?choix.slice(0,-1).join(", ")+" ou "+choix.at(-1):choix[0]||"Aucun lieu disponible");
+    }
     $("#t-rev").textContent = TQ?.vote ? "Voir les résultats" : "Voir la réponse";
     $("#t-rev").disabled = !(TQ&&TQ.open); $("#t-next").disabled = !(TQ&&TQ.qid&&!TQ.open);
     if (window.EcransAutonome && EcransAutonome.scan) EcransAutonome.scan(cs, rep, TQ);
   }
   function envoie(){ if(ROOMt && TQ && TQ.open && TQ.qid) ROOMt.emit("scan",{qid:TQ.qid,answers:rep,fixes}).catch(()=>{}); }
   /* cartes lues en direct par la caméra (version autonome) */
-  function ajoute(trouve){ let neuf=false; for (const n in trouve) if (fixes[n]===undefined && rep[n]!==trouve[n]){ rep[n]=trouve[n]; neuf=true; }
+  function ajoute(trouve){ let neuf=false; for (const n in trouve) if (fixes[n]===undefined && rep[n]!==trouve[n] && !indisponibles.includes(trouve[n])){ rep[n]=trouve[n]; neuf=true; }
     if (!neuf) return; maj(); if (!envoiT) envoiT=setTimeout(()=>{ envoiT=null; envoie(); },350); }
   async function analyse(file){
+    const qid=TQ?.qid, voteRestreint=indisponibles.length>0;
     const etat=$("#t-etat"); etat.textContent="Lecture des cartes…";
     const url=URL.createObjectURL(file); const img=new Image(); img.src=url;
     try { await img.decode(); } catch(e){ etat.textContent="Impossible d'ouvrir cette photo."; return; }
     await sleep(30);
     if (!det) det = new AR.Detector({dictionaryName:"CARTES40",maxHammingDistance:2});
-    const trouve = {}; const marques=[];
+    const trouve = {}; const marques=[]; let lieuFouille=false;
     for (const cote of [3200,1600]){
       const k=Math.min(1,cote/Math.max(img.naturalWidth,img.naturalHeight));
       const w=Math.round(img.naturalWidth*k), h=Math.round(img.naturalHeight*k);
       const cv=document.createElement("canvas"); cv.width=w; cv.height=h; const g=cv.getContext("2d"); g.drawImage(img,0,0,w,h);
       let ms=[]; try { ms = det.detect(g.getImageData(0,0,w,h)); } catch(e){}
-      ms.forEach(m=>{ const n=m.id+1; if(n>NB_CARTES||trouve[n]) return; trouve[n]=reponseCarte(m);
+      ms.forEach(m=>{ const n=m.id+1; if(n>NB_CARTES||trouve[n]) return;
+        const lettre=reponseCarte(m); if(indisponibles.includes(lettre)){lieuFouille=true;return;} trouve[n]=lettre;
         const c=m.corners.map(p=>({x:p.x/k,y:p.y/k})); marques.push({n,c,r:trouve[n]}); });
       await sleep(10);
     }
+    if((voteRestreint||indisponibles.length) && (TQ?.qid!==qid||!TQ?.open)){URL.revokeObjectURL(url);etat.textContent="";return;}
     for(const n in trouve) if(fixes[n]===undefined) rep[n]=trouve[n];
     const nb=Object.keys(trouve).length;
     etat.textContent = nb ? `${nb} carte${nb>1?"s":""} lue${nb>1?"s":""} sur cette photo.` + (TQ&&TQ.open?" Envoyé au TBI.":"") : "Aucune carte lue. Rapproche-toi, évite le contre-jour et vérifie que les cartes sont bien droites.";
+    if(lieuFouille)etat.textContent=(nb?etat.textContent+" ":"")+"Les cartes des lieux déjà fouillés ne comptent pas.";
     // aperçu
     const ap=$("#apercu"); const k=Math.min(1,900/img.naturalWidth); ap.width=img.naturalWidth*k; ap.height=img.naturalHeight*k;
     const g=ap.getContext("2d"); g.drawImage(img,0,0,ap.width,ap.height);
@@ -17712,10 +17998,15 @@ const Tel = (() => {
     $("#t-grid").onclick=e=>{
       const b=e.target.closest("[data-carte]");if(!b||!TQ?.open)return;
       const n=+b.dataset.carte,qid=TQ.qid,nom=cartes().find(x=>x[0]===n)?.[1]||"Carte "+n;
-      const d=panneau(`<h2>Corriger la réponse de ${esc(nom)}</h2><p>La correction reste prioritaire sur la caméra pour cette question.</p><div class="correction-choix">${(TQ.choix||LET.slice(0,TQ.nb)).map((c,i)=>`<button class="btn" data-reponse="${LET[i]}">${LET[i]} · ${texteMath(c)}</button>`).join("")}<button class="btn" data-reponse="">Non lu</button><button class="btn" data-reponse="auto">Revenir à la caméra</button></div>`);
+      const choix=(TQ.choix||LET.slice(0,TQ.nb)).map((c,i)=>{
+        const bloque=indisponibles.includes(LET[i]);
+        return `<button class="btn" data-reponse="${LET[i]}"${bloque?" disabled":""}>${LET[i]} · ${texteMath(c)}${bloque?" (déjà fouillé)":""}</button>`;
+      }).join("");
+      const d=panneau(`<h2>Corriger la réponse de ${esc(nom)}</h2><p>La correction reste prioritaire sur la caméra pour cette question.</p><div class="correction-choix">${choix}<button class="btn" data-reponse="">Non lu</button><button class="btn" data-reponse="auto">Revenir à la caméra</button></div>`);
       d.onclick=e=>{const c=e.target.closest("[data-reponse]");if(!c)return;
         if(!TQ?.open||TQ.qid!==qid){d.remove();return;}
-        const v=c.dataset.reponse;if(v==="auto")delete fixes[n];else{fixes[n]=v;if(v)rep[n]=v;else delete rep[n];}
+        const v=c.dataset.reponse;if(indisponibles.includes(v))return;
+        if(v==="auto")delete fixes[n];else{fixes[n]=v;if(v)rep[n]=v;else delete rep[n];}
         maj();envoie();d.remove();
       };
     };
@@ -17741,8 +18032,15 @@ const Tel = (() => {
       lien.textContent = tbiVu ? (auto?"Écran relié":"TBI relié") : (auto?"Écran non relié":"Recherche du TBI…"); lien.style.background=tbiVu?"#D9F0E1":"#fff"; lien.style.color=tbiVu?"#1f6b3d":"var(--gris)";
       if (auto){ clearTimeout(rappelT); if (tbiVu){ EcransAutonome.rappel($("#t-rappel"), false); $("#t-auto").innerHTML=""; } else rappelT = setTimeout(()=>EcransAutonome.rappel($("#t-rappel"), !tbiVu, ouvreRelier), 4000); }
       maj(); }, ()=>{});
-    ROOMt.on("q", m=>{ const d=m.data||{}; const neuve = !TQ || d.qid!==TQ.qid; if(neuve){ rep=nettoie(d.answers,d.nb||4); fixes=d.fixes||{}; $("#apercu").hidden=true; $("#t-etat").textContent=""; } if(!d.open) rep=nettoie(d.answers,d.nb||4); TQ=d;
-      if (window.CameraDirect) CameraDirect.question(!!(d.qid && d.open), neuve && !!d.qid); maj(); }, ()=>{});
+    ROOMt.on("q", m=>{ const d=m.data||{}; const neuve = !TQ || d.qid!==TQ.qid;
+      if(neuve){ rep=nettoie(d.answers,d.nb||4); fixes={...d.fixes}; $("#apercu").hidden=true; $("#t-etat").textContent=""; }
+      if(!d.open) rep=nettoie(d.answers,d.nb||4); TQ=d;
+      indisponibles=d.vote&&Array.isArray(d.indisponibles)?LET.filter(l=>d.indisponibles.includes(l)):[];
+      if(indisponibles.length){
+        for(const n in rep)if(indisponibles.includes(rep[n]))delete rep[n];
+        for(const n in fixes)if(indisponibles.includes(fixes[n]))delete fixes[n];
+      }
+      if (window.CameraDirect) CameraDirect.question(!!(d.qid && d.open), neuve && !!d.qid, indisponibles); maj(); }, ()=>{});
     setInterval(()=>{ if(TQ&&TQ.open&&Object.keys(rep).length) envoie(); },3000);
   }
   window.addEventListener("coffrechange",e=>{if(TQ)TQ.coffre=e.detail;});
