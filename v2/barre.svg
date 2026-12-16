@@ -1,0 +1,18 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="laiton" x2="0.35" y2="1">
+      <stop stop-color="#fff5a4"/><stop offset="0.5" stop-color="#ffce40"/><stop offset="1" stop-color="#ff9628"/>
+    </linearGradient>
+    <g id="bras" stroke="#984b12" stroke-width="1.25" fill="url(#laiton)">
+      <path d="M29 5a3 3 0 0 1 6 0l-1 6v21h-4V11z"/>
+      <rect x="28" y="9" width="8" height="3" rx="1.5"/>
+    </g>
+  </defs>
+  <use href="#bras"/><use href="#bras" transform="rotate(45 32 32)"/><use href="#bras" transform="rotate(90 32 32)"/>
+  <use href="#bras" transform="rotate(135 32 32)"/><use href="#bras" transform="rotate(180 32 32)"/>
+  <use href="#bras" transform="rotate(225 32 32)"/><use href="#bras" transform="rotate(270 32 32)"/><use href="#bras" transform="rotate(315 32 32)"/>
+  <circle cx="32" cy="32" r="21.5" fill="none" stroke="#9e4e10" stroke-width="7"/>
+  <circle cx="32" cy="31" r="21.5" fill="none" stroke="url(#laiton)" stroke-width="5.5"/>
+  <circle cx="32" cy="32" r="10" stroke="#9e4e10" fill="url(#laiton)"/>
+  <circle cx="32" cy="32" r="5.5" fill="#08749c" stroke="#fffaac" stroke-width="1.5"/>
+</svg>

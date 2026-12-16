@@ -1,0 +1,270 @@
+/* Questions, feedback et commandes au clavier ou à distance */
+.activite{font-size:clamp(22px,2.1vw,38px)}
+.activite .objet{width:1.75em;margin-right:.16em}
+.compteurs{gap:.9em;font:700 1rem/1.1 var(--titre);border-radius:2em;padding:.6em 1em;margin-right:.32em;background:#00254eb0;border:1px solid #fff5}
+.compteurs>span{gap:.3em}
+.compteurs .i-bateau{color:#ffdc54}
+.quiz,.panneau,.exploration{width:min(100%,61rem);margin:auto;animation:apparition .24s ease both}
+.quiz{padding-top:2.6vh;display:flex;flex-direction:column;gap:clamp(14px,3vh,48px)}
+.niveau,.ligne{justify-content:space-between;gap:1em}
+.niveau{font:700 1.18rem/1.15 var(--titre);text-shadow:0 2px 2px #042349}
+.niveau>span:last-child{color:#ffde62}
+.pas{display:flex;flex:1;justify-content:center;gap:.45em;max-width:45%}
+.pas i{height:.46em;flex:1;border-radius:20px;background:#082752a1;border:1px solid #ebffff5e}
+.pas .ici{background:var(--or)}
+.pas .bon{background:#52efb9}
+.pas .faux{background:#ff726c}
+#chrono{min-width:5.25em;background:#ffd95c;color:#352644;border-radius:40px;padding:.42em .55em;font:800 1.12rem/1 var(--titre)}
+#chrono.urgent{background:#b12441;color:#fff}
+.consigne,.panneau,dialog{background:var(--papier);color:var(--encre);box-shadow:0 6px 0 #e7d4a9,0 10px 0 #05275c54,0 16px 44px #001c483f;border-radius:var(--rond);border:3px solid white}
+.consigne{display:grid;place-items:center;min-height:25vh;padding:1.28rem 1.6rem}
+.consigne h1{font-size:clamp(32px,min(3.55vw,6.1vh),78px);line-height:1.18;text-align:center;text-wrap:balance;letter-spacing:-.02em}
+.consigne em{color:#05669c;font-style:normal}
+.choix{display:grid;gap:clamp(14px,1.3vw,26px);grid-template-columns:repeat(2,minmax(0,1fr));margin:.45rem 0}
+.choix.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.reponse{
+  --accent:#1567c7;--fond:#eff8ff;
+  color:var(--encre);background:var(--fond);font:700 clamp(24px,2.23vw,53px)/1.07 Atkinson,sans-serif;
+  min-height:clamp(76px,10.6vh,150px);border:3px solid white;text-align:left;justify-content:flex-start;padding:.48em .62em;
+  border-radius:.72em;box-shadow:0 5px 0 #adc7dc,0 10px 14px #01205280;gap:.57em;
+}
+.reponse:nth-child(2){--accent:#8a3cba;--fond:#faf2ff}
+.reponse:nth-child(3){--accent:#bc5010;--fond:#fff4e5}
+.reponse:nth-child(4){--accent:#01837e;--fond:#e1fff9}
+.reponse>span:first-child{display:grid;place-items:center;width:1.85em;height:1.85em;flex:none;border-radius:50%;background:var(--accent);color:white;font:800 .93em/1 var(--titre)}
+.reponse .i{margin-left:auto}
+.reponse.correct{--accent:#0c764d;background:#ceffe6;color:#105438;border-color:#56e4a6;box-shadow:0 5px #198a60}
+.reponse.incorrect{--accent:#b22b3c;color:#90162e;background:#ffe5e1;border-color:#ff8f91;box-shadow:0 5px #ac4451}
+.reponse.autre{background:#e8f4ffce;color:#284360;box-shadow:none;border-color:transparent}
+.corrige .consigne{min-height:16vh;padding:.9em}
+.corrige .consigne h1{font-size:clamp(28px,min(3vw,5.3vh),64px)}
+.corrige .reponse{min-height:clamp(62px,8.4vh,128px);padding-block:.32em}
+.corrige{gap:clamp(14px,2.3vh,32px)}
+.explication{margin-top:.2em;background:#073e57e6;border:2px solid #59dfb1;color:white;padding:.84em 1.2em .84em 8em;min-height:6.25em;border-radius:1.1em;position:relative;display:flex;align-items:center}
+.explication img{height:7.8em;width:8em;object-fit:contain;object-position:center bottom;position:absolute;bottom:0;left:-.4em;filter:drop-shadow(0 3px 4px #04163580)}
+.explication h2{color:#87ffd1;display:flex;align-items:center;gap:.56em;flex-wrap:wrap}
+.explication h2 span{font-size:.77em;color:#ffdf72}
+.explication p{margin-top:.2em;font-size:1.17em}
+.explication.erreur{background:#321e59eb;border-color:#c49ff1}
+.erreur h2{color:#ffbcab}
+.commandes,.actions,.stats{display:flex;gap:.82em;align-items:center;justify-content:center}
+.commandes{margin:.65em 0}
+.primaire,.secondaire,.lien,.choix-option,.estimations button,.temps button{font:800 1.14rem/1.1 var(--titre);border-radius:.82em;padding:.62em 1.15em;min-height:46px}
+.primaire{background:linear-gradient(#ffe97e,#ffb922);color:#4d3009;border:2px solid #fffaac;box-shadow:0 4px #cf721b,0 7px 9px #02183c35}
+.secondaire{color:white;border:1.5px solid #ffffff8a;background:#072655a6}
+.lien{display:inline-flex;align-items:center;justify-content:center;gap:.4em;font-size:1rem;text-align:center;color:#055991;text-decoration:underline;text-underline-offset:.19em}
+.lien .i{flex:none}
+.panneau,.exploration{margin-block:clamp(20px,4vh,40px) auto}
+.panneau{padding:1.5em 2em}
+.panneau small,.fiche small{font-weight:700;font-size:.81em;color:#006661;text-transform:uppercase;letter-spacing:.065em}
+.panneau p{line-height:1.32}
+.panneau h1{font-size:clamp(34px,3.8vw,64px)}
+.bilan{display:flex;align-items:center;gap:1.8rem;max-width:53rem;margin-block:auto;transform:translateY(.6em)}
+.bilan>img,.bilan>.objet{width:29%;min-width:0;height:auto}
+.resultats{flex:1}
+.resultats h1{margin:.2em 0}
+.resultats p{margin:.45em 0}
+.stats{align-items:stretch;gap:.55rem;margin:1.2em 0}
+.stats b{display:flex;flex-direction:column;gap:.12em;justify-content:center;align-items:center;flex:1;font:800 1.6em/1.2 var(--titre);padding:.57em .25em;background:#dcf4f4;border-radius:.64em}
+.stats small{font:700 .5em/1.3 Atkinson,sans-serif}
+.stats .coeurs,.stats .cles{font-size:.73em;padding:.16em 0}
+.stats .cles{color:#b16b03}
+.actions{justify-content:flex-start;margin-top:1.1em}
+.exploration{text-align:center}
+.exploration .niveau{justify-content:center}
+.exploration .cles{font-size:1.45em}
+.exploration h1{font-size:1.85em}
+.paysage{position:relative;width:min(100%,105vh);aspect-ratio:16/9;background:url('illustrations/ile.webp') center / cover no-repeat;border:4px solid white;border-radius:var(--rond);box-shadow:0 6px 0 #00244b77;margin:1em auto 1.4em}
+.paysage button{font:800 1.28rem/1 var(--titre);width:29%;top:46%;bottom:8%;position:absolute;flex-direction:column;justify-content:space-between;color:var(--encre)}
+.paysage button:nth-child(1){left:6%}
+.paysage button:nth-child(2){left:35.5%}
+.paysage button:nth-child(3){right:6%}
+.paysage b,.paysage span{display:grid;place-items:center;background:var(--or);border:2px solid #fff8ac;box-shadow:0 4px #c3691f,0 6px 8px #00294480}
+.paysage b{border-radius:50%;width:2.15em;height:2.15em;animation:flotte 2.8s infinite ease-in-out}
+.paysage span{border-radius:2em;padding:.38em .74em;background:#073660e8;color:white;border-color:white;box-shadow:0 4px #002a60}
+.paysage button:disabled b{background:#006b5f;color:white;box-shadow:0 3px #013963;animation:none}
+.paysage button:disabled span{opacity:.83}
+@keyframes flotte{50%{translate:0 -.26em}}
+
+/* Carte du monde, escale et journal */
+.atlas{margin:2vh auto 0;padding:1em 1.32em;width:min(100%,125vh)}
+.atlas h1{font-size:1.75em}
+.atlas .lien{padding:.35em}
+.monde{overflow:hidden;border-radius:.9em;margin:.45em 0 .76em;box-shadow:0 0 0 1px #93dad8;background:#85e0eb}
+.atlas-monde{display:block;width:100%}
+.lire,.fiche{display:flex;gap:1em;align-items:center}
+.lire .bouton,.ligne .bouton{width:2.5rem;height:2.5rem;background:#e0edf4;color:#163f62;box-shadow:none;min-width:44px;min-height:44px}
+.fiche{flex:1}
+.fiche h2{font-size:1.5em;margin:.09em 0}
+.fiche img{width:24%;height:6em;object-fit:cover;border-radius:.8em}
+.fiche p{font-size:.95em}
+.escale .fiche{margin:1em 0}
+.escale .fiche img{width:40%;height:12em}
+.decouvertes{display:flex;gap:.6em;margin-bottom:1.5em}
+.decouvertes p{flex:1;background:#e1f3eb;padding:1em;border-radius:1em}
+.decouvertes b{display:block;color:#03615b}
+.carnet{max-width:52em}
+.carnet h2{margin:.88em 0 .56em}
+.timbres{display:grid;grid-template-columns:repeat(4,1fr);gap:1em}
+.timbres button{display:flex;flex-direction:column;gap:.5em;box-shadow:0 4px 10px #04295220;border-radius:.4em;padding:.35em .35em .54em;background:white;font:700 1.05rem/1.1 var(--titre)}
+.timbres img{width:100%;aspect-ratio:1.47;object-fit:cover}
+.historique{display:flex;align-items:center;gap:1em;border-top:1px solid #c7dce4;padding:.6em 0}
+.historique b:first-of-type{flex:1}
+.historique .objet{width:2.6em}
+.note{font-size:.9em;color:#496079;margin-top:1.3em}
+
+/* Contrôles ponctuels */
+dialog{padding:1.28em 1.65em;width:min(95vw,27em);max-width:calc(100vw - 20px);max-height:90svh;overscroll-behavior:contain}
+dialog::backdrop{background:#021a40af;backdrop-filter:blur(7px)}
+dialog[open]{display:flex;flex-direction:column;gap:.8em;animation:apparition .17s ease-out}
+dialog .ligne{margin-bottom:.18em}
+dialog h2{font-size:1.55em}
+dialog .note{margin:0}
+dialog .lien{padding:.3em}
+dialog .choix-option,dialog .secondaire,.temps button,.estimations button{background:#e1eff5;color:var(--encre);font-size:1em}
+dialog .choix-option{justify-content:space-between;text-align:left}
+.choix-option b{color:#006258}
+fieldset{border:0;min-width:0;margin:0;padding:0}
+legend{font-weight:700;margin-bottom:.6em}
+.temps,.estimations{display:grid;grid-template-columns:repeat(4,1fr);gap:.5em}
+.temps button{padding:.54em .2em}
+.temps [aria-pressed=true]{background:#075ca1;color:white}
+.estimations{grid-template-columns:repeat(2,1fr)}
+.estimations button{flex-direction:column;gap:.2em;padding:.74em .12em}
+.estimations b{font-size:1.4em}
+.guide{display:flex;gap:.75em;align-items:center}
+.guide img{width:29%}
+.qr svg{display:block;margin:auto;width:min(90%,33vh);height:auto}
+.attente{margin:auto;max-width:26rem;text-align:center}
+.attente img{width:5em;margin-bottom:.5em}
+.attente p{margin:1em 0}
+#avis:not(:empty){position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);z-index:3;background:#031e47f0;font-weight:700;border-radius:.9rem;box-shadow:0 3px 12px #0025;padding:.75em 1.2em;width:max-content;max-width:90%}
+@media(min-width:761px) and (max-height:770px){
+  .quiz{gap:15px}
+  .corrige .reponse{min-height:62px;font-size:clamp(22px,2vw,30px)}
+  .corrige .explication{font-size:17px}
+  .corrige .consigne{min-height:104px}
+  .panneau{padding:1em 1.5em}
+  .atlas{width:min(100%,115vh)}
+  .fiche img{height:4.7em}
+}
+@media(max-width:900px){
+  .activite .objet{display:none}
+  .compteurs{font-size:.86em}
+  .reponse{font-size:2.6vw}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+  .activite{display:none}
+  .compteurs{margin:0 auto 0 0;gap:.55em;padding:.48em .72em;font-size:clamp(14px,3.6vw,22px)}
+  .compteurs>span{white-space:nowrap;gap:.2em}
+  .compteurs .i-bateau{display:none}
+  header nav:has(.compteurs){flex:1}
+  .quiz{margin:0 auto;padding-top:1.2rem;gap:1rem}
+  .niveau{font-size:1rem;gap:.56em;position:relative;flex-wrap:wrap;padding-bottom:.9em}
+  .pas{position:absolute;left:0;right:0;bottom:0;max-width:none;gap:.3em}
+  #chrono{font-size:1rem}
+  .consigne,.corrige .consigne{padding:1em .72em;min-height:7em}
+  .consigne h1,.corrige .consigne h1{font-size:clamp(23px,6.35vw,38px)}
+  .choix,.choix.n3{grid-template-columns:minmax(0,1fr);gap:.8em}
+  .reponse,.corrige .reponse{padding:.3em .55em;min-height:2.83em;font-size:clamp(20px,5.1vw,30px);box-shadow:0 3px #0e356b80}
+  .reponse>span:first-child{width:1.7em;height:1.7em}
+  .corrige .reponse{min-height:2.3em;padding-block:.22em}
+  .corrige .explication{font-size:.84em;padding:1em}
+  .explication img{width:4.5em;height:4.4em;left:auto;bottom:auto;top:-.55em;right:.4em}
+  .explication h2{font-size:1.27em;gap:.18em;padding-right:2.9em}
+  .explication h2 span{width:100%;font-size:.87em}
+  .explication p{margin-top:.62em}
+  .commandes{margin:0}
+  .commandes>*{width:100%;font-size:1.05rem;padding:.7em .5em}
+  .panneau{padding:1em}
+  .panneau h1{font-size:1.85em}
+  .bilan{margin-top:1.6em;flex-direction:column;gap:.7em;text-align:center;transform:none}
+  .bilan>img,.bilan>.objet{width:7.5rem}
+  .stats{font-size:.75rem}
+  .stats .coeurs,.stats .cles{font-size:.62em}
+  .bilan .actions{flex-direction:column;gap:.25rem}
+  .actions .primaire{width:100%}
+  .atlas .ligne,.fiche,.decouvertes{flex-direction:column}
+  .atlas .ligne{gap:.25em}
+  .lire{position:relative;gap:.34em;align-items:flex-start}
+  .lire .bouton{position:absolute;top:3em;z-index:1;background:#fff}
+  .lire .bouton:last-child{right:0}
+  .fiche{gap:.72em}
+  .fiche img,.escale .fiche img{width:100%;height:9em}
+  .escale .primaire{width:100%;font-size:1.1rem}
+  .timbres{grid-template-columns:1fr 1fr}
+  .historique{gap:.52em;font-size:.86em}
+  .historique .objet{width:2.1em}
+  .exploration{margin:auto}
+  .exploration .niveau{flex-direction:column}
+  .exploration h1{font-size:1.5em}
+  .paysage{width:100%;aspect-ratio:1.3;background-position:50% top;background-size:100% auto;background-color:#047a9a;border-width:2px}
+  .paysage button{top:38%;bottom:7%;font-size:clamp(16px,4.1vw,24px)}
+  .paysage button:nth-child(1){left:3%}
+  .paysage button:nth-child(3){right:3%}
+  .paysage span{padding:.5em .2em;width:100%}
+  dialog{padding:1.16em}
+}
+@media(max-width:360px){
+  .compteurs{font-size:13px}
+  .compteurs .coeurs{gap:.12em}
+  .niveau{font-size:.9em}
+  dialog{font-size:.93rem}
+}
+
+@media(max-height:740px) and (max-width:760px){
+  .quiz{gap:.65em;padding-top:.82em}
+  .choix{gap:.61em}
+  .consigne,.corrige .consigne{padding:.75em .46em;min-height:5em}
+  .corrige .explication{padding:.7em}
+}
+
+
+/* Entre deux questions, toute la largeur du tableau revient au voyage. */
+.route{display:flex;align-items:center;justify-content:space-between;font:700 1rem/1.1 var(--titre);gap:1.75em;margin:.6em 0;white-space:nowrap}
+.route .piste{flex:1;background:#ffffff45;height:.38em}
+.traversee{position:relative;min-height:290px;flex:1;margin:calc(-1 * (var(--haut) + var(--barre))) calc(-1 * var(--marge)) 0;
+  background:linear-gradient(#00264880,transparent 36%,transparent 73%,#032850 99%),url("illustrations/large.webp") center / 100% 100% no-repeat}
+.traversee.orage{background-image:linear-gradient(#00194180,transparent 35%,transparent 70%,#032850 99%),url("illustrations/tempete.webp")}
+.traversee canvas{position:absolute;inset:0;width:100%;height:100%}
+.traversee .route{position:absolute;bottom:1%;left:var(--marge);right:var(--marge);text-shadow:0 2px 6px #00234b}
+#jeu:has(.traversee){background:#032850}
+#jeu:has(.traversee) header{z-index:1}
+#jeu:has(.traversee) .activite{filter:drop-shadow(0 1px 5px #00234b)}
+.corrige{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;width:100%;padding-top:1rem;margin:0 auto;gap:.95rem 1.6rem}
+.corrige .niveau,.corrige .reponse:not(.correct){display:none}
+.corrige .consigne{background:none;color:white;min-height:0;box-shadow:none;padding:0;border:none;justify-content:start}
+.corrige .consigne h1{font-size:clamp(23px,2.1vw,48px);text-align:left;text-wrap:pretty;line-height:1.12}
+.corrige .consigne em{color:#ffdd6b}
+.corrige .choix{display:flex;margin:0;justify-content:flex-end}
+.corrige .reponse.correct{font-size:clamp(22px,1.9vw,42px);width:100%;min-height:2.68em}
+.corrige .commandes{grid-column:1/-1;display:flex;margin:.25rem 0 0;gap:1.5rem}
+.corrige .explication{flex:1;font-size:.95rem;margin:0;padding:.85rem 1rem;min-height:5.7em}
+.corrige .explication:has(img){padding-left:7em}
+.corrige .explication img{height:6.3em;width:6.5em}
+.corrige .explication h2{font-size:1.28em}
+.corrige .primaire{flex:none}
+.traversee+.bilan{margin:1rem auto 0;transform:none;width:100%;max-width:70rem;padding:1.2em 1.55em}
+.traversee+.bilan>img,.traversee+.bilan>.objet{display:none}
+.traversee+.bilan .resultats{display:grid;grid-template-columns:1fr 1fr;gap:0 1em}
+.traversee+.bilan .resultats>*{grid-column:1;margin:.06em 0}
+.traversee+.bilan h1{font-size:1.85em}
+.traversee+.bilan .stats{grid-column:2;grid-row:1/4}
+.traversee+.bilan .actions{grid-column:2;grid-row:4/7}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+  .traversee{min-height:240px;max-height:54svh}
+  .route{font-size:clamp(14px,3.8vw,22px);gap:1.1em;margin-block:.6em}
+  .route .piste{min-width:2.2em}
+  .corrige{display:flex;gap:.86rem;align-items:stretch}
+  .corrige .consigne{justify-content:center}
+  .corrige .consigne h1{text-align:center;font-size:clamp(20px,5.2vw,34px)}
+  .corrige .commandes{flex-direction:column;gap:.95rem}
+  .corrige .reponse.correct{font-size:1.18em;min-height:2.5em}
+  .corrige .explication,.corrige .explication:has(img){padding:.77em;font-size:.89rem}
+  .corrige .explication img{height:4em;width:4em;top:-.28em}
+  .corrige .explication h2{padding:0}
+  .corrige .explication p{font-size:1.12em;margin-top:.36em}
+  .traversee+.bilan .resultats{display:block}
+  .traversee+.bilan .stats{margin-block:.78em}
+  .traversee+.bilan{padding:.86em}
+}

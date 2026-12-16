@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#064a95">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Le Bateau-école · Démo V2</title>
+  <link rel="icon" href="barre.svg" type="image/svg+xml">
+  <link rel="preload" href="illustrations/mer.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="seance.css">
+  <script defer src="liaison.js"></script>
+  <script defer src="jeu.js"></script>
+  <script defer src="atlas.js"></script>
+  <script defer src="ports.js"></script>
+  <script defer src="kraken-mer.js"></script>
+  <script defer src="mer.js"></script>
+  <script defer src="icones.js"></script>
+  <script defer src="vues.js"></script>
+  <script defer src="pilotage.js"></script>
+</head>
+<body>
+  <div id="decor" aria-hidden="true">
+    <div class="reflets"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div id="jeu"></div>
+  <dialog id="dialogue" aria-labelledby="titre"></dialog>
+  <div id="avis" role="status"></div>
+  <noscript>Active JavaScript pour participer au voyage.</noscript>
+</body>
+</html>
