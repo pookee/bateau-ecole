@@ -13,8 +13,10 @@
     menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
     fermer:'<path d="m6 6 12 12M6 18 18 6"/>'
   }
-  const ic = nom => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+outils[nom]+'</svg>'
-  const coeur = plein => '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="'+(plein?'#ff5444':'#14375d')+'" stroke="#fffcf2" stroke-width="1.5" d="M12 22C9 19 1 13 1 7a6 6 0 0 1 11-2 6 6 0 0 1 11 2c0 6-8 12-11 15Z"/></svg>'
+  const moderne = VersionJeu.v4
+  const outilsV4 = {carte:"map",carnet:"book-open",tel:"smartphone",reglages:"settings",suivant:"chevron-right",cap:"flag",fleche:"arrow-right",menu:"menu",fermer:"x"}
+  const ic = nom => moderne ? LucideV4[outilsV4[nom]] : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+outils[nom]+'</svg>'
+  const coeur = plein => moderne ? LucideV4.heart.replace('fill="none"',plein?'fill="#e77e6a"':'fill="none"') : '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="'+(plein?'#ff5444':'#14375d')+'" stroke="#fffcf2" stroke-width="1.5" d="M12 22C9 19 1 13 1 7a6 6 0 0 1 11-2 6 6 0 0 1 11 2c0 6-8 12-11 15Z"/></svg>'
 
   function trajet() {
     const noel = NoelVoyage.actif(), pos = noel ? NoelVoyage.position() : position(S.milles)
@@ -62,7 +64,7 @@
       const dessin = mode==="tresor" ? "tresor" : ["tempete","revanche"].includes(mode) ? "orage" : ""
       b.className = b.classList.contains("prim") ? "prim" : ""
       b.title = b.textContent.trim()
-      b.innerHTML = `<span class="objet ${dessin}" aria-hidden="true"></span>
+      b.innerHTML = `<span class="objet ${dessin}" aria-hidden="true">${moderne?iconeActivite(mode):""}</span>
         <span><span class="jeu">${esc(court)}</span> <span class="detail">${esc(info)}</span></span>${ic("suivant")}`
     }
     return liste
@@ -82,7 +84,7 @@
     menu.innerHTML = `<div class="voile" aria-hidden="true"></div>
       <header class="barre">
         <button class="marque" aria-expanded="false" aria-controls="v3-equipage" title="Menu de l’équipage">
-          <img src="v3/barre.svg" alt="">Le Bateau-école ${ic("menu")}
+          ${moderne?LucideV4["ship-wheel"]:'<img src="v3/barre.svg" alt="">'}Le Bateau-école ${ic("menu")}
         </button>
         <nav aria-label="Outils du voyage">
           ${bouton("carte","Carte")}${bouton("carnet","Carnet")}${bouton("tel","Relier le téléphone",false)}${bouton("reglages","Réglages",false)}
@@ -102,6 +104,7 @@
           <button data-outil="demo">Mode démo</button>
           <button data-outil="theme">Thématique</button>
           <button data-outil="animation"></button>
+          <button data-outil="version">Passer à la V${moderne?3:4}</button>
           <button data-outil="v1">Revenir à la V1</button>
         </div>
       </aside>`
@@ -122,17 +125,18 @@
     }
     if (kiko) {
       kiko.className=""
-      kiko.innerHTML=`<img data-theme-image="perroquet-salut" src="${Themes.image("perroquet-salut")}" alt="">Voir Kiko`
+      kiko.innerHTML=moderne?LucideV4.bird+"Voir Kiko":`<img data-theme-image="perroquet-salut" src="${Themes.image("perroquet-salut")}" alt="">Voir Kiko`
       q(".jumelles").append(kiko)
     }
     if (bateau) {
       bateau.className=""
-      bateau.innerHTML=iconeLucide("telescope")+"Voir le bateau"
+      bateau.innerHTML=(moderne?LucideV4.telescope:iconeLucide("telescope"))+"Voir le bateau"
       q(".jumelles").prepend(bateau)
     }
     const pause=q('[data-outil="animation"]')
     const etatPause=()=>{ pause.textContent=window.Voyage3D?.anime ? "Figer la mer" : "Animer la mer" }
     etatPause()
+    if (moderne) installePontV4(menu, equipage)
     function ouvre(on) {
       equipage.hidden = fond.hidden = !on
       marque.setAttribute("aria-expanded",String(on))
@@ -146,7 +150,7 @@
     equipage.onkeydown = e=>{
       if (e.key==="Escape") {e.preventDefault();ouvre(false)}
       if (e.key==="Tab") {
-        const boutons=[...equipage.querySelectorAll("button:not([hidden])")]
+        const boutons=[...equipage.querySelectorAll("button:not([hidden]),input")]
         if(e.shiftKey && e.target===boutons[0]) { e.preventDefault();boutons.at(-1).focus() }
         else if(!e.shiftKey && e.target===boutons.at(-1)) { e.preventDefault();boutons[0].focus() }
       }
@@ -159,6 +163,8 @@
       pavillons:()=>Accueil.ouvreActivite("pavillons"),
       theme:()=>Themes.ouvre(),
       animation:()=>{ window.Voyage3D?.pause();etatPause() },
+      version:()=>VersionJeu.choisir(moderne?3:4),
+      port:()=>accostageV4(Mer.st.dest,menu),
       v1:()=>VersionJeu.choisir(1)
     }
     for (const b of menu.querySelectorAll("[data-outil]")) {

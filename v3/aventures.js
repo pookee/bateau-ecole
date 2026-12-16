@@ -1,7 +1,7 @@
 /* Le jeu garde ses itinéraires et ses gestionnaires. La vue ne lit que les
    repères déjà présents dans le SVG et les souvenirs visibles du carnet. */
 (() => {
-  if (document.documentElement.dataset.version !== "v3") return;
+  if (!window.VersionJeu?.active) return;
 
   function bouton(nom, action) {
     const b = document.createElement("button");
@@ -22,7 +22,7 @@
     <path d="M0 0V-17L3.2-3.2ZM0 0H16L3.2 3.2ZM0 0V16L-3.2 3.2ZM0 0H-16L-3.2-3.2Z" fill="#f3a322"/>
     <path d="M0-17 3.2-3.2 0 0-3.2-3.2Z" fill="#ff5940"/><path d="M0-17 3.2-3.2 0 0Z" fill="#bb392b"/>
     <circle r="3" fill="#05a8ac" stroke="#fff4af" stroke-width="1"/><circle cx="-1" cy="-1" r=".75" fill="white"/>`;
-  const deuxMats = `
+  const deuxMats = () => VersionJeu.v4 ? '<image href="'+Navires.apercu()+'" x="-7" y="-10" width="14" height="11"/>' : `
     <g transform="scale(.095)" stroke-linejoin="round" stroke-linecap="round" stroke="#193956" stroke-width="3">
       <path d="M-73 7Q-19 4-2-2Q21 3 48-5Q25 12 4 11Q-14 3-56 12L-33 6Z" fill="#d2fffe" stroke="none"/>
       <path d="M-28-63V-12M7-76V-11" fill="none" stroke="#6b3b20" stroke-width="5"/>
@@ -143,7 +143,7 @@
     defs.append(forme);
     svg.prepend(defs);
     defs.insertAdjacentHTML("beforeend", `
-      <g id="${cle}-bateau">${deuxMats}</g>
+      <g id="${cle}-bateau">${deuxMats()}</g>
       <clipPath id="${cle}-cote"><use href="#${cle}"/></clipPath>
       <linearGradient id="${cle}-sol" x1="0" x2=".28" y1="0" y2="1">
         <stop stop-color="#f8eabd"/><stop offset=".44" stop-color="#ffe4a0"/><stop offset="1" stop-color="#ffbe59"/>
@@ -313,6 +313,30 @@
 
   function illustrerIle(ile) {
     const roseIle = ile.querySelector(".ile-rose span");
+    if (VersionJeu.v4) {
+      const noel = ile.classList.contains("ile-noel");
+      if (!noel) {
+        const carte = ile.querySelector(".ile-carte-image");
+        const paysage = ile.querySelector(".ile-intro-paysage>img");
+        if (carte) carte.src = VersionJeu.image("ile-carte");
+        if (paysage) paysage.src = VersionJeu.image("ile-intro");
+      }
+      if (roseIle) roseIle.innerHTML = LucideV4.compass;
+      const embleme = ile.querySelector(".ile-embleme");
+      if (embleme) embleme.innerHTML = noel ? LucideV4.snowflake : LucideV4["tree-palm"];
+      const cachet = ile.querySelector(".ile-cachet");
+      if (cachet) cachet.innerHTML = LucideV4.feather;
+      for (const cle of ile.querySelectorAll(".ile-cles svg")) cle.outerHTML = LucideV4["key-round"];
+      const objet = ile.querySelector(".ile-objet:not(.coffre):not(:has(img))");
+      const icone = objet && {"◈":"compass","✦":"gem","⚓":"footprints"}[objet.textContent];
+      if (icone) objet.innerHTML = LucideV4[icone];
+      const grade = ile.querySelector(".ile-grade");
+      if (grade) {
+        grade.textContent = grade.textContent.replace(/^✦\s*|\s*✦$/g, "");
+        grade.insertAdjacentHTML("afterbegin", LucideV4.award);
+      }
+      return;
+    }
     if (roseIle) roseIle.innerHTML = '<svg aria-hidden="true" viewBox="-18 -18 36 36">'+rose+'</svg>';
     for (const svg of ile.querySelectorAll(".ile-cles svg")) svg.innerHTML = cleIle;
     const objet = ile.querySelector(".ile-objet:not(.coffre):not(:has(img))");
@@ -434,15 +458,17 @@
       image.addEventListener("keydown", activer);
     }
     for (const [i,vignette] of corps.querySelectorAll(".vignette .mystere:not(:has(svg))").entries()) {
-      vignette.insertAdjacentHTML("afterbegin", paysages[i % paysages.length]);
+      if(VersionJeu.v4)vignette.innerHTML=LucideV4["lock-keyhole"];
+      else vignette.insertAdjacentHTML("afterbegin", paysages[i % paysages.length]);
     }
     for (const vignette of corps.querySelectorAll(".noel-voyage-mystere:not(:has(svg))")) {
-      vignette.insertAdjacentHTML("afterbegin", paysages[2]);
+      if(VersionJeu.v4)vignette.innerHTML=LucideV4.snowflake;
+      else vignette.insertAdjacentHTML("afterbegin", paysages[2]);
     }
   }
 
   function atlasPolaire(contenu) {
-    contenu.querySelectorAll(".noel-voyage-atlas>svg,.noel-repere>svg").forEach(illustrerCarte);
+    if (!VersionJeu.v4) contenu.querySelectorAll(".noel-voyage-atlas>svg,.noel-repere>svg").forEach(illustrerCarte);
   }
 
   function enrichir(noeud) {
@@ -452,7 +478,7 @@
       const timbre = noeud.querySelector(".timbre-cadre");
       if (timbre) {
         // Les sujets alternent de bord d’une carte à l’autre. Oblitérer côté mer.
-        const numero = /escale(\d+)\.svg/.exec(timbre.querySelector(".photo")?.src || "");
+        const numero = /escale(\d+)\.(?:svg|webp)/.exec(timbre.querySelector(".photo")?.src || "");
         timbre.classList.toggle("cachet-droite", !!numero && Number(numero[1]) % 2 === 1);
         if (!timbre.querySelector(".tampon,.av-oblitere")) timbre.insertAdjacentHTML("beforeend",traitPostal);
       }

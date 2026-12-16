@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Le Bateau-école · V4</title></head>
+<body><a href="../?version=4">Embarquer sur le Bateau-école</a>
+<script>
+  const accueil = new URL("../" + location.search + location.hash, location.href);
+  accueil.searchParams.set("version", "4");
+  location.replace(accueil);
+</script></body></html>

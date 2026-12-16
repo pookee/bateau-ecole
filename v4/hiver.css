@@ -1,0 +1,1203 @@
+/* L’Avent au tableau et au téléphone. Les étapes sont toujours pilotées
+   par NoelUI, y compris les raccourcis et les commandes de la télécommande. */
+.noel-panneau,.noel-rituel{
+  --avent-encre:#0d323c;--avent-or:#f5db9d;--avent-neige:#fffaf0;
+  --avent-bleu:#0e333fe6;--avent-menthe:#b8ead4;--avent-sapin:#036254;
+  --avent-bord:clamp(12px,3.8vw,72px);--avent-gap:clamp(10px,2.1vh,28px);
+  --avent-nuit:linear-gradient(180deg,#0013106b,#03212912 55%,#051d2566),url(illustrations/noel-fond-calendrier.webp) center/cover no-repeat,#0d323c;
+}
+body .panneau:has(.noel-panneau :is(.noel-calendrier,.noel-case,.noel-binomes,.noel-ouverture,.noel-menu-essais,.noel-essai-fini)){
+  padding:0;background:#0d323c;scroll-padding-block:16px
+}
+body .panneau>.carte.noel-panneau:has(:is(.noel-calendrier,.noel-case,.noel-binomes,.noel-ouverture,.noel-menu-essais,.noel-essai-fini)),
+#stage #layer .noel-rituel:has(:is(.noel-calendrier,.noel-case,.noel-binomes,.noel-ouverture)){
+  display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-height:100%;width:100%;max-width:none!important;
+  background:var(--avent-nuit)!important;border:0;border-radius:0;box-shadow:none;
+  padding:clamp(10px,2.5svh,32px) var(--avent-bord)!important;color:white
+}
+#stage #layer:has(.noel-rituel :is(.noel-calendrier,.noel-case,.noel-binomes,.noel-ouverture)){padding:0;justify-content:start;scroll-padding-block:16px}
+body .panneau>.carte.noel-panneau-essais:has(:is(.noel-calendrier,.noel-case,.noel-binomes,.noel-ouverture,.noel-menu-essais,.noel-essai-fini)){
+  padding-top:68px!important
+}
+body .panneau .noel-panneau:has(:is(.noel-calendrier,.noel-case,.noel-binomes,.noel-ouverture,.noel-menu-essais,.noel-essai-fini))>.panneau-entete{
+  position:absolute;inset:12px 16px auto auto;z-index:5;display:flex;align-items:center;
+  padding:0;margin:0;background:none;border:0;box-shadow:none
+}
+body .panneau .noel-panneau:has(:is(.noel-calendrier,.noel-case,.noel-binomes,.noel-ouverture,.noel-menu-essais,.noel-essai-fini))>.panneau-entete>.fermer,
+body .panneau .noel-panneau .noel-essai-barre .btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:.55em .9em;line-height:1;font-size:clamp(16px,1.3vw,24px);color:white;
+  background:#113944d9;box-shadow:0 3px 6px #04163c40;border:1px solid #cae9ff70;border-radius:99px
+}
+.noel-ui:is(.noel-rituel,[data-noel-contenu])>:is(.noel-calendrier,.noel-case,.noel-ouverture,.noel-binomes,.noel-menu-essais,.noel-essai-fini){
+  width:100%;max-width:1510px;margin:auto;color:white;min-width:0
+}
+body .noel-ui:is(.noel-rituel,[data-noel-contenu]) :is(.noel-calendrier,.noel-case,.noel-ouverture,.noel-binomes,.noel-essai-fini,.noel-indice-dialog,.noel-essai-avance) .btn{
+  padding:.64em 1.05em;min-height:44px;border-radius:15px;
+  font:800 clamp(17px,1.52vw,27px)/1.08 var(--display);color:white;text-shadow:none;
+  border:1px solid #bedfff91;background:#113a45df;box-shadow:0 3px 0 #03173791;
+}
+body .noel-ui:is(.noel-rituel,[data-noel-contenu]) :is(.noel-calendrier,.noel-case,.noel-ouverture,.noel-binomes,.noel-essai-fini,.noel-indice-dialog) .btn.prim{
+  background:linear-gradient(#faeac3,#dfaf64);color:var(--avent-encre);
+  border:2px solid #f5e5bb;box-shadow:0 4px 0 #986933,0 6px 14px #02214852
+}
+body .noel-ui:is(.noel-rituel,[data-noel-contenu]) .btn:not(:disabled):hover{filter:brightness(1.09)}
+body .noel-ui:is(.noel-rituel,[data-noel-contenu]) :is(.noel-calendrier,.noel-case,.noel-ouverture,.noel-binomes,.noel-essai-fini) :is(.noel-actions,.noel-ouverture-actions){
+  padding:0;gap:clamp(10px,1.2vw,20px);margin:var(--avent-gap) 0 4px;border:none
+}
+body .noel-ui :is(.noel-calendrier,.noel-case,.noel-binomes,.noel-menu-essais) :focus-visible:not(h2,h3){
+  outline:3px solid white;outline-offset:3px;box-shadow:0 0 0 8px #007ba8
+}
+/* NoelUI place le focus sur le titre pour annoncer la nouvelle vue. */
+body .noel-ui :is(.noel-calendrier,.noel-case,.noel-binomes,.noel-ouverture,.noel-menu-essais,.noel-essai-fini,.noel-indice-dialog) :is(h2,h3)[tabindex="-1"]:focus-visible{
+  outline:none
+}
+
+/* Le titre et le binôme accompagnent la grille, sans masquer les cases. */
+.noel-ui .noel-calendrier{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:var(--avent-gap);
+  padding:0;overflow:visible;border:none;background:none;box-shadow:none
+}
+.noel-ui .noel-calendrier::before,.noel-ui .noel-calendrier::after{content:none}
+.noel-ui .noel-calendrier>*{grid-column:1/-1}
+.noel-ui .noel-calendrier .noel-calendrier-entete{
+  grid-column:1;grid-row:1;gap:clamp(10px,1.35vw,22px);width:100%;max-width:none;
+  flex-direction:row-reverse;text-align:start;padding:0;margin:0
+}
+.noel-ui .noel-calendrier .noel-entete h2{
+  margin:0;padding:0;font:800 clamp(30px,min(3.55vw,6.6vh),64px)/1.03 var(--display);
+  letter-spacing:-.025em;color:white;text-shadow:0 .06em #062855,0 4px 16px #011534
+}
+.noel-ui .noel-calendrier-kiko{
+  width:clamp(62px,min(9.4vw,13.3vh),170px);height:clamp(71px,min(10vw,14.4vh),184px)
+}
+.noel-ui .noel-progression{
+  display:inline-flex;align-items:center;gap:.45em;padding:0 .72em 0 .1em;margin:.4em 0 0;
+  font:800 clamp(16px,min(1.44vw,2.5vh),24px)/1.1 var(--display);
+  color:var(--avent-or);border:1px solid #ffe4a54d;background:#062552db
+}
+.noel-ui .noel-progression:before{
+  content:"";width:1.75em;height:1.75em;background:url(illustrations/ile-noel-etoile.webp) center/contain no-repeat
+}
+.noel-ui .noel-calendrier .noel-lecteurs,.noel-ui .noel-case .noel-lecteurs{
+  padding:.55em 1.05em;margin:0;max-width:none;text-align:center;border-radius:18px;
+  background:linear-gradient(115deg,#093b57ed,#063050e3);color:white;
+  border:1px solid #92eadf96;box-shadow:inset 0 1px 5px #bdefff19,0 4px 10px #02193b51;
+  font-size:clamp(16px,min(1.4vw,2.4vh),24px)
+}
+.noel-ui .noel-calendrier .noel-lecteurs{grid-column:2;grid-row:1;width:fit-content;justify-self:end}
+.noel-panneau:not(.noel-panneau-essais) .noel-ui .noel-calendrier .noel-lecteurs{margin-right:clamp(128px,10.6vw,180px)}
+.noel-ui :is(.noel-calendrier,.noel-case) .noel-lecteurs>span{font-size:.96em;line-height:1.2;color:#b1f4ec}
+.noel-ui :is(.noel-calendrier,.noel-case) .noel-lecteurs>strong{
+  color:white;font:800 clamp(22px,min(2.22vw,3.9vh),43px)/1.08 var(--display);margin:.1em 0 0;overflow-wrap:anywhere
+}
+.noel-ui :is(.noel-calendrier,.noel-case) .noel-lecteurs .noel-et{color:var(--avent-or)}
+.noel-ui :is(.noel-calendrier,.noel-case) .noel-lecteurs>small{color:white;font-size:.88em}
+.noel-ui .noel-calendrier .noel-avant-depart{margin:0 auto}
+.noel-ui .noel-calendrier .noel-actions{margin-top:0!important}
+.noel-ui .noel-calendrier .noel-portes{
+  --jour-gap:clamp(8px,1.2vw,24px);--jour-h:clamp(88px,min(11.9vw,19svh),208px);
+  display:flex;align-items:stretch;width:100%;max-width:none;gap:clamp(12px,2.1vh,28px) var(--jour-gap)
+}
+.noel-ui .noel-porte{
+  --jour-couleur:#fff;position:relative;flex:0 0 calc((100% - var(--jour-gap)*5)/6);gap:3px;
+  justify-content:center;padding:clamp(7px,1.1vh,18px) 2px;box-sizing:border-box;
+  background-color:#052754e6;background-image:linear-gradient(155deg,#1446787a,#051e4550);border:1px solid #c0e8ff80;
+  border-radius:clamp(14px,1.65vw,28px);box-shadow:0 4px 11px #02193740,inset 0 1px 2px #fff3
+}
+.noel-ui .noel-porte.ouverte{background:linear-gradient(155deg,#095c6ff2,#043849ed);border-color:#97ffd5a1}
+.noel-ui .noel-porte.a-ouvrir{
+  --jour-couleur:#0d323c;background:radial-gradient(ellipse at 60% 48%,#fff5cd,#ffcb4e 85%);
+  border-color:#fff8ba;box-shadow:0 0 0 2px #ffe690,0 4px 0 2px #c78518,0 0 28px #ffbd3670
+}
+.noel-ui .noel-porte:not(:disabled):hover{background:#164772;filter:brightness(1.12);border-color:white}
+.noel-ui .noel-porte.ouverte:not(:disabled):hover{background:#065969}
+.noel-ui .noel-porte.a-ouvrir:hover:not(:disabled){background:linear-gradient(#fff4c8,#ffce4d)}
+.noel-ui .noel-porte:disabled{
+  background:#041d42c4;border-color:#96bee654;box-shadow:none;--jour-couleur:#c9e6ff
+}
+.noel-ui .noel-porte .noel-porte-jour,.noel-ui .noel-porte .noel-porte-etat{
+  border:none;box-shadow:none;background:none;padding:0;color:var(--jour-couleur);text-shadow:none
+}
+.noel-ui .noel-porte .noel-porte-jour{font:800 clamp(17px,min(1.73vw,3svh),34px)/1.1 var(--display)}
+.noel-ui .noel-porte .noel-porte-etat{
+  font:700 clamp(15px,min(1.35vw,2.4svh),26px)/1.2 var(--texte);min-height:1.2em
+}
+.noel-ui .noel-porte:disabled .noel-porte-etat:empty::before{content:"Ensuite"}
+.noel-ui .noel-porte:disabled:has(.noel-cadenas) .noel-porte-etat:empty::before{content:"À venir"}
+.noel-ui .noel-porte.ouverte .noel-porte-etat{color:var(--avent-menthe)}
+.noel-ui .noel-porte.a-ouvrir .noel-porte-etat{color:var(--avent-encre)}
+.noel-ui .noel-porte .noel-porte-visuel{height:var(--jour-h);width:min(100%,var(--jour-h))}
+.noel-ui .noel-porte .noel-porte-visuel>b{
+  top:60%;font-size:calc(var(--jour-h)*.31);text-shadow:0 3px 2px #780c20
+}
+.noel-ui .noel-porte:disabled .noel-porte-visuel>img{filter:saturate(.35) brightness(.72)}
+.noel-ui .noel-porte:disabled .noel-porte-visuel>b{text-shadow:0 2px 3px #011639}
+.noel-ui .noel-porte.ouverte .noel-porte-visuel>b{
+  top:33%;font-size:calc(var(--jour-h)*.16);text-shadow:0 2px 3px #5a2402
+}
+.noel-ui .noel-porte-souvenir{
+  left:26%;top:44%;width:62%;height:43%;transform:rotate(-5deg);
+  padding:1px;border-radius:5px;border:1px solid #fff1b0;box-shadow:0 3px 5px #7133127a
+}
+.noel-ui .noel-porte-souvenir img{border-radius:4px}
+.noel-ui .noel-porte-souvenir:before,.noel-ui .noel-porte-souvenir:after{content:none}
+.noel-ui :is(.noel-cadenas,.noel-porte-acquise){
+  right:0;bottom:2%;height:clamp(21px,calc(var(--jour-h)*.22),35px);width:auto;aspect-ratio:1;
+  background:var(--avent-encre);border:1px solid #c0e6ff;color:white;box-shadow:0 2px 5px #02143099
+}
+.noel-ui .noel-porte-acquise{background:#08775d;border-color:#aeffe4;font-size:clamp(15px,1.4vw,24px)}
+.noel-ui .noel-cadenas svg{height:60%;width:auto}
+
+/* Ouverture en perspective. L’animation de la section porte le nom écouté
+   par NoelUI et garde sa durée, le bouton Passer reste disponible. */
+.noel-ui .noel-ouverture{
+  --profil:24% 85%,76% 85%,76% 43%,75.1% 36.3%,72.5% 30%,68.4% 24.6%,63% 20.5%,56.7% 17.9%,50% 17%,43.3% 17.9%,37% 20.5%,31.6% 24.6%,27.5% 30%,24.9% 36.3%,24% 43%;
+  --noel-ouverture-porte:polygon(var(--profil));
+  border:0;padding:0;box-shadow:none;background:none;overflow:clip;overflow-clip-margin:4px
+}
+.noel-ui .noel-ouverture-cadre{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--profil),24% 85%,0 0)}
+.noel-ui .noel-ouverture-battant{transform-origin:24% 55%}
+.noel-ui .noel-ouverture .noel-ouverture-date{
+  font:700 clamp(16px,1.4vw,25px)/1.2 var(--texte);padding:.38em 1em;
+  color:var(--avent-or);background:var(--avent-bleu);border-color:#ffe8a06b
+}
+.noel-ui .noel-ouverture h2{
+  padding:0;margin:.3em 0;color:white;font:800 clamp(30px,min(3.9vw,6.6vh),65px)/1.02 var(--display);
+  text-shadow:0 .06em #062855,0 4px 16px #011534
+}
+.noel-ui .noel-ouverture-scene{width:min(95%,clamp(170px,calc(100svh - 304px),590px))}
+.noel-ui .noel-ouverture-halo{background:radial-gradient(ellipse,#ffe289cc,#ffcb4b99 37%,#ffc75a40 55%,transparent 70%)}
+.noel-ui .noel-ouverture-decor{filter:drop-shadow(0 16px 13px #001c4670)}
+.noel-ui .noel-ouverture-battant>b{
+  color:#fff9de;text-shadow:0 4px 0 #990b20,0 7px 10px #6b0915;
+  font-size:clamp(50px,min(11vw,17vh),160px)
+}
+.noel-ui .noel-ouverture-parchemin{width:48%;left:26%;top:35%;height:48%;z-index:4}
+.noel-ui .noel-ouverture-papier img{height:55%;width:82%;left:9%;top:9%;object-fit:cover}
+.noel-ui .noel-ouverture-lignes{top:72%}
+@media (prefers-reduced-motion:no-preference){
+  .noel-ui .noel-ouverture-battant{animation-name:avent-battant;animation-duration:1460ms}
+  .noel-ui .noel-ouverture-battant>b{animation:avent-numero .15s .66s both}
+  .noel-ui .noel-ouverture-parchemin{animation:avent-rouleau 1280ms 820ms cubic-bezier(.16,.74,.34,1) both}
+  .noel-ui .noel-ouverture-etoile{animation-name:avent-etincelles;animation-duration:1180ms}
+}
+@keyframes avent-numero{to{opacity:0}}
+@keyframes avent-battant{
+  0%,8%{transform:rotateY(0)}15%{transform:rotateY(-6deg)}
+  68%{transform:rotateY(-107deg)}88%{transform:rotateY(-98deg)}100%{transform:rotateY(-101deg)}
+}
+@keyframes avent-rouleau{
+  0%{opacity:0;transform:translateY(25%) scale(.8)}
+  20%{opacity:1}78%{transform:translateY(-3%) scale(1.15)}
+  100%{opacity:1;transform:translateY(-2%) scale(1.09)}
+}
+@keyframes avent-etincelles{
+  from{opacity:0;transform:scale(.3)}
+  32%{opacity:1}
+  72%{opacity:.95}
+  to{opacity:0;transform:translate(calc(var(--envol,3) * var(--etoile-dx)),calc(var(--envol,3) * var(--etoile-dy))) scale(1.35) rotate(45deg)}
+}
+
+/* Une tradition par double page. Les illustrations gardent leurs proportions,
+   le repère du pays et le récit restent visibles en même temps au tableau. */
+body .panneau .noel-ui .noel-case,.noel-rituel .noel-case{box-shadow:none}
+.noel-ui .noel-case .noel-lecteurs{
+  display:flex;align-items:center;width:fit-content;max-width:100%;
+  margin:0 auto var(--avent-gap);padding:.45em 1em;gap:.22em .72em
+}
+.noel-ui .noel-case .noel-lecteurs>strong{margin:0;font-size:1.35em}
+.noel-ui .noel-case .noel-feuille{
+  --recit-texte:clamp(20px,min(1.98vw,3.47svh),36px);
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(322px,min(32vw,49svh),600px);
+  grid-template-rows:1fr auto auto 1fr;column-gap:clamp(20px,3vw,60px);align-items:start;
+  width:100%;max-width:1410px;padding:clamp(16px,3.3svh,48px) clamp(20px,3vw,56px);
+  margin:0 auto;border-radius:26px;box-shadow:0 6px 0 #cfb78c,0 19px 36px #00102c45;
+  background:linear-gradient(112deg,#fffef9,#fff6e3);border:2px solid #fffdf6;color:var(--avent-encre)
+}
+.noel-ui .noel-case .noel-feuille:before{
+  inset:7px;border-radius:18px;border:1px solid #d6aa6375;background:none;
+  height:auto;box-shadow:none;pointer-events:none
+}
+.noel-ui .noel-case .noel-feuille:after{content:none}
+.noel-ui .noel-case .noel-surtitre{
+  align-self:end;text-align:left;color:#a12334;font:800 clamp(16px,1.34vw,23px)/1.18 var(--display);
+  letter-spacing:.045em
+}
+.noel-ui .noel-case .noel-feuille h2{
+  margin:.25em 0 .45em;padding:0;font:800 clamp(30px,min(3.6vw,5.7svh),62px)/1.02 var(--display);
+  text-align:left;color:var(--avent-sapin);letter-spacing:-.02em
+}
+.noel-ui .noel-case .noel-texte{max-width:none;margin:0;grid-column:1;align-self:start}
+.noel-ui .noel-case .noel-texte p{
+  margin:0;font:400 var(--recit-texte)/1.42 var(--texte);letter-spacing:0;
+  color:var(--avent-encre);text-align:left;text-wrap:pretty
+}
+.noel-ui .noel-case .noel-case-voyage{
+  grid-column:2;grid-row:1/5;display:flex;flex-direction:column;justify-content:center;align-self:center;
+  gap:clamp(10px,1.9svh,22px);margin:0;width:100%
+}
+.noel-ui .noel-case .noel-illustration{
+  width:100%;height:auto;max-height:none;overflow:visible;aspect-ratio:3/2;order:-1;
+  border:none;box-shadow:0 4px 11px #06234b20;background:none;margin:0;padding:0;border-radius:16px
+}
+.noel-ui .noel-case .noel-illustration>img{
+  width:100%;height:100%;aspect-ratio:3/2;max-height:none;display:block;object-fit:cover;border-radius:16px
+}
+.noel-ui .noel-case .noel-repere{
+  padding:6px 8px 8px;gap:3px;background:linear-gradient(#174775,#092d58);
+  color:white;border:none;box-shadow:none;border-radius:16px
+}
+.noel-ui .noel-case .noel-repere svg{width:100%;max-height:22svh}
+.noel-ui .noel-case .noel-repere svg path:first-child{fill:#8ee0c8;stroke:#9ae3e8}
+.noel-ui .noel-case .noel-repere svg path:nth-child(2){stroke:#e6f4f98c}
+.noel-ui .noel-case .noel-repere svg circle:last-child{fill:#d0203b;stroke:#ffb74d}
+.noel-ui .noel-case .noel-repere figcaption strong{
+  color:white;font:800 clamp(17px,1.5vw,25px)/1.1 var(--display)
+}
+.noel-ui .noel-case .noel-actions{padding-top:5px!important}
+body .noel-ui:is(.noel-rituel,[data-noel-contenu]) .noel-indice-dialog{
+  --avent-encre:#0d323c;--avent-sapin:#036254;
+  background:radial-gradient(ellipse at top,#fffef8,#fff4d8);border:3px solid #ffdd89;
+  width:min(820px,calc(100vw - 32px));padding:clamp(16px,2.7vw,42px);
+  box-shadow:inset 0 0 0 5px #fff9ee,inset 0 0 0 6px #ebc48999,0 12px 40px #041e4c66
+}
+body .noel-ui .noel-indice-dialog::backdrop{background:#031637bd;backdrop-filter:blur(7px)}
+body .noel-ui .noel-indice-dialog h2{
+  color:var(--avent-sapin);font:800 clamp(26px,3.1vw,48px)/1.12 var(--display);margin-bottom:.45em
+}
+body .noel-ui .noel-indice-dialog p{
+  color:var(--avent-encre);font:700 clamp(21px,2.45vw,40px)/1.36 var(--texte)
+}
+body .noel-ui .noel-indice-dialog .noel-indice-sceau{
+  margin-bottom:12px;width:clamp(50px,6.8vw,95px);height:auto;aspect-ratio:1;
+  font-size:0;background:url(illustrations/ile-noel-etoile.webp) center/contain no-repeat;
+  border:none;box-shadow:none;filter:drop-shadow(0 3px 4px #0e43753b)
+}
+
+
+/* Les binômes du calendrier. Le même composant a une autre disposition
+   lorsqu’il fait partie du formulaire de réglages. */
+.noel-ui:is(.noel-rituel,[data-noel-contenu])>.noel-binomes{
+  max-width:1100px;text-align:center;padding:clamp(16px,2.4vh,24px);
+  border-radius:25px;border:1px solid #a6e2fc7d;background:#062351d9;box-shadow:0 12px 30px #04133250
+}
+.noel-ui:is(.noel-rituel,[data-noel-contenu])>.noel-binomes h3,
+.noel-ui .noel-essais-titre h2,.noel-ui .noel-essai-fini h2{
+  padding:0;margin:0;color:white;letter-spacing:-.02em;text-shadow:0 .06em #062855,0 4px 16px #011534;
+  font:800 clamp(32px,min(3.9vw,6.8vh),64px)/1.08 var(--display)
+}
+.noel-ui:is(.noel-rituel,[data-noel-contenu])>.noel-binomes ol{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(6px,1.3vh,16px);
+  list-style:none;margin:var(--avent-gap) 0;padding:0
+}
+.noel-ui:is(.noel-rituel,[data-noel-contenu])>.noel-binomes li{
+  margin:0;padding:0;gap:0;grid-template-columns:minmax(76px,20%) minmax(0,1fr);
+  border-radius:13px;border:2px solid #ffeecd;background:var(--avent-neige);overflow:hidden
+}
+.noel-ui:is(.noel-rituel,[data-noel-contenu])>.noel-binomes li>span{
+  display:grid;place-items:center;align-self:stretch;color:white;background:var(--avent-sapin);
+  font:700 clamp(16px,1.3vw,24px)/1.2 var(--texte)
+}
+.noel-ui:is(.noel-rituel,[data-noel-contenu])>.noel-binomes li:nth-child(4n+2)>span,
+.noel-ui:is(.noel-rituel,[data-noel-contenu])>.noel-binomes li:nth-child(4n+3)>span{background:#a02438}
+.noel-ui:is(.noel-rituel,[data-noel-contenu])>.noel-binomes li>strong{
+  font:800 clamp(18px,min(1.7vw,3.2vh),28px)/1.12 var(--display);
+  align-self:center;text-align:left;overflow-wrap:anywhere;padding:.6em;color:var(--avent-encre)
+}
+.noel-ui:is(.noel-rituel,[data-noel-contenu])>.noel-binomes p.note{
+  margin:0 auto .75em;font-size:clamp(16px,1.32vw,23px);color:#e1faff;line-height:1.2
+}
+.noel-ui:is(.noel-rituel,[data-noel-contenu])>.noel-binomes [data-noel-action="tirer"]{margin-top:12px}
+
+/* Essais des scénarios de l’Avent. */
+body .panneau .noel-panneau .noel-essai-barre{
+  position:absolute;top:12px;left:16px;z-index:4;display:flex;align-items:center;
+  width:fit-content;max-width:calc(100% - 205px);gap:12px;min-height:44px;
+  padding:0;margin:0;background:none;color:white;border:0;box-shadow:none
+}
+body .panneau .noel-panneau:has(.noel-calendrier,.noel-case,.noel-binomes,.noel-ouverture,.noel-menu-essais,.noel-essai-fini) .noel-essai-barre{
+  left:max(16px,var(--avent-bord))
+}
+body .panneau .noel-panneau .noel-essai-barre>span{
+  color:white;font:700 clamp(15px,1.12vw,20px)/1.15 var(--texte);
+  border-radius:99px;background:#0d323cbb;gap:.55em;padding:.35em .8em .35em .38em
+}
+body .panneau .noel-panneau .noel-essai-barre b{
+  letter-spacing:.03em;font:800 .85em/1.1 var(--display);background:var(--avent-or);
+  color:var(--avent-encre);padding:.38em .6em;border-radius:20px
+}
+body .panneau .noel-panneau .noel-essai-repere{
+  width:fit-content;margin:0 auto 10px;padding:.3em .85em;background:#fff2c7;color:#823710;
+  border:0;border-radius:12px;font-weight:700
+}
+.noel-ui .noel-menu-essais .noel-essais-titre{
+  display:flex;align-items:center;justify-content:center;gap:1em;margin:0 auto var(--avent-gap)
+}
+.noel-ui .noel-menu-essais .noel-essais-titre>img{width:clamp(70px,min(10vw,16vh),190px);height:auto;max-height:18vh}
+.noel-ui .noel-menu-essais .noel-binomes-prets{
+  margin:6px 0 0!important;padding:.26em .85em;line-height:1.16;font-size:clamp(16px,1.3vw,22px);
+  color:var(--avent-menthe)!important;background:var(--avent-bleu)
+}
+.noel-ui .noel-menu-essais .noel-scenarios{gap:clamp(11px,1.8vh,22px);margin:0 auto}
+.noel-ui .noel-scenarios .noel-scenario{
+  position:relative;display:flex;align-items:center;gap:clamp(12px,1.6vw,27px);
+  overflow:hidden;padding:clamp(9px,1.55vh,20px) clamp(13px,1.7vw,32px);max-width:100%;
+  border-radius:20px;border:2px solid #fff;box-shadow:0 4px 0 #b9a789,0 8px 20px #0216394f;
+  background:linear-gradient(120deg,#fffbef,white);color:var(--avent-encre)
+}
+.noel-ui .noel-scenarios .noel-scenario:nth-child(2){
+  color:#004c41;background:linear-gradient(120deg,#dbfff6,white);box-shadow:0 4px 0 #80bead,0 8px 20px #0216394f
+}
+.noel-ui .noel-scenarios .noel-scenario:nth-child(3){
+  color:#882239;background:linear-gradient(120deg,#ffe4de,white);box-shadow:0 4px 0 #ce9491,0 8px 20px #0216394f
+}
+.noel-ui .noel-scenario-icone{
+  display:block;aspect-ratio:1;width:clamp(48px,min(7.7vw,10.6vh),92px);height:auto;flex:none;
+  font-size:0;background:url(illustrations/bouteille.webp) center/contain no-repeat;filter:drop-shadow(0 3px 4px #0e43753b)
+}
+.noel-ui .noel-scenario:nth-child(2) .noel-scenario-icone{background-image:url(illustrations/noel-porte-fermee.webp)}
+.noel-ui .noel-scenario:nth-child(3) .noel-scenario-icone{background-image:url(illustrations/noel-porte-ouverte.webp)}
+.noel-ui .noel-scenarios .noel-scenario-texte>strong{font:800 clamp(19px,2vw,32px)/1.04 var(--display)}
+.noel-ui .noel-scenarios .noel-scenario-texte>small{font:400 clamp(16px,1.4vw,25px)/1.22 var(--texte);margin-top:.25em}
+.noel-ui .noel-essai-avance{
+  background:#05264de3;border:1px solid #cdf6ff78;border-radius:16px;padding:.45em 1em;
+  color:white;margin:var(--avent-gap) auto 0
+}
+.noel-ui .noel-essai-avance summary{font:700 clamp(18px,1.4vw,26px)/1.1 var(--texte);padding:.36em 0}
+.noel-ui .noel-essai-avance[open]{padding-bottom:1em}
+.noel-ui .noel-essai-avance input{height:44px;max-width:100%}
+body .noel-ui:is(.noel-rituel,[data-noel-contenu]) .noel-essai-avance .btn{color:var(--avent-encre);background:var(--avent-or)}
+.noel-ui[data-noel-contenu]>.noel-actions:has([data-noel-action="ile-essai"]){margin:0 auto 10px}
+body .noel-ui[data-noel-contenu]>.noel-essai-fini{
+  max-width:740px;padding:clamp(24px,3vw,54px);border:1px solid #a5eaff9c;
+  border-radius:26px;background:#062351e6;box-shadow:0 12px 30px #04133250
+}
+.noel-ui .noel-essai-succes{
+  font-size:0;display:block;width:clamp(90px,18vh,210px);aspect-ratio:1;height:auto;
+  background:url(illustrations/kiko-noel-bravo.webp) center/contain no-repeat;border-radius:0
+}
+
+/* Écrans peu hauts ou étroits. Le contenu peut défiler sur les plus petits. */
+@media(max-height:790px) and (min-width:881px){
+  .noel-panneau,.noel-rituel{--avent-gap:12px}
+  .noel-ui .noel-calendrier .noel-portes{--jour-h:clamp(72px,min(11.9vw,18svh),142px);row-gap:12px}
+  .noel-ui .noel-calendrier-kiko{height:12vh}
+  .noel-ui .noel-porte{padding-block:6px}
+  .noel-ui .noel-case .noel-feuille{padding-block:16px;--recit-texte:clamp(18px,min(1.92vw,3.4vh),24px)}
+}
+@media(min-width:881px){
+  .noel-ui .noel-essai-avance :is(label,input,.btn){display:inline-block;margin:.3em .58em 0 0;vertical-align:middle}
+  .noel-ui .noel-essai-avance :is(label,input){font-size:clamp(16px,1.3vw,20px)}
+  .noel-ui:is(.noel-rituel,.noel-panneau-essais .noel-ui) .noel-case .noel-feuille{
+    grid-template-columns:minmax(0,1fr) clamp(320px,min(31vw,46svh),538px)
+  }
+  .noel-ui .noel-calendrier:has(.noel-suite-rituel,.noel-avant-depart) .noel-portes,
+  .noel-ui .noel-actions+.noel-calendrier .noel-portes{
+    --jour-h:clamp(74px,min(10.5vw,16svh),180px)
+  }
+  .noel-ui .noel-essai-repere+.noel-case .noel-lecteurs{margin-bottom:10px}
+  .noel-panneau:not(.noel-panneau-essais) .noel-ui .noel-calendrier .noel-lecteurs{max-width:calc(100% - clamp(128px,10.6vw,180px))}
+}
+@media(min-width:881px) and (max-height:675px){
+  #stage #layer .noel-rituel{--avent-gap:8px;--avent-bord:2.5vw}
+  .noel-rituel .noel-calendrier .noel-portes{--jour-h:clamp(72px,15svh,102px);row-gap:9px}
+  .noel-rituel .noel-case .noel-illustration{
+    width:clamp(190px,calc(100svh - 340px),320px);align-self:center
+  }
+  .noel-rituel .noel-case .noel-feuille{padding:12px 20px;--recit-texte:clamp(17px,3.2svh,21px)}
+  .noel-rituel .noel-case .noel-feuille h2{font-size:clamp(26px,3vw,34px)}
+  .noel-rituel .noel-case .noel-texte p{line-height:1.36}
+}
+@media(max-width:880px){
+  .noel-panneau,.noel-rituel{--avent-bord:clamp(12px,3.4vw,26px);--avent-gap:15px}
+  .noel-ui .noel-calendrier{grid-template-columns:minmax(0,1fr);justify-items:center}
+  .noel-ui .noel-calendrier .noel-lecteurs,.noel-panneau:not(.noel-panneau-essais) .noel-ui .noel-calendrier .noel-lecteurs{
+    grid-column:1;grid-row:auto;width:100%;margin:0;padding:.52em 1em
+  }
+  .noel-ui .noel-calendrier .noel-calendrier-entete{max-width:540px;justify-content:center;width:fit-content}
+  .noel-panneau:not(.noel-panneau-essais) .noel-ui .noel-calendrier .noel-calendrier-entete{
+    justify-self:start;max-width:calc(100% - 114px)
+  }
+  .noel-ui .noel-calendrier .noel-portes{--jour-h:clamp(87px,14vw,118px)}
+  .noel-ui .noel-porte{flex-basis:calc((100% - 3*var(--jour-gap))/4)}
+  .noel-ui .noel-case .noel-feuille{
+    display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:20px 24px;
+    --recit-texte:clamp(18px,3.35vw,24px);border-radius:20px
+  }
+  .noel-ui .noel-case .noel-surtitre{align-self:start}
+  .noel-ui .noel-case .noel-feuille h2{margin:0}
+  .noel-ui .noel-case .noel-case-voyage{flex-direction:row;align-items:center;gap:10px}
+  .noel-ui .noel-case .noel-illustration{width:min(46%,calc(100% - 328px));flex:none}
+  .noel-ui .noel-case .noel-lecteurs{padding:.45em .69em}
+  .noel-panneau:not(.noel-panneau-essais) .noel-ui .noel-case .noel-lecteurs{
+    max-width:calc(100% - 115px);margin-inline:0;text-align:left;justify-content:start
+  }
+  .noel-ui:is(.noel-rituel,[data-noel-contenu])>.noel-binomes ol{grid-template-columns:1fr}
+  .noel-ui:is(.noel-rituel,[data-noel-contenu])>.noel-binomes li>strong{font-size:17px}
+  .noel-ui .noel-ouverture-scene{width:min(86%,calc(100svh - 295px));min-width:150px;--envol:1.75}
+}
+@media(max-width:620px){
+  .noel-panneau,.noel-rituel{--avent-gap:11px}
+  .noel-ui .noel-calendrier .noel-portes{--jour-gap:8px;--jour-h:clamp(64px,18.3vw,96px);row-gap:9px}
+  .noel-ui .noel-porte{flex-basis:calc((100% - 2*var(--jour-gap))/3);gap:1px;padding-block:4px;border-radius:12px}
+  .noel-ui .noel-porte .noel-porte-jour{font-size:16px}
+  .noel-ui .noel-porte .noel-porte-etat{font-size:13px}
+  .noel-ui .noel-calendrier .noel-entete h2{font-size:clamp(23px,6.9vw,31px);line-height:1}
+  .noel-ui .noel-progression{font-size:14px}
+  .noel-ui .noel-progression:before{width:1.32em;height:1.32em}
+  .noel-ui .noel-calendrier-kiko{width:15vw;height:18vw}
+  .noel-ui .noel-calendrier .noel-lecteurs{padding:.44em .55em;font-size:15px}
+  .noel-ui .noel-calendrier .noel-lecteurs>strong{font-size:19px}
+  .noel-ui .noel-case .noel-feuille{padding:18px 15px;gap:10px}
+  .noel-ui .noel-case .noel-feuille h2{font-size:26px}
+  .noel-ui .noel-case .noel-surtitre{font-size:14px}
+  .noel-ui .noel-case .noel-feuille:before{inset:5px;border-radius:15px}
+  .noel-ui .noel-case .noel-case-voyage{flex-direction:column}
+  .noel-ui .noel-case .noel-illustration{width:100%;max-width:360px}
+  .noel-ui .noel-case .noel-lecteurs>strong{font-size:19px}
+  .noel-ui .noel-case .noel-lecteurs>span{font-size:14px}
+  .noel-ui .noel-case .noel-repere{max-width:360px}
+  .noel-ui .noel-case .noel-repere svg{max-height:160px}
+  body .panneau>.carte.noel-panneau:not(.noel-panneau-essais):has(.noel-ouverture,.noel-binomes){
+    padding-top:66px!important
+  }
+  body .noel-ui:is(.noel-rituel,[data-noel-contenu]) :is(.noel-calendrier,.noel-case,.noel-ouverture,.noel-binomes,.noel-essai-fini) .btn{
+    padding:.62em .7em;font-size:16px;width:auto
+  }
+  body .noel-ui .noel-calendrier .noel-actions{gap:8px}
+  body .panneau .noel-panneau .noel-essai-barre{max-width:calc(100% - 165px)}
+  body .panneau .noel-panneau .noel-essai-barre:has(.btn)>span{display:none}
+  body .panneau .noel-panneau .noel-essai-barre>span{padding:.3em .45em}
+  body .panneau .noel-panneau .noel-essai-barre>span b{display:none}
+  body .panneau .noel-panneau .noel-essai-barre .btn,
+  body .panneau .noel-panneau:has(:is(.noel-calendrier,.noel-case,.noel-binomes,.noel-ouverture,.noel-menu-essais,.noel-essai-fini))>.panneau-entete .fermer{
+    font-size:15px;padding-inline:.72em
+  }
+  body .noel-ui .noel-menu-essais .noel-scenarios .noel-scenario-texte>strong{font-size:18px}
+  body .noel-ui .noel-menu-essais .noel-scenarios .noel-scenario-texte>small{font-size:15px}
+  .noel-ui .noel-menu-essais .noel-scenarios{gap:12px}
+  .noel-ui .noel-menu-essais .noel-scenario{padding:15px 11px;gap:10px}
+  .noel-ui .noel-menu-essais .noel-scenario-icone{width:44px}
+}
+
+/* Le titre de la scène est déjà annoncé par NoelUI au changement de vue. */
+html[data-version=v4] body .panneau>.carte.noel-panneau>.panneau-entete h2{display:none}
+html[data-version=v4] body .panneau>.carte.noel-panneau>.panneau-entete{
+  position:absolute;inset:12px 16px auto auto;z-index:5;width:auto;
+  padding:0;margin:0;background:none;box-shadow:none;border:0
+}
+
+/* Les commandes conservent leur texte, aussi utilisé sur la télécommande. */
+.noel-ui [data-noel-action="lettre"],.noel-ui [data-noel-action="lettre-18"]{--icone-noel:url(icones/mail.svg)}
+.noel-ui [data-noel-action="binomes"]{--icone-noel:url(icones/users-round.svg)}
+.noel-ui [data-noel-action="calendrier"]{--icone-noel:url(icones/calendar-days.svg)}
+.noel-ui [data-noel-action="indice"]{--icone-noel:url(icones/lightbulb.svg)}
+.noel-ui [data-noel-action="indices"]{--icone-noel:url(icones/list-checks.svg)}
+.noel-ui [data-noel-action="cadenas"],.noel-ui [data-noel-action="retour-cadenas"]{--icone-noel:url(icones/lock-keyhole.svg)}
+.noel-ui [data-noel-action="rejouer-ouverture"]{--icone-noel:url(icones/rotate-ccw.svg)}
+.noel-ui [data-noel-action="passer-ouverture"]{--icone-noel:url(icones/skip-forward.svg)}
+.noel-ui [data-noel-action="valider"]{--icone-noel:url(icones/key-round.svg)}
+.noel-ui [data-noel-action="effacer"]{--icone-noel:url(icones/arrow-left.svg)}
+.noel-ui [data-noel-action="commencer"]{--icone-noel:url(icones/play.svg)}
+.noel-ui [data-noel-action="menu-essais"]{--icone-noel:url(icones/menu.svg)}
+.noel-ui [data-noel-voyage-action="decouvrir"]{--icone-noel:url(icones/compass.svg)}
+.noel-ui [data-noel-voyage-action="passeport"]{--icone-noel:url(icones/book-open.svg)}
+.noel-ui [data-noel-voyage-action="continuer"]{--icone-noel:url(icones/arrow-right.svg)}
+.noel-ui [data-noel-voyage-action^="audio-"]{--icone-noel:url(icones/volume-2.svg)}
+.noel-ui [data-noel-voyage-action^="audio-"][aria-pressed=true]{--icone-noel:url(icones/pause.svg)}
+.noel-panneau .fermer,.noel-ui [data-noel-action="fermer-indice"],
+.noel-ui [data-noel-action="annuler"],.noel-ui [data-noel-voyage-action="annuler"]{--icone-noel:url(icones/x.svg)}
+html[data-version=v4] body .panneau .noel-panneau .btn.fermer::before,
+.noel-ui .btn:is([data-noel-action]:not([data-noel-action="chiffre"]),[data-noel-voyage-action])::before{
+  --masque-noel:var(--icone-noel,url(icones/arrow-right.svg));
+  content:"";display:inline-block;width:1em;height:1em;flex:none;vertical-align:-.15em;margin-right:.45em;
+  background:currentColor;-webkit-mask:var(--masque-noel) center/contain no-repeat;mask:var(--masque-noel) center/contain no-repeat
+}
+.noel-ui .noel-cadenas svg{display:none}
+.noel-ui .noel-porte-acquise{font-size:0}
+.noel-ui .noel-cadenas::before,.noel-ui .noel-porte-acquise::before,.noel-ui .noel-scenario-fleche{
+  content:"";display:block;width:64%;height:64%;background:white;
+  -webkit-mask:var(--icone-noel) center/contain no-repeat;mask:var(--icone-noel) center/contain no-repeat
+}
+.noel-ui .noel-cadenas::before{--icone-noel:url(icones/lock-keyhole.svg)}
+.noel-ui .noel-porte-acquise::before{--icone-noel:url(icones/check.svg)}
+.noel-ui .noel-scenario-fleche{--icone-noel:url(icones/arrow-right.svg);width:1em;height:1em;background:currentColor;text-indent:-100vw}
+.noel-ui [data-noel-action="lettre-lue"],.noel-ui [data-noel-action="terminer"]{--icone-noel:url(icones/check.svg)}
+.noel-ui [data-noel-action="plus-tard"]{--icone-noel:url(icones/timer.svg)}
+.noel-ui [data-noel-action="essais"]{--icone-noel:url(icones/calendar-days.svg)}
+.noel-ui [data-noel-voyage-action="retour"]{--icone-noel:url(icones/arrow-left.svg)}
+
+/* Le tableau utilise un fond sombre et garde des titres clairs sur la banquise. */
+html[data-version=v4] body :is(.panneau,#stage #layer) :is(.noel-voyage-carte,.noel-voyage-escale,.noel-voyage-retour) h2{
+  color:#fff9ed
+}
+html[data-version=v4] body :is(.panneau,#stage #layer) .noel-ui .noel-actions .btn:not(.prim):is(:hover,:focus-visible){
+  color:#0d323c;background:#f8e9ba;border-color:#fff5da;text-shadow:none
+}
+
+/* Voyage de Noël. La fenêtre Carte et l'escale en direct partagent le même atlas. */
+:is(.noel-voyage-panneau,.noel-voyage-ecran,.noel-voyage-souvenirs){
+  --polaire-encre:#0d323c;--polaire-or:#f5db9d;--polaire-pin:#00695e;--polaire-baie:#ac2343;
+  --polaire-jour:#fffaf0;--polaire-givre:#e1efed;
+  --polaire-ecart:clamp(12px,1.9vh,28px);
+}
+[data-noel-escale="islande"],[data-noel-tampon="islande"],.noel-voyage-itineraire li:nth-child(2){--polaire-ville:url(illustrations/noel-islande.webp)}
+[data-noel-escale="laponie"],[data-noel-tampon="laponie"],.noel-voyage-itineraire li:nth-child(3){--polaire-ville:url(illustrations/noel-laponie.webp)}
+[data-noel-escale="pole-nord"],[data-noel-tampon="pole-nord"],.noel-voyage-itineraire li:nth-child(4){--polaire-ville:url(illustrations/noel-pole-nord.webp)}
+#stage #layer:has(>.noel-voyage-ecran),.v3-projection .panneau:has(.noel-voyage-panneau){
+  background:linear-gradient(180deg,#0a222c94,#0b2933c7 62%,#0a222cc2),url(illustrations/noel-fond-calendrier.webp) center/cover,#113944;
+  padding:clamp(8px,1.5vh,24px) clamp(10px,2.4vw,48px);overscroll-behavior:contain
+}
+#stage #layer>.noel-voyage-ecran,.v3-projection .panneau>.noel-voyage-panneau{
+  box-sizing:border-box;position:relative;max-width:min(95vw,1480px)!important;width:min(100%,153vh);margin:auto;
+  flex:none;padding:var(--polaire-ecart) clamp(14px,2vw,40px)!important;
+  color:#fff;background:none!important;border:none;box-shadow:none
+}
+:is(.noel-voyage-carte,.noel-voyage-escale,.noel-voyage-retour) h2{
+  padding:0;margin:0;color:white;font:800 clamp(31px,min(3.65vw,5.9vh),64px)/1.07 var(--display);
+  text-shadow:0 3px 4px #00152d4a;letter-spacing:-.02em
+}
+.noel-ui :is(.noel-voyage-carte,.noel-voyage-escale) .noel-surtitre{
+  display:block;margin-bottom:4px;color:var(--polaire-or);font:800 clamp(14px,1.26vw,22px)/1.2 var(--display);letter-spacing:.085em
+}
+#layer .noel-voyage-ecran .noel-actions{gap:12px;margin:var(--polaire-ecart) 0 6px}
+#layer .noel-voyage-ecran .noel-actions .btn{
+  font:800 clamp(17px,1.55vw,28px)/1.1 var(--display);padding:.56em 1.15em;border-radius:15px;
+  min-height:46px;color:white;background:#16434b;border:1px solid #aacfee;box-shadow:none
+}
+#layer .noel-voyage-ecran .noel-actions .prim{
+  background:linear-gradient(#f6e5bb,#e3b362);border:2px solid #fff3a7;color:var(--polaire-encre);box-shadow:0 4px 0 #96663a
+}
+
+#layer .noel-voyage-ecran .btn:enabled:hover{filter:brightness(1.11)}
+#layer .noel-voyage-ecran :focus-visible{outline:3px solid white;outline-offset:4px}
+#layer .noel-voyage-ecran h2:focus{outline:none;box-shadow:none}
+.v3-projection .panneau .noel-voyage-panneau .panneau-entete{
+  position:absolute;right:1.55vw;top:var(--polaire-ecart);background:none;box-shadow:none;border:0;padding:0;margin:0
+}
+.v3-projection .panneau .noel-voyage-panneau .fermer{
+  background:#0d323ca3;color:white;border:1px solid #a1e2ed91;border-radius:99px;box-shadow:none
+}
+.noel-voyage-carte header{
+  display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;
+  column-gap:1em;margin-block:0 var(--polaire-ecart)
+}
+.noel-voyage-panneau .noel-voyage-carte header{padding-right:clamp(145px,12vw,220px)}
+.noel-voyage-carte header .noel-surtitre,.noel-voyage-carte header h2{grid-column:1}
+.noel-voyage-carte header .noel-voyage-cap{
+  grid-column:2;grid-row:1/3;max-width:24ch;color:#fff4c2;text-align:right;
+  font:800 clamp(19px,2.12vw,35px)/1.12 var(--display);margin:0;text-wrap:balance
+}
+.noel-voyage-carte .noel-voyage-atlas{
+  padding:0;gap:0;grid-template-columns:1.55fr minmax(330px,1fr);background:var(--polaire-jour);
+  border:0;border-radius:20px;overflow:hidden;align-items:stretch;box-shadow:0 4px 14px #02183e57
+}
+.noel-voyage-carte .noel-voyage-atlas>svg{
+  width:100%;height:100%;max-height:none;min-height:0;border-radius:0;border:none;
+  background:radial-gradient(ellipse at 45% 50%,#126996,#103d6a 68%,#082c57)
+}
+.noel-voyage-carte .noel-voyage-terres{stroke:#d9ffef;stroke-width:.35;filter:drop-shadow(0 1px .2px #042c46a8)}
+.noel-voyage-carte .noel-voyage-equateur{stroke:#a8e7ff;stroke-width:.4;stroke-dasharray:1.5 2}
+.noel-voyage-carte .noel-voyage-route{stroke:#f3f8ff;stroke-width:1.05;stroke-dasharray:1.3 2.45}
+.noel-voyage-carte .noel-voyage-route-faite{stroke:#ffd860;stroke-width:1.35;filter:drop-shadow(0 .3px .22px #052244)}
+.noel-voyage-carte .noel-voyage-repere circle{fill:#9d2342;stroke:#fffaf0;stroke-width:.74}
+.noel-voyage-carte .noel-voyage-repere.visite circle{fill:#fff0a3;stroke:#09365a}
+.noel-voyage-carte .noel-voyage-repere text{font:800 5.2px var(--display);fill:white;transform:translateY(.58px)}
+.noel-voyage-carte .noel-voyage-repere.visite text{fill:var(--polaire-encre)}
+.noel-voyage-carte .noel-voyage-navire image{filter:drop-shadow(0 .45px .25px #00172c)}
+.noel-voyage-carte .noel-voyage-navire .battement{
+  fill:none;stroke:#ffdd65;stroke-width:.8;transform-origin:0 0;animation:noel-cap 2.8s ease-out infinite
+}
+@keyframes noel-cap{0%,12%{opacity:1;transform:scale(.85)}90%,100%{opacity:0;transform:scale(1.65)}}
+.noel-voyage-carte .noel-voyage-itineraire{
+  position:relative;grid-template-rows:repeat(4,1fr);gap:clamp(3px,.6vh,10px);padding:clamp(8px,1.4vh,24px);
+  background:linear-gradient(140deg,#f6fcff,#e6f4fb)
+}
+.noel-voyage-carte .noel-voyage-itineraire li{
+  position:relative;gap:.65em;padding:.6em 29% .6em .7em;border-radius:14px;
+  font-size:clamp(15px,1.3vw,23px);line-height:1.12;color:#344b6a
+}
+.noel-voyage-itineraire li:after{
+  content:"";position:absolute;inset:8% 2% 8% 74%;background:var(--polaire-ville) center/contain no-repeat;
+  filter:drop-shadow(0 2px 2px #07335d3b)
+}
+.noel-voyage-itineraire li:first-child:after{display:none}
+.noel-voyage-carte .noel-voyage-itineraire li[aria-current]{
+  background:var(--polaire-encre);border-color:#295283;box-shadow:0 4px 8px #1e486225
+}
+.noel-voyage-carte .noel-voyage-itineraire li>span{
+  width:2.1em;height:2.1em;font-size:1em;background:var(--polaire-baie);color:white
+}
+.noel-voyage-carte .noel-voyage-itineraire li:is(:first-child,:has(em))>span{
+  background:var(--polaire-or);color:var(--polaire-encre)
+}
+.noel-voyage-carte .noel-voyage-itineraire strong{color:var(--polaire-encre);font-size:1.38em;line-height:1.05}
+.noel-voyage-carte .noel-voyage-itineraire li[aria-current] strong{color:var(--polaire-or)}
+.noel-voyage-carte .noel-voyage-itineraire li[aria-current] small{color:white}
+.noel-voyage-carte .noel-voyage-itineraire :is(small,em){font-size:.98em;color:#304d64;line-height:1.15;margin-top:3px}
+.noel-voyage-carte .noel-voyage-itineraire em{color:var(--polaire-pin);font-size:.88em}
+.noel-voyage-carte .noel-voyage-itineraire li[aria-current] em{color:#93fbe3}
+.noel-ui .noel-voyage-carte .noel-voyage-avance{
+  margin:var(--polaire-ecart) auto 0;color:var(--polaire-givre);line-height:1.2;
+  font:700 clamp(16px,1.4vw,26px)/1.2 var(--texte)
+}
+.noel-voyage-carte .noel-voyage-avance progress{
+  width:min(340px,38%);height:12px;appearance:none;-webkit-appearance:none;overflow:hidden;
+  accent-color:var(--polaire-or);border:0;border-radius:9px;background:#ffffff3d
+}
+.noel-voyage-avance progress::-webkit-progress-bar{background:transparent}
+.noel-voyage-avance progress::-webkit-progress-value{border-radius:8px;background:linear-gradient(90deg,#ffbb49,#ffe892)}
+.noel-voyage-avance progress::-moz-progress-bar{border-radius:8px;background:linear-gradient(90deg,#ffbb49,#ffe892)}
+/* Carnet vivant pendant la découverte. */
+.noel-voyage-ecran .noel-voyage-fiche{
+  display:grid;grid-template-columns:37% minmax(0,1fr);column-gap:clamp(16px,2.4vw,36px);row-gap:0
+}
+.noel-voyage-fiche .noel-voyage-decouverte{display:contents}
+.noel-voyage-fiche:has(.noel-voyage-illustration) header{grid-area:1/2;align-self:end;text-align:left}
+.noel-voyage-fiche header h2{margin:0 0 .25em}
+.noel-voyage-fiche .noel-voyage-illustration{
+  grid-area:1/1/3/2;align-self:center;aspect-ratio:auto;max-height:34vh;object-fit:contain;
+  filter:drop-shadow(0 6px 6px #0414386b);border:none;box-shadow:none;background:none;border-radius:0
+}
+.noel-voyage-fiche .noel-voyage-decouverte>p{
+  grid-area:2/2;align-self:start;font-size:clamp(18px,1.68vw,30px);line-height:1.35;color:#f0f8ff
+}
+.noel-voyage-fiche:not(:has(.noel-voyage-illustration)) :is(header,.noel-voyage-decouverte>p){grid-column:1/-1}
+.noel-voyage-fiche :is(.noel-voyage-culture,.noel-voyage-message,.noel-actions){grid-column:1/-1}
+.noel-voyage-fiche .noel-voyage-culture{
+  margin-top:var(--polaire-ecart);gap:0;grid-template-columns:1fr 1.65fr 1.1fr;
+  border-radius:20px;overflow:hidden;background:var(--polaire-jour);box-shadow:0 4px 12px #04143844
+}
+.noel-voyage-fiche .noel-voyage-culture>section{
+  background:none;border:0;border-radius:0;color:var(--polaire-encre);
+  padding:clamp(10px,1.3vw,28px);gap:.45em
+}
+.noel-voyage-fiche .noel-voyage-culture .noel-voyage-faune{
+  grid-template-columns:35% minmax(0,1fr);background:linear-gradient(120deg,#beeef0,#f1fcff);
+  text-align:left;gap:12px
+}
+.noel-voyage-fiche .noel-voyage-culture h3{
+  color:var(--polaire-pin);font-size:clamp(21px,1.85vw,33px);line-height:1.1
+}
+.noel-voyage-fiche .noel-voyage-culture p{
+  color:var(--polaire-encre);font:700 clamp(17px,1.46vw,27px)/1.26 var(--texte)
+}
+.noel-voyage-album figcaption strong:first-letter,
+.noel-voyage-animal-decouvert h3:first-letter{text-transform:uppercase}
+.noel-ui img.noel-voyage-animal{
+  object-fit:contain;background:none;filter:drop-shadow(0 7px 5px #11375830)
+}
+.noel-voyage-faune .noel-voyage-animal{height:clamp(110px,21vh,210px);width:100%}
+#layer .noel-voyage-ecran .noel-voyage-culture .noel-voyage-ecoute{
+  min-height:44px;background:var(--polaire-pin);color:#fff;
+  border:0;border-radius:99px;box-shadow:0 3px 0 #014d4a;line-height:1.1;
+  font-size:clamp(16px,1.38vw,26px);padding:.5em 1em;text-shadow:none
+}
+#layer .noel-voyage-ecran .noel-voyage-culture .noel-voyage-ecoute[aria-pressed=true]{
+  background:var(--polaire-baie);box-shadow:0 3px 0 #73192e
+}
+.noel-voyage-fiche .noel-voyage-message:not(:empty){
+  margin:8px 0 0;text-align:center;color:#ffdd97;line-height:1.3
+}
+
+/* Le passeport et le portrait de l'animal font partie de la même collection. */
+.noel-voyage-escale:has(.noel-voyage-a-tamponner,.noel-voyage-animal-decouvert),.noel-voyage-retour{
+  padding-block:clamp(6px,1vh,20px)
+}
+.noel-voyage-escale .noel-voyage-invitation,.noel-voyage-animal-decouvert p{
+  color:var(--polaire-givre);margin:7px auto 0;font:700 clamp(17px,1.5vw,25px)/1.25 var(--texte)
+}
+.noel-voyage-escale .noel-voyage-a-tamponner{
+  --cote:clamp(24px,3vw,54px);
+  display:grid;grid-template-columns:41% 1fr;grid-template-rows:1fr auto 1fr;
+  justify-items:start;text-align:left;width:min(790px,100%);gap:4px 2vw;
+  margin:clamp(18px,3vh,36px) auto;padding:var(--cote);min-height:min(32vh,320px);
+  color:var(--polaire-encre);border:4px solid #fffdf6;border-radius:21px;
+  outline:2px dashed #aa954f;outline-offset:-14px;
+  background:radial-gradient(ellipse at 10% 12%,#fffcf2,transparent 58%),linear-gradient(145deg,#fff1ce,#fffdf4);
+  box-shadow:0 5px 0 #cca85e,0 13px 15px #0414385c;transition:transform .2s ease
+}
+.noel-voyage-escale .noel-voyage-a-tamponner:before{
+  content:"";grid-area:1/1/4/2;align-self:stretch;width:100%;background:var(--polaire-ville) center/contain no-repeat;
+  filter:drop-shadow(0 5px 8px #0d323c29)
+}
+.noel-voyage-escale .noel-voyage-a-tamponner strong{
+  align-self:end;font:800 clamp(26px,2.6vw,43px)/1.1 var(--display)
+}
+.noel-voyage-escale .noel-voyage-a-tamponner span{
+  font:700 clamp(18px,1.6vw,30px)/1.2 var(--texte);color:var(--polaire-pin)
+}
+.noel-voyage-escale .noel-voyage-a-tamponner b{
+  align-self:start;border-radius:14px;background:var(--polaire-baie);font:800 clamp(16px,1.5vw,27px)/1.18 var(--display);
+  padding:.65em 1em;box-shadow:0 4px 0 #73192e
+}
+.noel-voyage-escale .noel-voyage-a-tamponner:hover{transform:translateY(-3px)}
+.noel-voyage-escale .noel-voyage-a-tamponner:active{transform:translateY(4px)}
+.noel-voyage-escale .noel-voyage-animal-decouvert{
+  display:grid;grid-template-columns:42% 1fr;align-items:center;text-align:left;
+  width:min(94%,940px);max-width:none;gap:.45em 4%;margin:var(--polaire-ecart) auto
+}
+.noel-voyage-escale .noel-voyage-animal-decouvert .noel-voyage-animal{
+  grid-area:1/1/3/2;position:relative;max-width:none;height:clamp(180px,41vh,390px);
+  background:none;
+  animation:noel-souvenir .52s cubic-bezier(.15,.83,.3,1.25) both
+}
+@keyframes noel-souvenir{from{transform:translateY(10%) scale(.78);opacity:.2}to{transform:none;opacity:1}}
+.noel-voyage-escale .noel-voyage-animal-decouvert h3{
+  align-self:end;color:var(--polaire-or);font:800 clamp(25px,min(2.6vw,4.2vh),42px)/1.15 var(--display);
+  margin:0;text-wrap:pretty
+}
+.noel-voyage-escale .noel-voyage-animal-decouvert p{align-self:start;margin:0}
+.noel-voyage-ecran .noel-voyage-retour{width:min(97%,820px);max-width:none}
+.noel-voyage-ecran .noel-voyage-retour>img{width:min(25vw,250px);height:min(32vh,250px)}
+.noel-voyage-ecran .noel-voyage-retour p{color:white;font-size:clamp(18px,1.7vw,32px);line-height:1.35}
+#c-corps .noel-voyage-souvenirs{
+  padding:clamp(16px,2.4vw,34px);border:0;border-radius:22px;
+  background:linear-gradient(120deg,#0d323cec,#164552db),url(illustrations/noel-fond-calendrier.webp) center/cover,#113944
+}
+#c-corps .noel-voyage-souvenirs h3{margin:0;color:var(--polaire-or);font-size:clamp(23px,2.4vw,38px)}
+#c-corps .noel-voyage-souvenirs :is(article,figure){
+  background:#e9f9ff;border:0;border-radius:15px;color:var(--polaire-encre);padding:16px;
+  font-size:clamp(16px,1.3vw,24px);gap:.28em
+}
+#c-corps .noel-voyage-souvenirs strong{font:800 1.2em/1.18 var(--display)}
+#c-corps .noel-voyage-souvenirs .noel-voyage-tampon{
+  outline:1.5px dashed #297a92;outline-offset:-8px
+}
+#c-corps .noel-voyage-tampon.acquis{outline-color:#a47b28;background:var(--polaire-jour)}
+#c-corps .noel-voyage-tampon:before{content:"";width:85%;height:105px;background:var(--polaire-ville) center/contain no-repeat}
+#c-corps .noel-voyage-tampon img{position:absolute;top:3%;right:5%;width:26%}
+#c-corps .noel-voyage-souvenirs :is(figcaption span,small,time){font-size:.98em;color:var(--polaire-pin);font-weight:700}
+#c-corps .noel-voyage-mystere{font-size:5em;color:#3e748e}
+#c-corps .noel-voyage-animaux .noel-voyage-animal{height:clamp(155px,17vw,260px)}
+/* Garder la sortie et l'action principale dans la zone de projection. */
+@media(min-width:851px) and (max-height:820px){
+  #stage #layer>.noel-voyage-ecran:has(.noel-voyage-atlas){--polaire-ecart:clamp(7px,1.3vh,12px);width:min(100%,146vh)}
+  .noel-voyage-carte .noel-voyage-itineraire li{padding-block:.42em}
+  .noel-voyage-carte .noel-voyage-itineraire{gap:3px;padding:8px}
+}
+@media(min-width:851px) and (max-height:650px){
+  #stage #layer>.noel-voyage-ecran{--polaire-ecart:9px}
+  .noel-voyage-carte .noel-voyage-atlas{grid-template-columns:1.08fr 1fr}
+  #stage #layer>.noel-voyage-ecran:has(.noel-voyage-atlas){--polaire-ecart:6px}
+  .noel-voyage-carte .noel-voyage-itineraire li{font-size:14px;padding-block:.3em}
+  .noel-voyage-carte .noel-voyage-itineraire :is(small,em){margin-top:0}
+  .noel-voyage-carte .noel-voyage-itineraire strong{font-size:1.2em}
+  #layer .noel-voyage-ecran .noel-actions .btn{font-size:16px;min-height:43px}
+  .noel-voyage-fiche .noel-voyage-culture>section{padding:9px}
+  .noel-voyage-fiche .noel-voyage-culture h3{font-size:18px}
+  .noel-voyage-fiche .noel-voyage-culture p{font-size:16px}
+}
+@media(max-width:850px){
+  .noel-voyage-carte .noel-voyage-atlas{grid-template-columns:minmax(0,1fr)}
+  .noel-voyage-carte .noel-voyage-atlas>svg{height:auto;max-height:37vh}
+  .noel-voyage-carte .noel-voyage-itineraire{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,1fr)}
+  .noel-voyage-carte .noel-voyage-itineraire li{font-size:14px}
+  .noel-voyage-carte .noel-voyage-itineraire strong{font-size:1.26em}
+  .noel-voyage-carte header{display:block}
+  .noel-voyage-carte header .noel-voyage-cap{text-align:left;max-width:none;margin-top:3px}
+  .noel-voyage-fiche .noel-voyage-culture{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .noel-voyage-fiche .noel-voyage-culture .noel-voyage-faune{grid-area:1/1/2/-1;grid-template-columns:30% 1fr}
+  .noel-voyage-fiche .noel-voyage-culture>section:nth-child(3){border-left:1px solid #e6d9bb}
+  .noel-voyage-fiche .noel-voyage-faune .noel-voyage-animal{height:142px}
+  #c-corps .noel-voyage-souvenirs :is(article,figure){padding:12px}
+  #c-corps .noel-voyage-souvenirs .noel-voyage-tampons,#c-corps .noel-voyage-souvenirs .noel-voyage-album{gap:8px}
+}
+@media(max-width:620px){
+  #stage #layer>.noel-voyage-ecran,.v3-projection .panneau>.noel-voyage-panneau{
+    --polaire-ecart:12px;padding:13px 10px!important;max-width:100%!important
+  }
+  .v3-projection .panneau .noel-voyage-panneau .fermer{font-size:15px;min-height:40px;padding:.55em .62em}
+  .noel-voyage-carte header .noel-voyage-cap{font-size:18px}
+  .noel-voyage-panneau .noel-voyage-carte header{padding-right:0}
+  .noel-voyage-panneau .noel-voyage-carte header h2{padding-right:86px}
+  .noel-ui .noel-voyage-carte header .noel-surtitre,
+  .noel-ui .noel-voyage-escale header .noel-surtitre{font-size:13px;letter-spacing:.045em}
+  .noel-voyage-ecran h2,.noel-voyage-carte header h2{font-size:26px}
+  .noel-voyage-carte .noel-voyage-atlas{border-radius:14px}
+  .noel-voyage-carte .noel-voyage-itineraire{grid-template-columns:1fr;grid-template-rows:repeat(4,auto);gap:2px;padding:5px}
+  .noel-voyage-carte .noel-voyage-itineraire li{padding:.32em 19% .32em .45em}
+  .noel-voyage-itineraire li:after{left:82%}
+  .noel-voyage-carte .noel-voyage-itineraire :is(small,em){margin-top:1px}
+  .noel-voyage-carte .noel-voyage-itineraire li>span{width:1.85em;height:1.85em}
+  .noel-ui .noel-voyage-carte .noel-voyage-avance{font-size:16px;gap:7px}
+  .noel-voyage-carte .noel-voyage-avance progress{height:9px;width:86%}
+  #layer .noel-voyage-ecran .noel-actions{display:flex;flex-wrap:nowrap;gap:8px;margin-bottom:3px}
+  #layer .noel-voyage-ecran .noel-actions .btn{font-size:16px;padding:.48em .5em;line-height:1.13}
+
+  .noel-voyage-ecran .noel-voyage-fiche{column-gap:13px;grid-template-columns:38% minmax(0,1fr)}
+  .noel-voyage-fiche:has(.noel-voyage-illustration) header{align-self:center}
+  .noel-voyage-fiche .noel-voyage-illustration{grid-area:1/1}
+  .noel-voyage-fiche .noel-voyage-decouverte>p{grid-area:2/1/3/-1;font-size:17px;margin-top:10px}
+  .noel-voyage-fiche .noel-voyage-culture .noel-voyage-faune{grid-template-columns:minmax(102px,34%) 1fr;gap:9px}
+  .noel-voyage-fiche .noel-voyage-faune .noel-voyage-animal{height:126px}
+  .noel-voyage-fiche .noel-voyage-culture>section{padding:11px 8px;gap:.26em}
+  .noel-voyage-fiche .noel-voyage-culture h3{font-size:18px}
+  .noel-voyage-fiche .noel-voyage-culture p{font-size:16px;line-height:1.2}
+  #layer .noel-voyage-ecran .noel-voyage-culture .noel-voyage-ecoute{font-size:15px;padding:.45em .55em}
+  .noel-voyage-escale .noel-voyage-a-tamponner{
+    display:flex;text-align:center;padding:24px;margin:17px auto;min-height:0;gap:5px
+  }
+  .noel-voyage-escale .noel-voyage-a-tamponner:before{height:118px}
+  .noel-voyage-escale .noel-voyage-a-tamponner :is(strong,b){align-self:center}
+  .noel-voyage-escale .noel-voyage-a-tamponner b{margin-top:7px}
+  .noel-voyage-escale .noel-voyage-animal-decouvert{display:flex;flex-direction:column;gap:10px;text-align:center}
+  .noel-voyage-escale .noel-voyage-animal-decouvert .noel-voyage-animal{height:min(33vh,270px)}
+  .noel-voyage-escale .noel-voyage-animal-decouvert :is(h3,p){align-self:center}
+  .noel-voyage-escale .noel-voyage-animal-decouvert h3{font-size:23px}
+  #c-corps .noel-voyage-souvenirs{padding:13px}
+}
+@media(max-width:359px){
+  .noel-voyage-fiche .noel-voyage-culture{grid-template-columns:1fr}
+  .noel-voyage-fiche .noel-voyage-culture .noel-voyage-faune{grid-template-columns:1fr;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+  .noel-voyage-carte .noel-voyage-navire .battement,
+  .noel-voyage-escale .noel-voyage-animal-decouvert .noel-voyage-animal{animation:none}
+  .noel-voyage-escale .noel-voyage-a-tamponner{transition:none}
+}
+#layer .noel-voyage-ecran .noel-voyage-faune [data-animal]{
+  grid-column:1/-1;justify-self:center;white-space:nowrap;min-height:44px;
+  padding:.55em 1em;color:white;background:var(--polaire-pin);
+  border:0;border-radius:22px;box-shadow:none
+}
+
+/* Courrier du pôle Nord. Les mêmes scènes sont lisibles dans le rituel et
+   dans la fenêtre du calendrier. La télécommande garde toutes ses commandes. */
+.noel-ui{
+  --p-nuit:#0d323c;--p-or:#f5db9d;--p-sapin:#006451;--p-rouge:#952f38;--p-ivoire:#fffaf0;
+  --p-ombre:0 12px 36px #03232c80;--p-texte:0 3px 4px #03232c
+}
+body :is(#layer,.panneau):has(.noel-prologue,.noel-lettre,.noel-coffre,.noel-coffre-ouvert,.noel-indices-coffre){
+  background:linear-gradient(180deg,#061f2755,#06232f44 55%,#05192088),url("illustrations/noel-fond-calendrier.webp") center / cover no-repeat,#0d323c;
+  padding:clamp(12px,2vh,28px) clamp(14px,2.4vw,36px);
+  scroll-padding:12px
+}
+body #layer:has(.noel-prologue,.noel-lettre,.noel-coffre,.noel-coffre-ouvert,.noel-indices-coffre){
+  justify-content:safe center
+}
+body :is(#layer,.panneau)>.carte:is(.noel-rituel,.noel-panneau):has(.noel-prologue,.noel-lettre,.noel-coffre,.noel-coffre-ouvert,.noel-indices-coffre){
+  position:relative;width:100%;max-width:1630px!important;background:none!important;
+  border:none;box-shadow:none;padding:0!important;min-width:0;color:white
+}
+body :is(#layer,.panneau)>.carte.noel-panneau:has(.noel-prologue,.noel-lettre,.noel-coffre,.noel-coffre-ouvert,.noel-indices-coffre){
+  display:grid;align-content:center;min-height:calc(100svh - 48px);
+  padding-top:66px!important
+}
+body .panneau .noel-panneau:has(.noel-prologue,.noel-lettre,.noel-coffre,.noel-coffre-ouvert,.noel-indices-coffre)>.panneau-entete{
+  position:absolute;right:16px;top:12px;padding:0;margin:0;background:none;box-shadow:none;
+  border:0;width:auto;z-index:5
+}
+body .panneau .noel-panneau:has(.noel-prologue,.noel-lettre,.noel-coffre,.noel-coffre-ouvert,.noel-indices-coffre)>.panneau-entete .fermer{
+  font-size:1rem;color:#fff;background:#0f353dd9;box-shadow:none;border:1px solid #afdbff80;
+  padding:.6em 1em;border-radius:99px;min-height:44px
+}
+body .noel-ui :is(.noel-prologue,.noel-lettre,.noel-coffre,.noel-coffre-ouvert,.noel-indices-coffre) h2{
+  color:white;text-shadow:var(--p-texte);font:800 clamp(1.75rem,3.8vw,4.4rem)/1.04 var(--display);
+  letter-spacing:-.02em;margin:0;text-wrap:balance;overflow-wrap:anywhere
+}
+body :is(#layer,.panneau) .noel-ui :is(.noel-prologue,.noel-lettre,.noel-coffre,.noel-coffre-ouvert,.noel-indices-coffre) .btn{
+  background:#0d323cdc;border:1.5px solid #b1dbff80;color:#fff;border-radius:15px;
+  min-height:46px;font:800 clamp(1rem,1.48vw,1.68rem)/1.12 var(--display);padding:.6em 1.1em;
+  text-shadow:none;text-decoration:none;box-shadow:0 3px 0 #03173688
+}
+body :is(#layer,.panneau) .noel-ui :is(.noel-prologue,.noel-lettre,.noel-coffre,.noel-coffre-ouvert,.noel-indices-coffre) .btn.prim,
+body .noel-ui .noel-prologue .noel-bouteille>span:last-child{
+  color:var(--p-nuit);background:linear-gradient(#f5e0b0,#dfaf64);border:2px solid #fff4b1;
+  box-shadow:0 4px 0 #906238,0 8px 18px #011b4429;
+  font:800 clamp(1.2rem,1.72vw,1.95rem)/1.12 var(--display);padding:.55em 1.3em;border-radius:16px
+}
+body :is(#layer,.panneau) .noel-ui :is(.noel-prologue,.noel-lettre,.noel-coffre,.noel-coffre-ouvert,.noel-indices-coffre) .btn:enabled:active{box-shadow:none;transform:translateY(3px)}
+body :is(#layer,.panneau) .noel-ui :is(.noel-prologue,.noel-lettre,.noel-coffre,.noel-indices-coffre) button:focus-visible{
+  outline:3px solid white;outline-offset:3px
+}
+
+/* Arrivée de la bouteille et du pli cacheté. */
+.noel-ui .noel-prologue{padding:10px 0;color:white;text-align:center}
+body .noel-ui .noel-prologue h2{max-width:28ch;margin:0 auto}
+.noel-ui .noel-prologue .noel-bouteille{
+  isolation:isolate;position:relative;padding:0;border:none;box-shadow:none;background:none;
+  max-width:min(100%,520px);margin:clamp(14px,3vh,36px) auto;gap:clamp(12px,2vh,30px)
+}
+.noel-ui .noel-prologue .noel-bouteille>img,.noel-ui .noel-prologue .noel-bouteille>svg{
+  width:92%;height:clamp(140px,40vh,470px);object-fit:contain;filter:drop-shadow(0 10px 14px #00143799)
+}
+.noel-ui .noel-prologue .noel-enveloppe{--pli-du-pole:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 400 270'><defs><linearGradient id='papier' x2='0.3' y2='1'><stop stop-color='%23fff5cb'/><stop offset='1' stop-color='%23d49b50'/></linearGradient><linearGradient id='volet' x2='0' y2='1'><stop stop-color='%23fffef0'/><stop offset='.6' stop-color='%23fff2cb'/><stop offset='1' stop-color='%23f8d38b'/></linearGradient><radialGradient id='sceau' cx='.35' cy='.2' r='.87'><stop stop-color='%23ff7453'/><stop offset='.35' stop-color='%23ed3530'/><stop offset='.8' stop-color='%23a20730'/><stop offset='1' stop-color='%23560722'/></radialGradient><linearGradient id='or' x2='.6' y2='1'><stop stop-color='%23ffbb34'/><stop offset='.5' stop-color='%23fff8b6'/><stop offset='1' stop-color='%23dfa138'/></linearGradient><rect id='base' x='21' y='24' width='358' height='226' rx='14'/><path id='flocon' d='M0 0V-24M-7 -18 0 -12 7 -18' fill='none' stroke='url(%23or)' stroke-width='4' stroke-linecap='round'/></defs><use xlink:href='%23base' y='5' fill='%2394602d'/><use xlink:href='%23base' fill='url(%23papier)' stroke='%23ffc476' stroke-width='4'/><path d='M24 243 177 105 Q200 87 223 105 L376 243 Q376 249 365 250H36Q25 249 24 243' fill='url(%23volet)' stroke='%23ca8434' stroke-width='2'/><path d='M22 39 176 174 Q200 191 224 174 L378 39Z' fill='%238b47274d'/><path d='M22 39 173 159 Q200 179 227 159 L378 39 Q378 24 361 24H36Q22 24 22 39Z' fill='url(%23volet)' stroke='%2399622f' stroke-width='2'/><path d='M34 40 185 155 Q200 167 215 155 L366 40M44 237H356' fill='none' stroke='%23d49747' stroke-width='2'/><path d='M41 37H359 M41 236H359' stroke='%23bf1a37' stroke-width='6' stroke-dasharray='14 22'/><path d='M59 37H359 M59 236H359' stroke='%23077366' stroke-width='6' stroke-dasharray='14 22'/><circle cx='200' cy='145' r='44' fill='%2365351760'/><circle cx='200' cy='140' r='42' fill='url(%23sceau)' stroke='url(%23or)' stroke-width='3'/><circle cx='200' cy='140' r='33' fill='url(%23sceau)' stroke='%23fc966a' stroke-width='2'/><g transform='translate(200 140)'><use xlink:href='%23flocon' transform='rotate(0)'/><use xlink:href='%23flocon' transform='rotate(60)'/><use xlink:href='%23flocon' transform='rotate(120)'/><use xlink:href='%23flocon' transform='rotate(180)'/><use xlink:href='%23flocon' transform='rotate(240)'/><use xlink:href='%23flocon' transform='rotate(300)'/><circle r='5' fill='url(%23or)'/></g></svg>")}
+.noel-ui .noel-prologue .noel-enveloppe>svg>*{display:none}
+.noel-ui .noel-prologue .noel-enveloppe>svg{
+  transform:rotate(-4deg);background:var(--pli-du-pole) center / contain no-repeat
+}
+.noel-ui .noel-prologue .noel-bouteille:hover>span:last-child{filter:brightness(1.05)}
+
+/* La carte illustrée et le papier partagent la largeur du tableau. */
+.noel-ui .noel-lettre{
+  display:grid;grid-template-columns:minmax(0,29fr) minmax(0,71fr);align-items:center;
+  gap:clamp(12px,2vh,28px) clamp(20px,3vw,54px);max-width:1600px;margin:auto
+}
+.noel-ui .noel-lettre .noel-courrier-entete{
+  display:flex;flex-direction:column-reverse;max-width:none;gap:clamp(18px,3vh,42px);
+  background:none;border:none;overflow:visible;grid-row:1/3;min-width:0
+}
+.noel-ui .noel-courrier-entete>div{padding:0}
+.noel-ui .noel-lettre .noel-courrier-entete h2{font-size:clamp(1.55rem,3.3vw,3.8rem)}
+.noel-ui .noel-courrier-image{
+  width:100%;max-width:500px;aspect-ratio:1.5;object-fit:cover;
+  border-radius:14px;border:clamp(5px,.6vw,11px) solid #fff9e6;transform:rotate(-2deg);box-shadow:var(--p-ombre)
+}
+.noel-ui .noel-lettre .noel-parchemin,.noel-ui .noel-coffre-ouvert .noel-cachette{
+  background:linear-gradient(#fffdf6,#fff8e6) padding-box,
+    repeating-linear-gradient(123deg,#b32541 0 14px,#fffdf6 14px 28px,#117967 28px 42px,#fffdf6 42px 56px) border-box;
+  width:100%;max-width:none;margin:0;box-shadow:var(--p-ombre);
+  padding:clamp(14px,2.8vh,40px) clamp(20px,2.5vw,45px);border:4px solid transparent;border-radius:20px;
+  font-size:clamp(1.07rem,min(1.64vw,2.87vh),1.85rem);text-align:left;color:var(--p-nuit)
+}
+.noel-ui .noel-lettre .noel-parchemin p{
+  color:var(--p-nuit);font:400 1em/1.32 var(--texte);margin:0 0 .45em;text-wrap:pretty
+}
+.noel-ui .noel-lettre .noel-parchemin p:first-child{
+  font:800 1.25em/1.1 var(--display);color:var(--p-sapin);margin:0 0 .5em
+}
+.noel-ui .noel-lettre:not(:has([data-noel-action="cadenas"])) .noel-parchemin p:nth-last-child(2),
+.noel-ui .noel-lettre:has([data-noel-action="cadenas"]) .noel-parchemin p:last-child{
+  font:800 1.25em/1.05 var(--display);text-align:right;color:var(--p-rouge);margin-bottom:0;border:0;padding:0
+}
+.noel-ui .noel-lettre:has([data-noel-action="cadenas"]) .noel-parchemin p:nth-last-child(2){
+  color:var(--p-sapin);font:700 1em/1.3 var(--texte);text-align:left
+}
+.noel-ui .noel-lettre:not(:has([data-noel-action="cadenas"])) .noel-parchemin p:last-child{
+  font:italic .9em/1.28 var(--texte);border-top:1px solid #ddcfa9;padding:.6em 0 0;
+  margin:.6em 0 0;color:#415866
+}
+.noel-ui .noel-lettre .noel-actions{
+  margin:0 0 5px;align-items:center;justify-content:center;gap:12px
+}
+
+/* Serrure en laiton et émail, chiffres larges pour les élèves du dernier rang. */
+.noel-ui .noel-coffre,.noel-ui .noel-coffre-ouvert{
+  grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);column-gap:5%;max-width:1340px;
+  padding:0 clamp(6px,3vw,56px);color:white
+}
+.noel-ui .noel-coffre header{align-self:end}
+.noel-ui .noel-coffre header h2{font-size:clamp(1.8rem,min(3.9vw,6.1vh),4rem)}
+.noel-ui .noel-coffre header p{
+  color:#e4f9ff;text-shadow:var(--p-texte);font:400 clamp(1.15rem,min(2.1vw,3.6vh),2rem)/1.23 var(--texte);
+  margin:.65em 0 .5em;text-wrap:balance
+}
+.noel-ui .noel-coffre header img,.noel-ui .noel-coffre-ouvert img{
+  height:clamp(140px,36vh,490px);filter:drop-shadow(0 12px 10px #00112f8c)
+}
+.noel-ui .noel-coffre .noel-actions{gap:12px;margin:12px 0}
+.noel-ui .noel-coffre .noel-erreur:not(:empty){
+  background:#fff0eb;color:#99223b;border-radius:15px;max-width:29em;padding:.5em .9em;
+  font:700 clamp(1rem,1.6vw,1.55rem)/1.25 var(--texte);margin:.35em auto
+}
+.noel-ui .noel-serrure{
+  width:min(100%,480px);margin:clamp(42px,8.5vh,96px) 0 13px;padding:clamp(14px,2.6vh,28px);
+  border:5px solid transparent;border-radius:clamp(25px,3vw,40px);
+  background:linear-gradient(150deg,#007469,#054348);border-color:#f5db9d;
+  box-shadow:inset 0 0 0 3px #0033335e,0 5px 0 #97530b,0 18px 34px #001637b3
+}
+.noel-ui .noel-serrure:before{
+  bottom:calc(100% + 5px);height:clamp(36px,8vh,90px);width:54%;left:23%;
+  border-width:clamp(12px,1.8vw,23px);border-bottom-width:0;border-color:#ffc752;
+  box-shadow:inset 0 5px 0 #ae640d,0 -2px 0 #b57114,inset 0 -2px 0 4px #ffe599
+}
+.noel-ui .noel-combinaison{
+  gap:4%;padding:clamp(6px,1vh,12px);background:#031d36;
+  box-shadow:inset 0 4px 6px #001426,0 2px 0 #36a395
+}
+.noel-ui .noel-combinaison span{
+  height:clamp(50px,9vh,95px);border-radius:8px;
+  background:linear-gradient(#e7daba,#fffdf4 23%,#fffdf4 78%,#e7daba);
+  color:var(--p-nuit);font-size:clamp(2rem,min(4.5vw,7.6vh),4.8rem)
+}
+.noel-ui .noel-combinaison span:empty{background:#0d3654}
+.noel-ui .noel-combinaison span:empty:after{width:26%;background:#c2dfe5}
+.noel-ui .noel-combinaison span:empty:first-child,.noel-ui .noel-combinaison span:not(:empty)+span:empty{
+  box-shadow:inset 0 0 0 3px var(--p-or)
+}
+.noel-ui .noel-clavier{gap:clamp(9px,1.45vh,16px) clamp(7px,1vw,17px);margin:clamp(12px,2.2vh,20px) 0 5px}
+body :is(#layer,.panneau) .noel-ui .noel-coffre .noel-clavier .btn{
+  min-height:clamp(46px,7.6vh,86px);font-size:clamp(1.5rem,min(3.1vw,5.2vh),3rem);
+  border:2px solid #f9fffd;color:var(--p-nuit);background:linear-gradient(#fff,#e3f2f4);
+  padding:2px 0;border-radius:13px;box-shadow:0 4px 0 #a0becd,0 6px 6px #02263355
+}
+body :is(#layer,.panneau) .noel-ui .noel-coffre .noel-clavier .btn:not([data-noel-action=chiffre]){
+  background:#b0213e;color:white;font-size:clamp(.93rem,1.55vw,1.65rem);border-color:#e5798c;box-shadow:0 4px 0 #711230
+}
+body :is(#layer,.panneau) .noel-ui .noel-coffre .noel-clavier .btn.prim:enabled{
+  background:linear-gradient(#ffed93,#ffcf3a);color:var(--p-nuit);border-color:#fff1b7;box-shadow:0 4px 0 #c88b22
+}
+body :is(#layer,.panneau) .noel-ui .noel-coffre .noel-clavier .btn:is([data-noel-action=effacer],[data-noel-action=valider]):disabled{
+  opacity:1;background:#14535a;border-color:#488180;color:#b1d3d4;box-shadow:none
+}
+.noel-ui .noel-coffre-ouvert{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:3%}
+.noel-ui .noel-coffre-ouvert img{height:clamp(220px,46vh,570px)}
+.noel-ui .noel-coffre-ouvert .noel-cachette{
+  text-align:center;padding:clamp(20px,3vw,52px);background-color:var(--p-ivoire)
+}
+body .noel-ui .noel-coffre-ouvert .noel-cachette h2{
+  font-size:clamp(1.55rem,3.1vw,3.4rem);text-shadow:none;color:var(--p-sapin)
+}
+.noel-ui .noel-cachette p{color:var(--p-nuit);font-size:1.05em;line-height:1.36;margin:1em auto}
+.noel-ui .noel-cachette strong{color:var(--p-rouge);font-size:1.1em}
+
+/* Chaque indice garde le numéro de sa case, dans le carnet comme au coffre. */
+.noel-indices.noel-ui .noel-entete{margin:auto;text-align:center;padding:0}
+.noel-indices.noel-ui .noel-surtitre{color:var(--p-rouge)}
+.noel-indices.noel-ui .noel-entete h3{margin:.25em 0;color:var(--p-nuit)}
+.noel-ui .noel-indices-coffre{max-width:1450px;margin:auto}
+.noel-ui .noel-indices-coffre header{
+  top:0;background:#0d323ceb;z-index:1;gap:12px;padding:12px 18px;
+  border-radius:18px;border:1px solid #e8faff4a
+}
+body .noel-ui .noel-indices-coffre header h2{font-size:clamp(1.55rem,min(3.2vw,5.2vh),3.7rem)}
+body .panneau .noel-ui .noel-indices-coffre header{top:0}
+body .noel-indices ol{
+  gap:clamp(7px,1.3vh,16px) clamp(10px,1.2vw,24px);margin:clamp(10px,1.8vh,18px) 0 0
+}
+body .noel-indices li,body .noel-indices li.revele{
+  color:var(--p-nuit);background:var(--p-ivoire);border:1px solid #ffe6aa;
+  box-shadow:0 3px 0 #12366942;border-radius:15px;align-items:center;
+  padding:clamp(8px,1.25vh,14px) clamp(10px,1.1vw,20px);gap:.65em
+}
+body .noel-indices.noel-ui li{background:#e8f6f7;border-color:#bcdfdd;box-shadow:none}
+body .noel-indices ol li .noel-indice-numero{
+  display:grid;place-items:center;flex:none;width:2em;height:2em;
+  font:800 clamp(1.08rem,1.4vw,1.7rem)/1 var(--display);
+  border-radius:50%;background:var(--p-sapin);color:white
+}
+body .noel-indices li small{color:var(--p-sapin);font-weight:700;font-size:.95rem}
+body .noel-indices li.vide{background:#e9eef5;border-color:#d6e0ea}
+body .noel-indices ol li.vide .noel-indice-numero{background:#cad9e4;color:#23486d}
+body .noel-indices ol li.vide :is(p,small){color:#44617a}
+body .noel-indices.noel-indices-coffre li p{
+  margin:0;font:400 clamp(1.04rem,min(1.55vw,2.65vh),1.7rem)/1.24 var(--texte);text-wrap:pretty
+}
+body .noel-indices.noel-ui>[data-noel-action="voir-calendrier"]{display:block;margin:20px auto 0}
+
+/* Réglages, échanges de journées et aperçu sur le téléphone. */
+body .panneau .noel-ui.noel-reglages{color:var(--p-nuit);line-height:1.32}
+body .panneau .noel-reglages h3{color:var(--p-sapin)}
+body .panneau .noel-reglages>h3{margin:0 0 .25em;color:var(--p-nuit)}
+body .panneau .noel-reglages p{line-height:1.4;margin:0 0 .65em}
+body .panneau .noel-reglages .noel-essayer-reglages{
+  display:flex;align-items:center;gap:1em;flex-wrap:wrap;
+  background:var(--p-nuit);
+  padding:clamp(14px,1.6vw,24px);border:0;border-radius:18px;margin-block:1em;color:white
+}
+body .panneau .noel-reglages .noel-essayer-reglages p{
+  flex:1 1 11em;max-width:36ch;margin:0;font:700 clamp(1rem,1.32vw,1.3rem)/1.24 var(--texte);color:white
+}
+body .panneau .noel-reglages .noel-essayer-reglages .btn{
+  flex:none;width:auto;margin-left:auto;padding:.65em 1.15em;color:var(--p-nuit);
+  font-size:clamp(1rem,1.35vw,1.5rem);border-radius:14px;background:var(--p-or);box-shadow:0 3px 0 #d7951c
+}
+body .panneau .noel-reglages fieldset{
+  min-width:0;margin:16px 0 8px;padding:0;border:0
+}
+body .panneau .noel-reglages legend{
+  padding:0;margin:0 0 .45em;color:var(--p-sapin);font:800 1.25rem/1.1 var(--display)
+}
+body .panneau .noel-reglages .noel-choix{display:flex;flex-wrap:wrap;gap:6px}
+body .panneau .noel-reglages .noel-choix label{
+  flex:1 1 auto;padding:7px 10px;border-radius:12px;min-height:44px;background:white;
+  border:1.5px solid #c5d6e3;justify-content:center;gap:6px;color:var(--p-nuit)
+}
+body .panneau .noel-reglages .noel-choix input{accent-color:var(--p-sapin);margin:0}
+body .panneau .noel-reglages .noel-choix label:has(:checked){background:#dcf6ec;color:var(--p-sapin);border-color:#14866f}
+body .panneau .noel-reglages .noel-actions{margin:16px 0 22px;gap:10px;justify-content:flex-start}
+body .panneau .noel-reglages .btn.mer,body .panneau .noel-indices.noel-ui .btn.mer{
+  color:white;border:none;background:var(--p-sapin);box-shadow:0 3px 0 #063d38
+}
+body .panneau .noel-reglages .noel-binomes ol{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));
+  gap:7px 11px;margin:12px 0
+}
+body .panneau .noel-reglages .noel-binomes li{
+  padding:9px 10px;display:grid;grid-template-columns:4.7em minmax(0,1fr);
+  border-radius:11px;gap:6px;background:#e6f0f9;text-align:left;color:var(--p-nuit)
+}
+body .panneau .noel-reglages .noel-binomes li>span{font-size:.92em;color:#366183;font-weight:700}
+body .panneau .noel-reglages .noel-binomes li>strong{font-size:clamp(1rem,1.22vw,1.27rem);overflow-wrap:anywhere}
+body .panneau .noel-reglages .noel-echange{gap:12px}
+body .panneau .noel-reglages .noel-echange label{font-weight:700}
+body .panneau .noel-reglages :is(.noel-date-demo input,.noel-echange select){box-sizing:border-box;width:100%;font-size:1rem}
+body .panneau .noel-reglages .noel-date-demo{color:var(--p-nuit);background:#edf4fd;padding:14px;border:none;border-radius:14px}
+
+body.v3-tel #scr-tel .aa-tele:has([data-go^=noel-chiffre]){
+  background:linear-gradient(160deg,#087464,#063a4a);box-shadow:0 3px 0 #be842c;
+  border:2px solid #f8d281
+}
+body.v3-tel #t-tele .aa-tele-b:has([data-go^=noel-chiffre]) .btn{min-height:48px;padding:.42em .15em}
+body.v3-tel #t-tele .aa-tele-b [data-go^=noel-chiffre]{font:800 1.5rem/1 var(--display);background:#fffaf0;color:#0d323c;border:0}
+body.v3-tel #t-tele .aa-tele-b [data-go=noel-effacer]{color:white;background:#ad1f3a;border:0}
+body.v3-tel #t-tele .aa-tele-b [data-go=noel-valider]{color:#0d323c;background:#f5db9d;border:0}
+
+@media(min-width:901px) and (max-height:680px){
+  .noel-ui .noel-lettre .noel-parchemin{padding:11px 20px}
+  .noel-ui .noel-lettre .noel-parchemin p{line-height:1.24;margin-bottom:.3em}
+  body .noel-indices.noel-indices-coffre li{padding-block:5px}
+  .noel-ui .noel-indices-coffre header{padding-block:7px}
+}
+@media(max-width:900px){
+  .noel-ui .noel-lettre{grid-template-columns:minmax(0,1fr);gap:16px}
+  .noel-ui .noel-lettre .noel-courrier-entete{
+    display:grid;grid-template-columns:1fr minmax(140px,30%);grid-row:auto;
+    padding-inline:10px;gap:15px;align-items:center
+  }
+  .noel-ui .noel-lettre .noel-courrier-entete h2{text-align:left}
+  .noel-ui .noel-courrier-image{max-height:140px;border-width:3px;transform:none}
+  .noel-ui .noel-lettre .noel-parchemin{padding:18px;font-size:clamp(1.04rem,2.2vw,1.28rem)}
+  .noel-ui .noel-coffre,.noel-ui .noel-coffre-ouvert{padding:0;gap:3%}
+  .noel-ui .noel-coffre .noel-actions{gap:8px}
+}
+@media(max-width:740px){
+  .noel-ui .noel-coffre,.noel-ui .noel-coffre-ouvert{grid-template-columns:minmax(0,1fr);gap:8px}
+  .noel-ui .noel-coffre header{grid-template-columns:1fr minmax(60px,23%);gap:6px 9px;align-items:center}
+  .noel-ui .noel-coffre header h2{font-size:clamp(1.35rem,5.5vw,2rem);text-wrap:pretty}
+  .noel-ui .noel-coffre header p{font-size:1rem;line-height:1.25;margin:0;text-wrap:pretty}
+  .noel-ui .noel-coffre header img{height:94px}
+  .noel-ui .noel-serrure{
+    max-width:365px;justify-self:center;grid-column:auto;grid-row:auto;
+    margin:40px 0 0;padding:12px;border-radius:21px;border-width:4px
+  }
+  .noel-ui .noel-serrure:before{bottom:calc(100% + 4px);height:34px}
+  .noel-ui .noel-combinaison span{height:48px;font-size:2rem}
+  .noel-ui .noel-clavier{gap:10px 7px;margin:12px 0 5px}
+  body :is(#layer,.panneau) .noel-ui .noel-coffre .noel-clavier .btn{min-height:44px;border-radius:11px}
+  .noel-ui .noel-coffre-ouvert img{height:min(25vh,205px)}
+  .noel-ui .noel-coffre .noel-actions{flex-wrap:nowrap}
+  body :is(#layer,.panneau) .noel-ui .noel-coffre footer .btn{width:auto;padding:.45em .7em}
+  .noel-ui .noel-indices-coffre header{justify-content:center;padding:10px}
+  .noel-ui .noel-indices-coffre header h2{text-align:center}
+}
+@media(max-width:560px){
+  body .panneau .noel-panneau:has(.noel-lettre,.noel-prologue) .noel-essai-barre{left:0;max-width:49%}
+  body .panneau .noel-panneau:has(.noel-lettre,.noel-prologue)>.panneau-entete{right:0}
+  body .panneau .noel-panneau:has(.noel-lettre,.noel-prologue) .noel-essai-barre .btn,
+  body .panneau .noel-panneau:has(.noel-lettre,.noel-prologue)>.panneau-entete .fermer{
+    font-size:clamp(14px,4vw,16px);padding:.5em .6em
+  }
+  .noel-ui .noel-lettre .noel-courrier-entete{grid-template-columns:1fr minmax(100px,32%);gap:8px;padding:0}
+  .noel-ui .noel-lettre .noel-courrier-entete h2{font-size:clamp(1.35rem,5.6vw,1.6rem)}
+  .noel-ui .noel-lettre .noel-parchemin{border-width:5px;padding:16px 14px;font-size:1rem}
+  .noel-ui .noel-lettre .noel-parchemin p{line-height:1.4;margin-bottom:.6em}
+  .noel-ui .noel-lettre .noel-actions{gap:10px}
+  body .noel-ui .noel-prologue h2{font-size:clamp(1.75rem,8vw,2.5rem)}
+  .noel-ui .noel-prologue .noel-bouteille>img,.noel-ui .noel-prologue .noel-bouteille>svg{height:min(250px,33vh)}
+  body.v3-tel .panneau:has(.noel-reglages) .panneau-entete{box-shadow:0 -7px var(--papier)}
+  body.v3-tel .panneau:has(.tel-rubriques) .noel-reglages>h3{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  body .panneau .noel-reglages :is(.noel-essayer-reglages,.noel-binomes,.noel-echange) .btn{width:100%;margin-left:0}
+  body .panneau .noel-reglages .noel-choix label{padding:7px 6px;font-size:.93rem}
+  body .panneau .noel-reglages .noel-choix input{width:16px;height:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes reveillon-flotte{0%,100%{transform:translateY(-3%) rotate(-3deg)}50%{transform:translateY(2%) rotate(2deg)}}
+  @keyframes reveillon-plie{from{transform:translateY(6%) scale(.97);opacity:0}to{transform:none;opacity:1}}
+  @keyframes reveillon-refus{25%,75%{transform:translateX(-4px) scale(.97)}50%{transform:translateX(4px) scale(.97)}}
+  .noel-ui .noel-prologue .noel-bouteille>img{animation:reveillon-flotte 4s ease-in-out infinite}
+  .noel-ui .noel-lettre .noel-parchemin{animation:reveillon-plie .35s ease-out both}
+  .noel-ui .noel-coffre:has(.noel-erreur:not(:empty)) .noel-serrure{animation:reveillon-refus .35s ease-out}
+}

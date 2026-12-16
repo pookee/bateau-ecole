@@ -1,7 +1,7 @@
 /* Le moteur partagé continue de construire les écrans et de traiter les choix.
    Le tableau ajoute uniquement les repères visuels et l'accès au clavier. */
 (() => {
-  if (document.documentElement.dataset.version !== "v3") return;
+  if (!window.VersionJeu?.active) return;
   const depart = new MutationObserver(installe);
   depart.observe(document.body, { childList: true, subtree: true, attributeFilter: ["hidden"] });
   installe();
@@ -72,7 +72,10 @@
     };
     for (const bouton of onglets.querySelectorAll("[data-tab]")) {
       const dessin = pictos[bouton.dataset.tab];
-      if (dessin) bouton.insertAdjacentHTML("afterbegin", `<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${dessin}"/></svg>`);
+      if (VersionJeu.v4) {
+        const noms={eleves:"users-round",questions:"circle-question-mark",preparation:"calendar-check",rituel:"compass",bilan:"chart-no-axes-combined",sons:"volume-2",theme:"palette",noel:"snowflake",sauve:"download",tel:"smartphone"};
+        bouton.insertAdjacentHTML("afterbegin", LucideV4[noms[bouton.dataset.tab]||"settings"]);
+      } else if (dessin) bouton.insertAdjacentHTML("afterbegin", `<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${dessin}"/></svg>`);
     }
     function selection() {
       for (const bouton of onglets.querySelectorAll("[data-tab]")) {

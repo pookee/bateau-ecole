@@ -2,15 +2,15 @@
    ou modifier la classe, à ouvrir la caméra et à dialoguer avec le tableau. */
 (() => {
   "use strict";
-  if (document.documentElement.dataset.version !== "v3" || !window.Accueil) return;
+  if (!window.VersionJeu?.active || !window.Accueil) return;
 
   const app = document.getElementById("app");
   const ecrans = ["aa-bienvenue", "aa-app", "aa-classe", "scr-tel", "pv-tel"];
   const ic = Accueil.IC;
   const dessin = d => `<svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
     stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
-  const agenda = dessin("M4 5h16v16H4ZM4 10h16M8 3v4M16 3v4M8 15l3 3 5-5");
-  const curseurs = dessin("M3 7h3M10 7h11M3 17h11M18 17h3M10 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M18 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0");
+  const agenda = VersionJeu.v4 ? LucideV4["calendar-check"].replace("<svg ",'<svg class="ic" ') : dessin("M4 5h16v16H4ZM4 10h16M8 3v4M16 3v4M8 15l3 3 5-5");
+  const curseurs = VersionJeu.v4 ? LucideV4["sliders-horizontal"].replace("<svg ",'<svg class="ic" ') : dessin("M3 7h3M10 7h11M3 17h11M18 17h3M10 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M18 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0");
   const onglets = [["Accueil", ic.maison], ["Préparer", agenda], ["Classe", ic.eleves], ["Réglages", curseurs]];
   let onglet = 0;
 
@@ -95,7 +95,12 @@
     const coffre = corps.querySelector("#aa-coffre");
     const activites = element("div", "tel-activites");
     activites.append(...corps.querySelectorAll(".aa-act"));
-    activites.querySelector('[data-act="pavillons"] img').src = "v3/illustrations/pavillons.svg";
+    if (VersionJeu.v4) {
+      for(const b of activites.querySelectorAll("[data-act]")){
+        const im=b.querySelector("img")
+        if(im)im.outerHTML=iconeActivite(b.dataset.act)
+      }
+    } else activites.querySelector('[data-act="pavillons"] img').src = "v3/illustrations/pavillons.svg";
 
     const mer = element("div", "tel-mer");
     mer.setAttribute("aria-hidden", "true");
@@ -129,7 +134,11 @@
     const version = element("button", "", ic.retour + "<span>Revenir à la V1<small>Retrouver l’affichage d’origine</small></span>" + ic.suite);
     version.id = "tel-version-1";
     version.onclick = () => window.VersionJeu.choisir(1);
-    reglages.append(version);
+    const autre = VersionJeu.v4 ? 3 : 4;
+    const choix = element("button", "", ic.retour + "<span>Passer à la V"+autre+"</span>" + ic.suite);
+    choix.id = "tel-version-"+autre;
+    choix.onclick = () => VersionJeu.choisir(autre);
+    reglages.append(choix, version);
     options.append(reglages, pied);
     s.append(volet, nav);
     choisir(onglet);
