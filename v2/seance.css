@@ -96,10 +96,10 @@
 .lire .bouton,.ligne .bouton{width:2.5rem;height:2.5rem;background:#e0edf4;color:#163f62;box-shadow:none;min-width:44px;min-height:44px}
 .fiche{flex:1}
 .fiche h2{font-size:1.5em;margin:.09em 0}
-.fiche img{width:24%;height:6em;object-fit:cover;border-radius:.8em}
+.fiche .carte-portrait{width:24%;height:6em;object-fit:cover;border-radius:.8em}
 .fiche p{font-size:.95em}
 .escale .fiche{margin:1em 0}
-.escale .fiche img{width:40%;height:12em}
+.escale .fiche .carte-portrait{width:40%;height:12em}
 .decouvertes{display:flex;gap:.6em;margin-bottom:1.5em}
 .decouvertes p{flex:1;background:#e1f3eb;padding:1em;border-radius:1em}
 .decouvertes b{display:block;color:#03615b}
@@ -107,7 +107,7 @@
 .carnet h2{margin:.88em 0 .56em}
 .timbres{display:grid;grid-template-columns:repeat(4,1fr);gap:1em}
 .timbres button{display:flex;flex-direction:column;gap:.5em;box-shadow:0 4px 10px #04295220;border-radius:.4em;padding:.35em .35em .54em;background:white;font:700 1.05rem/1.1 var(--titre)}
-.timbres img{width:100%;aspect-ratio:1.47;object-fit:cover}
+.timbres .souvenir{width:100%;aspect-ratio:1.47;object-fit:cover}
 .historique{display:flex;align-items:center;gap:1em;border-top:1px solid #c7dce4;padding:.6em 0}
 .historique b:first-of-type{flex:1}
 .historique .objet{width:2.6em}
@@ -146,7 +146,7 @@ legend{font-weight:700;margin-bottom:.6em}
   .corrige .consigne{min-height:104px}
   .panneau{padding:1em 1.5em}
   .atlas{width:min(100%,115vh)}
-  .fiche img{height:4.7em}
+  .fiche .carte-portrait{height:4.7em}
 }
 @media(max-width:900px){
   .activite .objet{display:none}
@@ -190,7 +190,7 @@ legend{font-weight:700;margin-bottom:.6em}
   .lire .bouton{position:absolute;top:3em;z-index:1;background:#fff}
   .lire .bouton:last-child{right:0}
   .fiche{gap:.72em}
-  .fiche img,.escale .fiche img{width:100%;height:9em}
+  .fiche .carte-portrait,.escale .fiche .carte-portrait{width:100%;height:9em}
   .escale .primaire{width:100%;font-size:1.1rem}
   .timbres{grid-template-columns:1fr 1fr}
   .historique{gap:.52em;font-size:.86em}
@@ -231,6 +231,9 @@ legend{font-weight:700;margin-bottom:.6em}
 #jeu:has(.traversee){background:#032850}
 #jeu:has(.traversee) header{z-index:1}
 #jeu:has(.traversee) .activite{filter:drop-shadow(0 1px 5px #00234b)}
+#jeu:has(.apercu){padding-bottom:max(1rem,env(safe-area-inset-bottom))}
+.apercu a{text-decoration:none}
+.apercu .compteurs{margin-left:auto}
 .corrige{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;width:100%;padding-top:1rem;margin:0 auto;gap:.95rem 1.6rem}
 .corrige .niveau,.corrige .reponse:not(.correct){display:none}
 .corrige .consigne{background:none;color:white;min-height:0;box-shadow:none;padding:0;border:none;justify-content:start}
@@ -267,4 +270,25 @@ legend{font-weight:700;margin-bottom:.6em}
   .traversee+.bilan .resultats{display:block}
   .traversee+.bilan .stats{margin-block:.78em}
   .traversee+.bilan{padding:.86em}
+}
+
+/* Dans l'aperçu seulement, le podium est une simulation. */
+.podium{margin:.75rem 0}
+.podium h2{display:flex;align-items:center;gap:.45em;font-size:1.16em;margin-bottom:.3em}
+.podium h2 small{color:#486480;font:700 .65em Atkinson,sans-serif}
+.podium>div{display:grid;grid-template-columns:2em 1fr auto minmax(4.5em,auto);align-items:center;gap:.44em;padding:.35em .6em;border-radius:.72em;margin:.27em 0;line-height:1.1}
+.podium img{width:100%;height:2em;object-fit:contain}
+.podium .vigies{background:#d8f6f1;color:#035453}
+.podium .cartographes{background:#eee5ff;color:#4b3481}
+.podium b{text-align:right}
+.podium span,.podium p{font-size:.84em}
+.podium p{color:#395579}
+.bilan:has(.podium) .stats{margin-block:.65em}
+.traversee+.bilan .resultats .podium{grid-column:1/-1;grid-row:7}
+@media(max-width:630px){
+  .podium{font-size:.91em;text-align:left}
+  .podium>div{grid-template-columns:2em 1fr auto;row-gap:.1em}
+  .podium span{grid-row:2;grid-column:2}
+  .podium img,.podium b{grid-row:1/3}
+  .podium b{grid-column:3}
 }

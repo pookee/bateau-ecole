@@ -196,7 +196,8 @@
       ${!tel && s.phase==="accueil"?`<fieldset><legend>Temps par question en tempête</legend><div class="temps">
         ${[15,30,60,0].map(t=>`<button data-act="duree" data-val="${t}" aria-pressed="${t===v.duree}">${t?t+" s":"Libre"}</button>`).join("")}</div></fieldset>
         <button data-act="reset" class="secondaire">${icone("retour")} Réinitialiser la démo</button>`:""}
-       <button class="lien" data-act="aide">Comment jouer ?</button>`);
+       <button class="lien" data-act="aide">Comment jouer ?</button>
+       <a class="lien" href="jeu/index.html?role=${tel?"tel":"tbi"}">Ouvrir le jeu complet V2</a>`);
   }
   const animations = () => !document.body.classList.contains("immobile");
   document.body.classList.toggle("immobile",matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -296,13 +297,68 @@
     afficher(["chrono","port","zoom"].includes(action));
   }
   function commanderIci(action,valeur="") {
+    if(action==="portrait") {
+      const i=Number(valeur);
+      fenetre("portrait",Mascottes.titre(i),Mascottes.detail(i,galerie));
+      return;
+    }
     if (local(action)) return;
     if (dialogue.open) fermer();
     if (tel) {
       if (!Lien.envoyer(action,valeur)) signal("En attente de l’écran…");
     } else agir(action,valeur);
   }
+
+  // La démonstration a sa propre correction. Aucun résultat, son ou ordre de
+  // télécommande n'est produit, même si on relance plusieurs fois la scène.
+  async function montrerKraken() {
+    const rituel = Voyage.demarrer(s,"rituel");
+    const attaque = Voyage.repondre(rituel,rituel.questions[0].bonne==="A"?"B":"A");
+    document.body.dataset.page = attaque.phase;
+    document.body.dataset.mode = attaque.mode;
+    jeu.innerHTML = apercuKraken(attaque);
+    const accueil = jeu.querySelector(".apercu a"), revoir = jeu.querySelector(".primaire");
+    const url = new URL(location.href);
+    url.searchParams.delete("demo");
+    accueil.href = url.searchParams.get("depuis")==="jeu" ? "jeu/index.html?role=tbi" : url.href;
+    document.addEventListener("keydown",ev=>{
+      if (ev.key==="Escape") accueil.click();
+      if (ev.key==="Enter" && !ev.repeat && ev.target===document.body) revoir.click();
+    });
+    try {
+      await Promise.all(["monstre","navire","tempete"].map(nom=>{
+        const image = new Image();
+        image.src = "illustrations/"+nom+".webp";
+        return image.decode();
+      }));
+    } catch {
+      revoir.textContent = "Réessayer";
+      revoir.disabled = false;
+      revoir.onclick = ()=>location.reload();
+      signal("Impossible de charger l’attaque du Kraken.");
+      return;
+    }
+    function jouer() {
+      revoir.innerHTML = animations() ? icone("retour")+" Revoir l’attaque" : icone("actif")+" Voir l’attaque";
+      Navigation.afficher(attaque,rituel.milles,animations(),true,()=>{});
+    }
+    revoir.disabled = false;
+    revoir.onclick = ()=>{
+      window.scrollTo(0,0);
+      document.body.classList.remove("immobile");
+      jouer();
+    };
+    jouer();
+  }
+  if (!tel && new URLSearchParams(location.search).get("demo")==="kraken") {
+    montrerKraken();
+    return;
+  }
+
+  const galerie=!tel && new URLSearchParams(location.search).get("demo")==="mascottes";
   document.addEventListener("click",ev=>{
+    const carte=ev.target.closest("[data-mascotte]");
+    if(carte) return commanderIci("portrait",carte.dataset.mascotte);
     const b = ev.target.closest("[data-act],[data-port]");
     if (b && !b.disabled) commanderIci(b.hasAttribute("data-port")?"port":b.dataset.act,b.dataset.port??b.dataset.val??"");
     if (ev.target===dialogue) {
@@ -312,16 +368,31 @@
   });
   dialogue.addEventListener("cancel",e=>{ e.preventDefault(); fermer(); });
   document.addEventListener("keydown",e=>{
+    if(galerie && dialogue.open && ["ArrowLeft","ArrowRight"].includes(e.key)) {
+      e.preventDefault();
+      dialogue.querySelectorAll('[data-act="portrait"]')[e.key==="ArrowLeft"?0:1].click();
+      return;
+    }
     if (dialogue.open || e.altKey || e.ctrlKey || e.metaKey || e.repeat || !pret) return;
+    if(galerie) return;
     const lettre = e.key.toUpperCase();
     if (e.key==="Escape") jeu.querySelector('[data-act="retour"]')?.click();
     else if (v.vue==="carte" && ["ArrowRight","ArrowLeft"].includes(e.key)) {
       e.preventDefault();
-      jeu.querySelectorAll('.lire button')[e.key==="ArrowLeft"?0:1].click();
+      jeu.querySelectorAll('.lire > button')[e.key==="ArrowLeft"?0:1].click();
     }
     else if (e.key==="Enter" && !e.target.closest("button,a,[data-port]")) jeu.querySelector('[data-act="suite"]')?.click();
     else if (/^[A-D]$/.test(lettre)) jeu.querySelector(`[data-act="repondre"][data-val="${lettre}"],[data-act="fouiller"][data-val="${"ABCD".indexOf(lettre)}"]`)?.click();
   });
+  if(galerie) {
+    document.body.dataset.page="mascottes";
+    jeu.innerHTML=Mascottes.collection();
+    return;
+  }
+  if(!tel && new URLSearchParams(location.search).get("demo")==="classement") {
+    demarrer("rituel");
+    for (const q of s.questions) s=Voyage.continuer(Voyage.repondre(s,q.bonne));
+  }
   setInterval(actualiserChrono,200);
   afficher();
   if (tel) relier();

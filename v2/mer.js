@@ -61,7 +61,7 @@ const Navigation = (() => {
     }
     function afficher(){if(canvas.isConnected){cancelAnimationFrame(cadre);dessin(performance.now());}}
     observateur=new ResizeObserver(afficher);observateur.observe(canvas);
-    for (const im of [port?.image,navire]) if(im && !pret(im)) im.addEventListener("load",afficher,{once:true});
+    for (const im of [port?.image,navire,Sillage.ecume]) if(im && !pret(im)) im.addEventListener("load",afficher,{once:true});
     document.onvisibilitychange=()=>{if(!document.hidden) afficher();};
     afficher();
   }
@@ -75,14 +75,11 @@ const Navigation = (() => {
 
   function dessineBateau(g,f,eau,t,calme) {
     const {x,y,w,h,rotation,alpha}=f;
-    const vague=i=>eau+w*(.009*Math.sin(i*17+t*3)+.006*Math.sin(i*49-t*5));
-    // Masquer la partie immergée de la coque et des bras au même niveau.
+    const vague=i=>eau+w*Sillage.niveau(i,t);
     g.save();
-    g.beginPath();
-    g.moveTo(x-w,0);
-    for(let i=-1;i<=1.01;i+=.01)g.lineTo(x+i*w,vague(i));
-    g.lineTo(x+w,0); g.closePath(); g.clip();
-    KrakenMer.dessineDos(g,f);
+    Sillage.limite(g,x,w,vague);
+    const pieuvre = f.attaque && Kraken.pose(f,eau,t);
+    if (pieuvre) Kraken.derriere(g,pieuvre);
     if (pret(navire)) {
       g.save();
       g.globalAlpha=alpha;
@@ -91,23 +88,19 @@ const Navigation = (() => {
       g.drawImage(KrakenMer.texture(navire,f.coque),-w/2,-h,w,h);
       g.restore();
     }
-    KrakenMer.dessineDevant(g,f);
+    if (pieuvre) Kraken.devant(g,pieuvre);
     g.restore();
-    // Traînées d’écume et gouttes à la proue, avec un cycle propre à chaque vague.
-    g.save();
-    g.lineCap="round";
-    for (let j=0;j<90;j++) {
-      const p=(j*.618+t*(calme?0:.45+j%7*.04))%1;
-      const i=(j%3===0?.34:-.31)-p*(j%3===0?.31:.33);
-      const ecart=(j%11)/11;
-      const py=vague(i)+w*(ecart*.045-.075*ecart*4*p*(1-p)*(j%3===0 && j%2?.9:.2));
-      g.globalAlpha=alpha*(1-p)*.84;
-      g.strokeStyle=j%4?"#f6fffe":"#a0f4ff";
-      g.lineWidth=w*(.002+ecart*.012);
-      g.beginPath();g.moveTo(x+i*w,py);g.lineTo(x+i*w-w*p*.08,py+1);g.stroke();
+    Sillage.dessine(g,f,eau,t);
+    if (pieuvre) Kraken.remous(g,pieuvre);
+    if(f.palette) {
+      g.save();
+      // Quand le Kraken vient de la droite, le coup et les éclats de bois
+      // passent à bâbord ensemble. Le bateau conserve son cap.
+      if(f.attaque && f.ancre<f.W/2) { g.translate(2*f.ancre,0);g.scale(-1,1); }
+      KrakenMer.dessineSurface(g,f);
+      g.restore();
     }
-    g.restore();
-    if(f.palette) KrakenMer.dessineSurface(g,f);
+    if(f.immersion) Epave.dessiner(g,f,eau,t,vague);
   }
 
   function afficher(s,avant,mouvement,changement,sonImpact,retour) {
@@ -172,7 +165,7 @@ const Navigation = (() => {
       const largeurPort=Math.min(W*.24,H*.66);
       cote(g,s.depart,largeurPort*.34,H*.615,largeurPort);
       cote(g,s.destination,W-largeurPort*.34,H*.615,largeurPort);
-      let f=KrakenMer.frame({now:maintenant,x,y,w,h,mer,W,H});
+      let f=KrakenMer.frame({now:maintenant,x,y,w,h,mer,W,H,attaque,ancre:x});
       if(!f) return;
       if(reduit)f={...f,x,y:s.coque?eau+w*.075:eau+h,rotation:0,alpha:s.coque?1:0,calme:true,now:0,immersion:s.coque?0:1};
       if(attaque && !reduit && !chocJoue && ecoule>570) {
@@ -202,7 +195,9 @@ const Navigation = (() => {
     }
     observateur=new ResizeObserver(repeindre);
     observateur.observe(canvas);
-    for (const img of [a?.image,b?.image,navire]) if(img && !pret(img)) img.addEventListener("load",repeindre,{once:true});
+    const images = [a?.image,b?.image,navire,Sillage.ecume,attaque && Kraken.tete];
+    if(!s.coque) images.push(...Epave.images());
+    for (const img of images) if(img && !pret(img)) img.addEventListener("load",repeindre,{once:true});
     document.onvisibilitychange=()=>{ if(!document.hidden)repeindre(); };
     frame(performance.now());
   }

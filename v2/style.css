@@ -25,13 +25,13 @@ h2{font-size:1.55rem}
 .immobile *, .immobile *::after,.immobile *::before{animation:none!important;transition:none!important}
 #decor,#decor:before,#decor:after{position:fixed;inset:0;pointer-events:none}
 #decor{z-index:-1;background:#073866;overflow:hidden}
-#decor:before{content:"";background:url('illustrations/mer.webp') center / cover no-repeat;opacity:.65;filter:blur(8px);transform:scale(1.05)}
+#decor:before{content:"";background:url('illustrations/mer.webp?v=2') center / cover no-repeat;opacity:.65;filter:blur(8px);transform:scale(1.05)}
 #decor:after{content:"";background:linear-gradient(180deg,#0122519c,#0d397968 65%,#001f47ca)}
 [data-mode="tempete"] #decor:before{filter:blur(7px) hue-rotate(26deg);opacity:.49}
 [data-mode="ile"] #decor:before{background-image:url('illustrations/ile.webp')}
 [data-page="accueil"] #decor{background:linear-gradient(90deg,#014399,#0b62c2)}
 [data-page="accueil"] #decor:before{
-  inset:7.8% 0 0;background:url('illustrations/mer.webp') center / 100% 100% no-repeat;
+  inset:7.8% 0 0;background:url('illustrations/mer.webp?v=2') center / 100% 100% no-repeat;
   mask-image:linear-gradient(transparent,black 6%);
   transform:none;opacity:1;filter:none;
 }

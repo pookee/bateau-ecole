@@ -13,6 +13,7 @@ const suite = (label, action = "suite", valeur = "") =>
   `<button class="primaire" data-act="${action}" data-val="${valeur}">${label} ${icone("droite")}</button>`;
 const coeurs = n => `<span class="coeurs" role="img" aria-label="Coque, ${n} points sur 3">${[1,2,3].map(i=>`<span class="${i>n?"vide":""}">${icone("coeur")}</span>`).join("")}</span>`;
 const cles = n => `<span class="cles" role="img" aria-label="${n} clés sur 3">${[1,2,3].map(i=>`<span class="${i>n?"vide":""}">${icone("cle")}</span>`).join("")}</span>`;
+const compteurs = (s, options) => `<div class="compteurs"><span>${icone("bateau")} ${s.milles} milles</span>${s.mode==="ile"?cles(options.trouvees):coeurs(s.coque)}</div>`;
 
 function entete(s, options, vue) {
   const accueil = s.phase === "accueil";
@@ -25,8 +26,7 @@ function entete(s, options, vue) {
       accueil ? `<button class="marque" data-act="aide" title="Démo · Comment jouer ?"><img src="barre.svg" alt="">Le Bateau-école</button>` :
       `${bouton("retour","Retour à l’accueil","maison")}<div class="activite">${illu(s.mode)}${modes[s.mode].titre}</div>`}
     <nav aria-label="Navigation">
-      ${accueil || annexe ? "" :
-        `<div class="compteurs"><span>${icone("bateau")} ${s.milles} milles</span>${s.mode==="ile"?cles(options.trouvees):coeurs(s.coque)}</div>`}
+      ${accueil || annexe ? "" : compteurs(s,options)}
       <div class="onglets">
         <button class="onglet jeu" ${annexe?'data-act="jeu"':'aria-current="page" disabled'}>${icone("bateau")}<span>${!accueil && annexe?"Reprendre":"Jeu"}</span></button>
         ${onglet("carte","carte","Carte","Carte du voyage")}
@@ -59,6 +59,15 @@ function accueil(s) {
   </main>`;
 }
 
+function apercuKraken(s) {
+  const options = {apercu:true};
+  return `<header class="apercu">
+    <a class="bouton long">${icone("maison")} Accueil</a>
+    <div class="activite">${illu(s.mode)}${modes[s.mode].titre}</div>
+    ${compteurs(s,options)}
+  </header>${question(s,options)}`;
+}
+
 function question(s, options) {
   const q = s.questions[s.index], corrige = s.phase==="correction", r = corrige && s.reponses.at(-1);
   const ile = s.mode==="ile", trouve = ile && s.index%2===1;
@@ -89,7 +98,8 @@ function question(s, options) {
           <span>${lettre}</span>${c}${resultat==="correct"?icone("oui")+'<span class="cache">Bonne réponse</span>':resultat==="incorrect"?icone("fermer")+'<span class="cache">Réponse incorrecte</span>':""}</button>`;
       }).join("")}
     </div>
-    <div class="commandes">${corrige ? info + suite(trouve?"Explorer l’île":derniere?"Voir le bilan":"Question suivante") :
+    <div class="commandes">${options.apercu ? info + '<button class="primaire" disabled>Chargement…</button>' :
+      corrige ? info + suite(trouve?"Explorer l’île":derniere?"Voir le bilan":"Question suivante") :
      `<button class="secondaire" data-act="estimer">${icone("classe")} Estimer la réussite de la classe</button>`}</div>
     ${corrige?"":route(s)}
   </main>`;
@@ -106,13 +116,26 @@ function ile(v) {
   </main>`;
 }
 
+function podium(s) {
+  const equipes = Equipages.classement(s);
+  if (!equipes.length) return "";
+  return `<section class="podium" aria-label="Classement des équipages">
+    <h2>Classement des équipages <small>Simulation</small></h2>
+    ${equipes.map(e=>`<div class="${e.id}"><img src="jeu/img/${e.id}.png" alt="">
+      <strong>${e.rang===1?"1ers":"2es"} · ${e.nom}</strong>
+      <span>${e.reussis}/${e.joueurs} marins</span>
+      <b>${e.points.toLocaleString("fr-FR")} pts</b></div>`).join("")}
+    <p>Chaque marin qui réussit au moins une question compte. Les points départagent les équipes à égalité.</p>
+  </section>`;
+}
+
 function bilan(s) {
   const h = s.historique.at(-1);
   const echec = h.naufrage, arrive = h.escale, tresor = s.mode==="ile";
   const titre = echec?"Naufrage !":tresor?"Le trésor est à nous !":arrive?"Terre en vue !":"Belle traversée !";
   const revoir = s.questions.filter((q,i)=>s.reponses[i] && !s.reponses[i].succes).map(q=>q.notion);
   return `${h.bonus?scene(s):""}<main class="bilan panneau">
-    ${tresor?illu("ile"):`<img src="illustrations/${echec?"kraken":"kiko"}.webp" alt="">`}
+    ${tresor?illu("ile"):`<img src="illustrations/${echec?"kraken.webp?v=2":"kiko.webp"}" alt="">`}
     <div class="resultats">
       <small>Bilan de l’équipage</small><h1 tabindex="-1">${titre}</h1>
       <p>${echec?`Retour au port de ${s.depart} pour réparer la coque.`:arrive?`Nous avons rejoint ${s.destination} !`:`Il reste ${s.distance-s.milles} milles avant ${s.destination}.`}</p>
@@ -120,13 +143,14 @@ function bilan(s) {
         <b>${tresor?cles(h.cles):coeurs(s.coque)}<small>${tresor?"clés":"coque"}</small></b></div>
       ${h.bonus?`<p>Le vent du vendredi nous a offert ${h.bonus} milles.</p>`:""}
       ${revoir.length ? `<p><b>À revoir</b> · ${revoir.join(", ")}</p>` : ""}
+      ${podium(s)}
       <div class="actions">${arrive?suite("Découvrir "+s.destination):suite("Rejouer","rejouer")}<button class="lien" data-act="accueil">Accueil</button></div>
     </div></main>`;
 }
 
 function fiche(i) {
   const port = Atlas.ports[i];
-  return `<div class="fiche"><img src="img/escale${String(i%28).padStart(2,"0")}.webp" alt="Vue de ${port.nom}">
+  return `<div class="fiche">${Mascottes.vignette(i)}
     <div><small>${i?"Escale "+i:"Départ"} · ${port.pays}</small>
     <h2>${port.nom}</h2><p>${port.description}</p></div></div>`;
 }
@@ -152,7 +176,7 @@ function carnet(s, v) {
   return `<main class="carnet panneau">
     <h1 tabindex="-1">Carnet de bord</h1>
     <h2>Nos escales</h2><div class="timbres">
-      ${Atlas.ports.slice(0,v.tampon+1).map((p,i)=>`<button data-act="port" data-val="${i}"><img src="img/escale${String(i%28).padStart(2,"0")}.webp" alt=""><b>${p.nom}</b></button>`).join("")}
+      ${Atlas.ports.slice(0,v.tampon+1).map((p,i)=>`<button data-act="port" data-val="${i}">${Mascottes.souvenir(i)}<b>${p.nom}</b></button>`).join("")}
     </div>
     <h2>Nos séances</h2>
     ${s.historique.length? s.historique.slice().reverse().map(h=>`<div class="historique">${illu(h.mode)}

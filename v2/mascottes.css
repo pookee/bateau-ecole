@@ -1,0 +1,64 @@
+/* Cartes postales du voyage et planche de collection. */
+.carte-portrait{position:relative;overflow:hidden;flex:none}
+.souvenir{display:block;position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;
+  background:#47afda url("illustrations/large.webp") center / 100% 100% no-repeat}
+.souvenir::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(ellipse at 29% 42%,#fff5b4ab,transparent 58%)}
+.souvenir.hiver{background:radial-gradient(ellipse at 65% 30%,#58ffe58a,transparent 63%),
+  linear-gradient(#212471,#168fc4 60%,#acfaff 62%,#ddffff)}
+.souvenir.hiver::before{background:radial-gradient(#fff 1px,transparent 2px) 0 0/54px 58px,
+  radial-gradient(#fffd 1.5px,transparent 3px) 0 0/87px 74px}
+.silhouette{position:absolute;width:63%;bottom:34%;right:-6%;display:block;overflow:hidden;z-index:-1}
+.silhouette>img{max-width:none;position:absolute;display:block;height:auto}
+.portrait{display:block;object-fit:contain;filter:drop-shadow(0 4px 3px #00264f4d)}
+.souvenir .portrait{position:absolute;height:87%;width:61%;bottom:6%;left:4%}
+.souvenir.hiver .portrait{left:16%;width:68%}
+.carte-portrait .i-plus{position:absolute;bottom:.38rem;right:.4rem;padding:.24em;
+  width:1.55em;height:1.55em;border-radius:50%;color:white;background:#052958ba}
+.timbres .souvenir{height:auto}
+dialog[data-type=portrait]{width:min(97vw,43em);padding:1em;max-height:92svh}
+dialog[data-type=portrait] .souvenir{flex:none;border-radius:1em;height:min(46vw,53svh,21em)}
+dialog[data-type=portrait] h2{padding-left:.2em}
+.legende-portrait{display:flex;align-items:center;text-align:center;gap:.45em}
+.legende-portrait>div{flex:1}
+.legende-portrait small{color:#006956;font-weight:700}
+.legende-portrait p{font:800 1.26em/1.1 var(--titre)}
+.legende-portrait .bouton{background:#005e97;box-shadow:none}
+[data-page=mascottes] #decor::before{background-image:url("illustrations/large.webp");filter:none}
+[data-page=mascottes] #decor::after{background:linear-gradient(180deg,#03408cd9,#00548b8f 53%,#001f49a1)}
+.album-haut a{text-decoration:none}
+.album-haut .marque{margin-left:auto;font-size:clamp(1.05rem,2.1vw,1.6rem)}
+.album-haut .marque img{width:1.65em}
+.album{width:min(100%,66rem);margin:1.35rem auto;text-align:center}
+.album h1,.album h2{font-size:clamp(2rem,4.5vw,4rem);text-shadow:0 .06em #002458;margin:0 auto .65em;text-wrap:balance}
+.album h1 em{color:var(--or);font-style:normal}
+.album h2{font-size:2em;margin-top:1.5em}
+.planche{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4em 1.1em}
+.planche.hiver{grid-template-columns:repeat(3,minmax(0,1fr))}
+.specimen{display:flex;flex-direction:column;justify-content:flex-start;gap:0;position:relative;background:var(--papier);
+  padding:.34em;border-radius:1.1em;box-shadow:0 .26em #ead7ac,0 .6em 1.1em #001e497a;color:var(--encre)}
+.miniature{width:100%;display:block;position:relative;border-radius:.85em;overflow:hidden;aspect-ratio:1.25;
+  background:radial-gradient(ellipse at 50% 70%,#fff9d2 4%,transparent 80%),linear-gradient(170deg,#7fdce5,#cff6e4)}
+.specimen:nth-child(4n+2) .miniature{background:radial-gradient(ellipse at 54% 60%,#fff9da 10%,#ffd18e)}
+.specimen:nth-child(4n+3) .miniature{background:radial-gradient(ellipse at 54% 65%,#fffcdd 10%,#bddf8c)}
+.specimen:nth-child(4n+4) .miniature{background:radial-gradient(ellipse at 54% 65%,#fff 6%,#aeccfc)}
+.miniature .portrait{position:absolute;width:92%;height:92%;inset:4%;transition:transform .28s}
+.specimen:hover .portrait,.specimen:focus-visible .portrait{transform:scale(1.06)}
+.legende{margin-block:auto;display:flex;flex-direction:column;padding:.6em .2em .36em;gap:.24em}
+.legende b{font:800 1.16em/1.04 var(--titre);text-wrap:balance}
+.legende span{color:#146176;line-height:1.05;font-size:.92em}
+@media (max-width:1000px){
+  .planche{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .planche,.planche.hiver{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.05em .7em;font-size:clamp(14px,3.8vw,18px)}
+  .planche.hiver>:last-child,.planche:not(.hiver)>:last-child{grid-column:span 2;width:calc(50% - .35em);justify-self:center}
+  dialog[data-type=portrait]{padding:.8em}
+  dialog[data-type=portrait] h2{font-size:1.35em}
+  dialog[data-type=portrait] .souvenir{height:min(68vw,47svh)}
+  .legende-portrait p{font-size:1.1em}
+  .album-haut .marque img{display:none}
+  .album-haut a{padding:0 .7em;font-size:.92em}
+  .album h1 em{display:block}
+  .lire .carte-portrait .portrait{left:12%;width:53%}
+}
