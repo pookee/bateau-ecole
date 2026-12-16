@@ -409,7 +409,7 @@ const Autonome = (() => {
       })().catch(e=>{ console.error("liaison", e); return null; });
       return promesse;
     }
-    const lienWeb = c => WEB + (window.VersionJeu?.active ? "?version="+VersionJeu.numero : "") + "#lien=" + (c||code);
+    const lienWeb = c => WEB + (window.VersionJeu ? "?version="+VersionJeu.numero : "") + "#lien=" + (c||code);
     return { ouvre, code:()=>code, normalise, WEB, lienWeb,
       async fixe(c){ c = normalise(c); if (!c) return false; if (Serveur && c!==code && Serveur.infos().actif) await Serveur.arrete().then(()=>Stock.set("sorciers-essai-serveur","1")); await Stock.set(CLE, c); return true; },
       async oublie(){ await Stock.del(CLE); },

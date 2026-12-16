@@ -667,10 +667,20 @@ img{max-width:100%}
 (() => {
   const cle = "bateau-ecole-version";
   const versions = ["1", "2", "3", "4"];
-  let choix = new URLSearchParams(location.search).get("version");
-  if (!versions.includes(choix)) {
-    try { choix = localStorage.getItem(cle); } catch {}
-  }
+  const demande = new URLSearchParams(location.search).get("version");
+  let choix = demande;
+  try {
+    if (versions.includes(demande)) {
+      // Une liaison explicite doit survivre au retour à l'adresse courte.
+      if (demande === "2") localStorage.setItem(cle, "2");
+    } else {
+      choix = localStorage.getItem(cle);
+      // Un ancien favori sans version ne doit pas réactiver la V1. La
+      // présentation classique reste accessible par son bouton ou ?version=1.
+      if (choix === "1" && localStorage.getItem(cle+"-classique") !== "1") choix = "2";
+      if (window.BATEAU_LOCAL || /[#&?]lien=/.test(location.href)) choix = "2";
+    }
+  } catch {}
   const numero = versions.includes(choix) ? Number(choix) : 2;
   // Les scènes V3 et V4 partagent le même moteur de présentation.
   const active = numero >= 3, v4 = numero === 4, v2 = numero === 2;
@@ -687,7 +697,11 @@ img{max-width:100%}
     },
     choisir(n) {
       if (!versions.includes(String(n))) return;
-      try { localStorage.setItem(cle, String(n)); } catch {}
+      try {
+        localStorage.setItem(cle, String(n));
+        if (String(n)==="1") localStorage.setItem(cle+"-classique","1");
+        else localStorage.removeItem(cle+"-classique");
+      } catch {}
       const cible = new URL(location.href);
       cible.searchParams.set("version", n);
       location.replace(cible);
@@ -2073,7 +2087,7 @@ const Autonome = (() => {
       })().catch(e=>{ console.error("liaison", e); return null; });
       return promesse;
     }
-    const lienWeb = c => WEB + (window.VersionJeu?.active ? "?version="+VersionJeu.numero : "") + "#lien=" + (c||code);
+    const lienWeb = c => WEB + (window.VersionJeu ? "?version="+VersionJeu.numero : "") + "#lien=" + (c||code);
     return { ouvre, code:()=>code, normalise, WEB, lienWeb,
       async fixe(c){ c = normalise(c); if (!c) return false; if (Serveur && c!==code && Serveur.infos().actif) await Serveur.arrete().then(()=>Stock.set("bateau-ecole-serveur","1")); await Stock.set(CLE, c); return true; },
       async oublie(){ await Stock.del(CLE); },
@@ -15929,7 +15943,8 @@ window.CameraDirect = CameraDirect; window.nouvelleCamera = nouvelleCamera;
    Écran de la classe : un QR code sur l'accueil tant qu'aucun téléphone n'est relié. */
 const EcransAutonome = (() => {
   const L = Autonome.Liaison, SRV = Autonome.Serveur;
-  const WEB_COURT = L.WEB.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const versionEcran = window.VersionJeu?.v2 ? "/?version=2" : "";
+  const WEB_COURT = L.WEB.replace(/^https?:\/\//, "").replace(/\/$/, "") + versionEcran;
   const st = document.createElement("style");
   st.textContent = `
 #b-tel{cursor:pointer}
@@ -16111,7 +16126,7 @@ details.lier summary{cursor:pointer;color:var(--gris);font-weight:700}
           zone.querySelector("#aut-wifi-go").onclick = ()=>activeWifi(o.retour); return; }
         const a = (inf.adresses||[])[0];
         if (!a){ zone.innerHTML = `<p class="aut-etat">Ce téléphone n'est sur aucun Wi-Fi.</p><p class="aut-note">Active le Wi-Fi, ou le partage de connexion (Réglages de l'iPhone › Partage de connexion), puis reviens ici.</p>`; return; }
-        const adr = a.ip + (inf.http && inf.http!==80 ? ":"+inf.http : "");
+        const adr = a.ip + (inf.http && inf.http!==80 ? ":"+inf.http : "") + versionEcran;
         zone.innerHTML = `<p>Sur l'ordinateur, relié ${nomReseau(a)}, ouvre :</p><div class="aut-adresse">${esc(adr)}</div>
           <p class="aut-etat ${inf.clients?"ok":"attente"}">${inf.clients ? (inf.clients>1 ? inf.clients+" ordinateurs affichent le jeu" : "Un ordinateur affiche le jeu") : "En attente de l'ordinateur…"}</p>
           <p class="aut-note">Garde l'appli ouverte pendant le rituel : c'est elle qui fait marcher le jeu sur l'ordinateur.</p>
