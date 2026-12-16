@@ -1241,39 +1241,63 @@ img{max-width:100%}
 @media(max-width:599px){.noel-indice-dialog{padding:26px 21px 24px;border-radius:19px}.noel-indice-dialog[open]{gap:22px}.noel-ui .noel-indice-dialog h2{font-size:1.3rem}.noel-ui .noel-indice-dialog>.btn{font-size:1rem}}
 @media(prefers-reduced-motion:reduce){.noel-indice-dialog[open]{animation:none}}
 
-/* Le courrier du pôle Nord et le déchiffrage, au tableau comme sur téléphone. */
+/* Le courrier du pôle Nord et le cadenas, au tableau comme sur téléphone. */
 .noel-enveloppe svg{width:100%;max-width:260px;transform:rotate(-5deg);filter:drop-shadow(0 8px 6px #173a3740)}
 .noel-enveloppe:hover svg{transform:rotate(-2deg)}
 .noel-ui .btn.noel-discret{align-self:center;background:none;border:0;box-shadow:none;padding:8px 14px;font:700 .95rem var(--texte);color:#516959;text-decoration:underline;text-underline-offset:4px}
 .noel-lettre:has([data-noel-action="plus-tard"]) .noel-parchemin p:nth-last-child(2){font:700 1.15em var(--texte);color:#714522;text-align:left}
 .noel-lettre:has([data-noel-action="plus-tard"]) .noel-parchemin p:last-child{font:800 1.55rem/1.2 var(--display);text-align:right;color:#a42e35;border:0;padding:0}
-.noel-message-code{max-width:960px;margin:0 auto;text-align:center}
-.noel-message-code .noel-entete p{font-size:clamp(1.05rem,1.8vw,1.45rem);line-height:1.35;max-width:none}
-.noel-mot{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(4px,1vw,16px);margin:18px auto 26px}
-.noel-signe{display:grid;justify-items:center;gap:10px;flex:0 1 clamp(48px,8vw,94px);min-width:44px}
-.noel-signe span{font-size:clamp(1.8rem,4vw,3.8rem);line-height:1.25}
-.noel-signe button{width:100%;height:clamp(48px,6.6vw,78px);border:2px solid #ba8f4b;border-radius:12px;background:#fff8df;box-shadow:0 4px 0 #dfbf82;font:800 clamp(1.6rem,3.2vw,2.9rem)/1 var(--display);padding:0}
-.noel-signe button:enabled:hover{background:#ffedb9;border-color:#985e21}
-.noel-signe button:disabled{opacity:1;color:#154f40;-webkit-text-fill-color:#154f40;background:#e1f1dc;border-color:#7aad8a;box-shadow:0 4px 0 #a6c8a9;cursor:default}
-.noel-cle{padding:14px 18px 18px;border-radius:18px;background:#e6f0e9;border:1px solid #b9d1c1}
-.noel-message-code .noel-cle h3{margin:0 0 12px;font-size:clamp(1.25rem,1.9vw,1.6rem)}
-.noel-cle ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
-.noel-cle li{display:flex;align-items:center;justify-content:center;gap:.32em;padding:7px 2px;background:#fffdf6;border-radius:10px;color:#577064;font-size:clamp(1.1rem,2.1vw,1.7rem)}
-.noel-cle strong{color:#234637;font:800 1.08em/1 var(--display)}
-.noel-dernier-indice{max-width:880px;margin:18px auto 0;padding:16px 22px;background:#fff1cf;border:1px solid #d5ac62;border-radius:15px;color:#553b21}
-.noel-message-code .noel-dernier-indice h3{margin:0 0 6px;color:#923338}
-.noel-dernier-indice p{margin:0;font-size:clamp(1.1rem,1.7vw,1.4rem);line-height:1.45}
-.noel-dernier-indice .noel-reponse{font-weight:700;margin-top:8px}
-@media(max-width:720px){
-  .noel-cle ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-  .noel-cle{padding:12px 9px}
-  .noel-cle li{gap:.2em}
-  .noel-mot{gap:4px;margin:12px auto 22px}
-  .noel-signe{flex-basis:calc((100% - 24px)/7);min-width:30px;max-width:64px;gap:7px}
-  .noel-signe button{border-radius:8px}
-  .noel-dernier-indice{padding:14px}
+.noel-coffre,.noel-coffre-ouvert{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;column-gap:5%;max-width:950px;margin:auto;text-align:center}
+.noel-coffre header{align-self:end}
+.noel-coffre h2,.noel-coffre-ouvert h2{margin:0 0 10px;font-size:clamp(1.75rem,3vw,2.7rem);color:#89343a}
+.noel-coffre p,.noel-cachette p{font-size:clamp(1.1rem,1.7vw,1.45rem);line-height:1.35;text-wrap:pretty;margin:0 auto 12px}
+.noel-coffre img,.noel-coffre-ouvert img{display:block;width:100%;height:clamp(185px,36vh,340px);object-fit:contain;filter:drop-shadow(0 9px 5px #66350526)}
+.noel-coffre footer{align-self:start}
+.noel-coffre .noel-actions{margin-top:8px;align-items:center}
+.noel-coffre .noel-erreur{color:#932732;font-size:clamp(1rem,1.45vw,1.2rem)}
+.noel-coffre header p{text-wrap:balance}
+.noel-coffre .btn.mer{border-color:#1d4638;box-shadow:0 4px 0 #153b31}
+.noel-indices-coffre header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;background:#fffcf3;padding:4px 0 12px}
+.noel-panneau .noel-indices-coffre header{top:60px}
+.noel-indices-coffre h2{margin:0}
+.noel-indices-coffre ol{margin:6px 0 0}
+.noel-indices-coffre li{align-items:center;padding:9px 10px;gap:10px}
+.noel-indices-coffre li p{line-height:1.28;margin:0;font-size:clamp(1.05rem,1.48vw,1.25rem);text-wrap:balance}
+/* L’anse et les quatre roulettes forment un seul cadenas, même hors ligne. */
+.noel-serrure{grid-column:2;grid-row:1/3;justify-self:center;width:min(100%,390px);position:relative;margin:clamp(44px,9vh,78px) 0 10px;padding:clamp(14px,2vw,24px);background:linear-gradient(130deg,#286052,#123e38);border:4px solid #d5a047;border-radius:26px;box-shadow:inset 0 0 0 2px #ffde96,0 5px 0 #976324,0 12px 18px #522c1026}
+.noel-serrure::before{content:"";position:absolute;bottom:calc(100% + 4px);left:20%;width:60%;height:clamp(40px,8vh,72px);box-sizing:border-box;border:clamp(13px,1.5vw,20px) solid #dcaa50;border-bottom:none;border-radius:100px 100px 0 0;box-shadow:inset 0 3px 0 #ad6d24,0 -2px 0 #ae702c,inset 0 0 0 3px #ffe4a0}
+.noel-combinaison{display:grid;grid-template-columns:repeat(4,1fr);gap:5%;padding:8px;background:#0d2f29;border-radius:14px;box-shadow:inset 0 3px 5px #041e1e,0 1px 0 #5f9181}
+.noel-combinaison span{display:grid;place-items:center;height:clamp(54px,9vh,85px);border-radius:8px;background:linear-gradient(#c9aa72,#fff1ce 19%,#fffdfa 47%,#fff2ce 82%,#c9aa72);color:#193d34;font:800 clamp(2.4rem,4.5vw,3.8rem)/1 var(--display);font-variant-numeric:tabular-nums}
+.noel-combinaison span:empty::after{content:"";width:40%;height:4px;border-radius:5px;background:#b9a883}
+.noel-clavier{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.5vh,13px) 10px;margin:18px 0 4px}
+.noel-clavier .btn{min-height:clamp(48px,7.2vh,68px);padding:4px 0;border-radius:13px;border:2px solid #e6bb72;box-shadow:0 4px 0 #aa793a;background:#fff5da;color:#293d32;font:800 clamp(1.65rem,2.5vw,2.15rem)/1 var(--display);touch-action:manipulation}
+.noel-clavier .btn:not([data-noel-action="chiffre"]){font-size:clamp(1rem,1.55vw,1.32rem)}
+.noel-clavier .btn.prim{border-color:#f8bf75;box-shadow:0 4px 0 #671f29}
+.noel-clavier .btn:disabled{opacity:.62}
+.noel-clavier .btn:active{box-shadow:none}
+.noel-clavier .btn:focus-visible{outline:3px solid white;outline-offset:2px}
+.noel-coffre-ouvert{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:3%;padding:14px 0}
+.noel-coffre-ouvert img{height:clamp(230px,48vh,400px)}
+.noel-cachette{padding:clamp(20px,3vw,36px);border:1px solid #d4b36f;border-block:5px solid #be8f48;border-radius:14px;background:linear-gradient(90deg,#f6e1ad,#fff6db 8%,#fff9e8 50%,#fff6db 92%,#f6e1ad);box-shadow:0 10px 20px #803f1017}
+.noel-cachette p{margin:18px auto;color:#503b24;line-height:1.45}
+.noel-cachette strong{color:var(--noel-vert)}
+@media(prefers-reduced-motion:no-preference){.noel-coffre-ouvert img{animation:noel-indice-apparait .4s ease-out both}.noel-cachette{animation:noel-indice-apparait .4s .25s ease-out both}}
+@media(max-width:740px){
+  .noel-coffre,.noel-coffre-ouvert{grid-template-columns:minmax(0,1fr);gap:12px;padding:0}
+  .noel-coffre header{display:grid;grid-template-columns:1fr minmax(64px,25%);text-align:left;column-gap:8px}
+  .noel-coffre h2,.noel-coffre-ouvert h2{font-size:1.5rem;margin-bottom:6px}
+  .noel-coffre header p{font-size:1rem;margin:0}
+  .noel-coffre header img{grid-column:2;grid-row:1/3;align-self:center;height:auto}
+  .noel-serrure{grid-column:auto;grid-row:auto;margin:44px auto 4px;max-width:330px;padding:14px}
+  .noel-serrure::before{height:40px}
+  .noel-combinaison{gap:4%;padding:6px}
+  .noel-combinaison span{height:52px}
+  .noel-clavier{gap:10px 8px;margin-top:12px}
+  .noel-clavier .btn{min-height:48px}
+  .noel-clavier .btn:not([data-noel-action="chiffre"]){font-size:.92rem}
+  .noel-coffre .noel-actions .btn{width:auto;padding:8px 10px}
+  .noel-coffre-ouvert img{height:min(24vh,195px)}
 }
-@media(max-width:460px){.noel-cle ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .noel-voyage-ecran{width:100%;max-width:1100px!important;background:#fffcf3!important;padding:26px!important}
 .noel-voyage-carte header,.noel-voyage-escale header{text-align:center}
@@ -10161,7 +10185,7 @@ function accueil(){
       <button class="btn prim big" data-go="noel">Essayer Noël</button>
       <button class="btn mer big" data-go="escale-noel-demo">L’escale de Noël · jeudi 3</button>
       <button class="btn prim big" data-go="journee-noel-demo">Le 18 décembre · journée complète</button>
-      <button class="btn mer big" data-go="lettre-noel-demo">La lettre et le message des lutins</button>
+      <button class="btn mer big" data-go="lettre-noel-demo">La lettre et le cadenas de Noël</button>
       ${S.seance?.mode==="tresor"?`<button class="btn prim big" data-go="reprendre-tresor">Reprendre l’expédition de démo</button>`:""}
       <button class="btn prim big" data-go="tresor">Île au trésor · démo express</button>
       <button class="btn mer big" data-go="tresor-complet">Île au trésor · les 12 questions</button>
@@ -11805,8 +11829,8 @@ function editeSon(k, box){
 (async()=>{ window.__assetsCap = await useCap("assets"); if (typeof ongletR!=="undefined" && ongletR==="sons" && $("#r-corps")) rendR(); })();
 
 /* Les textes et dates du calendrier de Noël se modifient uniquement ici.
-   Le code du vrai cadenas reste ici. Ne jamais l'afficher, ni insérer dans la
-   page le mot de la cachette ou ses lettres avant leur découverte. */
+   Ne jamais proposer la solution du cadenas ni révéler la cachette avant
+   que l'équipage ait trouvé le code. */
 window.NoelDonnees = {
   "id": "noel-2026",
   "debut": "2026-11-30",
@@ -12042,31 +12066,12 @@ window.NoelDonnees = {
   "code": "4063",
   "final": {
     "titre": "Une nouvelle lettre du Père Noël",
-    "lettre": "Bravo, l'équipage !\nVous voilà au pôle Nord, avec les 11 indices venus des quatre coins du monde. C'est l'heure de la surprise !\nPour vous remercier d'être venus jusqu'ici, j'avais rangé vos cadeaux dans mon grand coffre. Mais les 13 lutins farceurs d'Islande ont encore fait des leurs : ils l'ont emporté et l'ont caché… dans votre classe !\nLes petits coquins n'ont laissé qu'un message codé. Déchiffrez-le pour découvrir la cachette.\nAttention : le coffre est fermé par un cadenas. Pour l'ouvrir, croisez vos 11 indices comme de vrais détectives des mers : ils vous donneront le code.\nJoyeux Noël et bonnes vacances !\nLe Père Noël"
+    "lettre": "Bravo, l'équipage !\nVous voilà au pôle Nord, avec les 11 indices venus des quatre coins du monde. Vous êtes juste à temps pour la surprise !\nMes lutins ont caché vos cadeaux dans votre classe. Ils ont glissé un petit parchemin dans mon grand coffre pour vous dire où les trouver.\nIl reste un dernier défi. Comparez vos 11 indices et trouvez les 4 chiffres de mon cadenas. Quand vous aurez ouvert le coffre à l'écran, vous pourrez lire le parchemin !\nJoyeux Noël et bonnes vacances !\nLe Père Noël"
   },
   "cachette": {
-    "titre": "Le message codé des lutins",
-    "consigne": "Avec la clé, retrouvez où les lutins ont caché le coffre.",
     "mot": "PLACARD",
-    "cleDeBase": {"A":"⭐","C":"❄️","D":"🎁","L":"🔔","P":"🦌","R":"🎄","E":"⛄","I":"🕯️","N":"🧦","O":"🍪","S":"🛷","T":"🎅"},
-    "reserve": ["🎀","🧸","🤶","🧤","🍬","🧣","🌲","☕","🎶","⛸️","🍊","✉️","🌟","🏠","🧝","🪵","🥛","🦊","🕊️","🧁","🐧","🌙","🔮","🍭","🪄","🦉","✨","🎺","🍫","🏔️","🐻‍❄️","🔑"],
-    get lettres(){return Array.from(this.mot.normalize("NFC").toUpperCase()).filter(l => /\p{L}/u.test(l));},
-    get alphabet(){
-      const cle = {...this.cleDeBase}, utilisees = new Set(this.lettres);
-      // L'ordre de la clé ne doit pas trahir celui des lettres du mot.
-      const ajouts = [...utilisees].filter(l => !cle[l]).sort();
-      const minimum = utilisees.size + 3 - Object.keys(cle).length;
-      for (const l of "ABCDEFGHIJKLMNOPQRSTUVWXYZÉÈÀÇÔÎÙ"){
-        if (ajouts.length >= minimum) break;
-        if (!cle[l] && !utilisees.has(l)) ajouts.push(l);
-      }
-      ajouts.forEach((l,i) => {cle[l] = this.reserve[i];});
-      return cle;
-    },
-    get cle(){return Object.entries(this.alphabet).map(([l,s]) => s+" = "+l).join(" · ");},
-    get message(){const cle = this.alphabet;return this.lettres.map(l => cle[l]).join(" ");},
-    "indice": "Un placard, oui… mais lequel ? Celui qui se trouve juste derrière le bureau de la maîtresse. Chut… tout le monde reste à sa place : ce sont [prénom 1] et [prénom 2] qui vont aller chercher le coffre. Ensuite, à vous de trouver le code du cadenas !",
-    "reponse": "Le coffre est dans le placard derrière le bureau de la maîtresse."
+    "reponse": "Le coffre des cadeaux est dans le placard derrière le bureau de la maîtresse.",
+    "consigne": "Chut… Tout le monde reste à sa place. Ce sont [prénom 1] et [prénom 2] qui vont chercher le coffre !"
   },
   "retour": {
     "aPartirDu": "2026-12-19",
@@ -12098,10 +12103,11 @@ window.Noel = (() => {
     for (let i=0;i<texte.length;i++) h = Math.imul(h ^ texte.charCodeAt(i),16777619);
     return h >>> 0;
   }
-  // Seules les positions découvertes sont synchronisées. En cas de changement
-  // de mot, même de même longueur, on repart avec des cases vides.
-  function progression(message){
-    const lettres = D.cachette.lettres, id = empreinte(lettres.join(""));
+  // Les anciennes versions synchronisaient les cases du message des lutins.
+  // On préserve ces acquis lors des échanges sans les utiliser pour le cadenas.
+  function ancienMessage(message){
+    const lettres = Array.from(D.cachette.mot.normalize("NFC").toUpperCase()).filter(l => /\p{L}/u.test(l));
+    const id = empreinte(lettres.join(""));
     const positions = message?.id === id && Array.isArray(message.revelees) ? message.revelees : [];
     const revelees = lettres.map((_,i) => i).filter(i => positions.includes(i));
     return {id,revelees,aide:revelees.length === lettres.length && message?.aide === true};
@@ -12124,7 +12130,7 @@ window.Noel = (() => {
     r.binomes = propresBinomes(o.binomes);
     r.prologue.luLe = dateAcquis(o.prologue?.luLe);
     if (o.message){
-      const m = progression(o.message);
+      const m = ancienMessage(o.message);
       if (m.revelees.length) r.message = m;
     }
     for (const p of D.portes){
@@ -12155,10 +12161,10 @@ window.Noel = (() => {
       }
       ca.prologue.luLe = premiere(ca.prologue.luLe,cb.prologue.luLe);
       if (cb.message){
-        const m = progression(ca.message);
+        const m = ancienMessage(ca.message);
         m.revelees.push(...cb.message.revelees);
         m.aide ||= cb.message.aide;
-        ca.message = progression(m);
+        ca.message = ancienMessage(m);
       }
       for (const [id,p] of Object.entries(cb.portes)){
         const avant = ca.portes[id];
@@ -12280,28 +12286,8 @@ window.Noel = (() => {
     if (!actif() || date() < D.prologue.date) return false;
     return modifie(c => {c.prologue.luLe = quand();});
   }
-  function enigme(){
-    const {lettres,alphabet} = D.cachette, {revelees,aide} = progression(get().message);
-    const cle = Object.entries(alphabet).map(([lettre,symbole]) => ({symbole,lettre}));
-    return {cle,lettres,symboles:lettres.map(l => alphabet[l]),revelees,aide};
-  }
-  function devoile(index){
-    if (!Number.isInteger(index) || index < 0 || index >= D.cachette.lettres.length) return false;
-    return modifie(c => {
-      const m = progression(c.message);
-      if (m.revelees.includes(index)) return false;
-      m.revelees.push(index);
-      c.message = progression(m);
-    });
-  }
-  function devoileTout(){
-    return modifie(c => {
-      const m = progression(c.message);
-      if (m.aide) return false;
-      m.revelees = D.cachette.lettres.map((_,i) => i);
-      m.aide = true;
-      c.message = m;
-    });
+  function codeValide(saisie){
+    return typeof saisie === "string" && /^\d{4}$/.test(saisie) && saisie === D.code;
   }
   function aOuvrir(){
     if (!actif()) return [];
@@ -12409,7 +12395,7 @@ window.Noel = (() => {
       resume:`Calendrier de Noël · case ${p.numero} · ${p.pays}`
     }));
   }
-  return {get,actif,date,choisir,choix:()=>get().choix,simuleDate,demo,prepareEssai,ouvre,revele,litLettre,enigme,devoile,devoileTout,aOuvrir,binome,tireBinomes,assureBinomes,echange,exporte,importe,branche,fusion,journal};
+  return {get,actif,date,choisir,choix:()=>get().choix,simuleDate,demo,prepareEssai,ouvre,revele,litLettre,codeValide,aOuvrir,binome,tireBinomes,assureBinomes,echange,exporte,importe,branche,fusion,journal};
 })();
 
 /* La traversée de Noël a son propre document : aucun mille, port ou rythme
@@ -12983,26 +12969,79 @@ window.NoelUI = (() => {
         </svg><span>Ouvrir l’enveloppe</span>
       </button></section>`;
   }
-  function dernierIndice(){
+  function cadenasHTML(){
+    const chiffre=id=>bouton("chiffre",id,{id});
+    return `<section class="noel-coffre">
+      <header>
+        <h2>Le coffre du Père Noël</h2>
+        <p>Comparez vos 11 indices pour trouver le code à 4 chiffres.</p>
+        <img src="img/ile-noel-coffre-ferme.webp" alt="Coffre fermé">
+      </header>
+      <div class="noel-serrure">
+        <div class="noel-combinaison" role="status" aria-label="Code proposé" aria-atomic="true">
+          <span></span> <span></span> <span></span> <span></span>
+        </div>
+        <div class="noel-clavier">
+          ${[..."123456789"].map(chiffre).join("")}
+          ${bouton("effacer","Effacer",{disabled:true})}${chiffre("0")}${bouton("valider","Ouvrir",{classe:"prim",disabled:true})}
+        </div>
+      </div>
+      <footer>
+        <p class="noel-erreur" role="alert"></p>
+        <div class="noel-actions">${bouton("indices","Revoir les indices",{classe:"mer"})}${bouton("plus-tard","Plus tard",{classe:"noel-discret"})}</div>
+      </footer>
+    </section>`;
+  }
+  // On ne redessine pas le clavier entre deux chiffres. La proposition reste
+  // locale à cette lecture de la lettre, y compris pendant la revue des indices.
+  function brancheCadenas(cible,essai){
+    const cases=cible.querySelectorAll(".noel-combinaison span");
+    const erreur=cible.querySelector(".noel-erreur");
+    const effacer=cible.querySelector('[data-noel-action="effacer"]');
+    const ouvrir=cible.querySelector('[data-noel-action="valider"]');
+    function affiche(){
+      cases.forEach((c,i)=>c.textContent=essai.code[i]||"");
+      effacer.disabled=!essai.code;
+      ouvrir.disabled=essai.code.length!==cases.length;
+    }
+    affiche();
+    function saisit(action,id){
+      if(action==="chiffre"){
+        if(essai.code.length<cases.length && /^\d$/.test(id))essai.code+=id;
+      }else if(action==="effacer")essai.code=essai.code.slice(0,-1);
+      else if(action==="valider" && !Noel.codeValide(essai.code))essai.code="";
+      else return false;
+      erreur.textContent=action==="valider"?"Le cadenas reste fermé. Essayez encore !":"";
+      affiche();
+      return true;
+    }
+    function raccourci(ev){
+      if(ev.ctrlKey||ev.altKey||ev.metaKey||!cible.contains(ev.target) && ev.target!==document.body)return false;
+      const chiffre=/^\d$/.test(ev.key)?ev.key:/^Digit(\d)$/.exec(ev.code)?.[1];
+      const touche=chiffre?cible.querySelector(`[data-go="noel-chiffre-${chiffre}"]`):
+        ev.key==="Backspace"?effacer:ev.key==="Enter"&&!ev.target.closest("button")?ouvrir:null;
+      if(!touche)return false;
+      ev.preventDefault();
+      if(!ev.repeat){
+        if(chiffre || touche===effacer)cible.querySelector("h2").focus({preventScroll:true});
+        touche.click();
+      }
+      return true;
+    }
+    return {saisit,raccourci};
+  }
+  function coffreOuvertHTML(){
     const duo=etat().binomes[portes().at(-1).id]?.map(prenom);
     const lecteurs=duo?.length===2 && duo.every(Boolean)?duo.join(" et "):"deux matelots";
-    return donnees().cachette.indice.replace("[prénom 1] et [prénom 2]",()=>lecteurs);
-  }
-  function messageHTML(){
-    const d=donnees().cachette, {cle,symboles,lettres,revelees,aide}=Noel.enigme();
-    const complet=lettres.length>0 && revelees.length===lettres.length;
-    // Aucun caractère à deviner dans les cases, y compris leurs libellés accessibles.
-    const cases=symboles.map((s,i)=>{
-      const vue=revelees.includes(i), lettre=vue?lettres[i]:"";
-      return `<div class="noel-signe"><span aria-hidden="true">${ech(s)}</span>
-        <button data-go="noel-devoiler-${i}" data-noel-action="devoiler" data-noel-id="${i}" aria-label="Case ${i+1} · ${ech(s)}${vue?" · "+ech(lettre):""}"${vue?" disabled":""}>${ech(lettre)}</button></div>`;
-    }).join("");
-    return `<section class="noel-message-code">
-      <header class="noel-entete"><h2>${ech(d.titre)}</h2><p>${ech(d.consigne)}</p></header>
-      <div class="noel-mot">${cases}</div>
-      <section class="noel-cle"><h3>La clé des lutins</h3><ul>${cle.map(({symbole,lettre})=>`<li><span>${ech(symbole)}</span> = <strong>${ech(lettre)}</strong></li>`).join("")}</ul></section>
-      ${complet?`<section class="noel-dernier-indice" role="status"><h3>Dernier indice</h3><p>${ech(dernierIndice())}</p>${aide?`<p class="noel-reponse">${ech(d.reponse)}</p>`:""}</section>`:""}
-      <footer class="noel-actions">${aide?"":bouton("reveler-cachette","Révéler la cachette",{classe:"noel-discret"})}${bouton("terminer","Terminer",{classe:"prim big"})}</footer>
+    const {reponse,consigne}=donnees().cachette;
+    return `<section class="noel-coffre-ouvert">
+      <img src="img/ile-noel-coffre-ouvert.webp" alt="Dans le coffre ouvert, un parchemin noué d’un ruban rouge">
+      <div class="noel-cachette">
+        <h2>Bravo, le coffre est ouvert !</h2>
+        <p><strong>${ech(reponse)}</strong></p>
+        <p>${ech(consigne.replace("[prénom 1] et [prénom 2]",()=>lecteurs))}</p>
+        ${bouton("terminer","Terminer",{classe:"prim big"})}
+      </div>
     </section>`;
   }
   async function courrierDuPole(cible,{annonce=false,panneauNoel=null}={}){
@@ -13013,16 +13052,24 @@ window.NoelUI = (() => {
       if(action!=="enveloppe" || gen!==generation())return;
     }
     const {titre,lettre}=donnees().final;
-    const actions=bouton("message-lutins","Voir le message des lutins",{classe:"prim big"})+bouton("plus-tard","Plus tard",{classe:"noel-discret"});
+    const actions=bouton("cadenas","Voir le cadenas",{classe:"prim big"})+bouton("plus-tard","Plus tard",{classe:"noel-discret"});
     const {action}=await interaction(cible,courrierHTML(titre,lettre,actions),options);
-    if(action!=="message-lutins")return;
+    if(action!=="cadenas")return;
+    const essai={code:""};
     while(gen===generation() && poleTermine()){
-      const {action,id}=await interaction(cible,messageHTML(),options);
+      const {action}=await interaction(cible,cadenasHTML(),{...options,essai});
       if(gen!==generation())return;
-      if(action==="devoiler")Noel.devoile(Number(id));
-      else if(action==="reveler-cachette")Noel.devoileTout();
-      else return;
-      options.apresCase=true;
+      if(action==="indices"){
+        const retour=await interaction(cible,htmlIndices(true),options);
+        if(retour.action!=="retour-cadenas")return;
+        continue;
+      }
+      // Le clavier garde la main sur les tentatives incorrectes.
+      if(action==="valider"){
+        if(typeof Son!=="undefined")Son.fanfare();
+        await interaction(cible,coffreOuvertHTML(),options);
+      }
+      return;
     }
   }
   function binomesHTML(avecRetour=true) {
@@ -13032,16 +13079,15 @@ window.NoelUI = (() => {
 
   /* Une attente annulable, y compris quand Accueil enlève le panneau ou que
      retourMenu() invalide GEN. Elle ne laisse jamais de rituel suspendu. */
-  function interaction(cible, html, {rituel=false,panneauNoel=null,ouverture=false,retourIndice=false,apresCase=false}={}) {
+  function interaction(cible, html, {rituel=false,panneauNoel=null,ouverture=false,retourIndice=false,essai=null}={}) {
     const scrolls=[...new Set([cible,panneauNoel].filter(Boolean))].map(e=>[e,e.scrollTop]);
     cible.innerHTML = rituel?`<div class="carte noel-ui noel-rituel">${html}</div>`:html;
     const popup=cible.querySelector('dialog.noel-indice-dialog');
-    for(const [e,y] of scrolls)e.scrollTop=popup||retourIndice||apresCase?y:0;
+    for(const [e,y] of scrolls)e.scrollTop=popup||retourIndice?y:0;
     if(popup)popup.showModal();
-    const suite=apresCase && cible.querySelector('.noel-mot button:not(:disabled),.noel-dernier-indice h3');
-    const premier = suite || popup?.querySelector("h2") || (retourIndice&&cible.querySelector('.noel-case [data-noel-action="indice"]')) || cible.querySelector("h2,h3");
+    const cadenas=essai && brancheCadenas(cible,essai);
+    const premier = popup?.querySelector("h2") || (retourIndice&&cible.querySelector('.noel-case [data-noel-action="indice"]')) || cible.querySelector("h2,h3");
     if(premier){if(!premier.matches('button'))premier.tabIndex=-1;premier.focus({preventScroll:true});}
-    if(apresCase && cible.querySelector(".noel-dernier-indice"))cible.querySelector(".noel-actions").scrollIntoView({block:"nearest"});
     return new Promise(resolve=>{
       let fini=false,secours=null;
       const gen=generation(),scene=ouverture?cible.querySelector('[data-noel-ouverture]'):null;
@@ -13065,10 +13111,19 @@ window.NoelUI = (() => {
       const clic = ev => {
         if(popup&&ev.target===popup){const r=popup.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)fermeIndice(ev);return;}
         const b=ev.target.closest("[data-noel-action]");if(!b||b.disabled||!cible.contains(b)||(popup&&!popup.contains(b)))return;
-        ev.preventDefault();if(typeof Son!=="undefined")Son.init();termine({action:b.dataset.noelAction,id:b.dataset.noelId});
+        ev.preventDefault();if(typeof Son!=="undefined")Son.init();
+        const {noelAction:action,noelId:id}=b.dataset;
+        if(!cadenas?.saisit(action,id))termine({action,id});
       };
       const ferme = ev => {if(ev.target===panneauNoel || ev.target.closest("[data-x]"))annule();};
-      const clavier = ev => {if(ev.key==="Escape"){ev.preventDefault();if(popup)fermeIndice(ev);else annule();}else if((ev.key==="Enter"||ev.key===" ")&&!/INPUT|TEXTAREA|SELECT|BUTTON|A/.test(document.activeElement?.tagName||"")){const b=(popup||cible).querySelector(".prim[data-noel-action]:not([disabled])")||cible.querySelector(".noel-porte.a-ouvrir:not([disabled])");if(b){ev.preventDefault();b.click();}}};
+      const clavier = ev => {
+        if(cadenas?.raccourci(ev))return;
+        if(ev.key==="Escape"){ev.preventDefault();if(popup)fermeIndice(ev);else annule();}
+        else if((ev.key==="Enter"||ev.key===" ")&&!/INPUT|TEXTAREA|SELECT|BUTTON|A/.test(document.activeElement?.tagName||"")){
+          const b=(popup||cible).querySelector(".prim[data-noel-action]:not([disabled])")||cible.querySelector(".noel-porte.a-ouvrir:not([disabled])");
+          if(b){ev.preventDefault();b.click();}
+        }
+      };
       const observateur=new MutationObserver(()=>{if(gen!==generation()||!cible.isConnected||(scene&&!cible.contains(scene))||(popup&&!cible.contains(popup)))annule();});
       observateur.observe(document.body,{childList:true,subtree:true});
       cible.addEventListener("click",clic);document.addEventListener("keydown",clavier);panneauNoel?.addEventListener("click",ferme);
@@ -13233,8 +13288,17 @@ window.NoelUI = (() => {
     try{return await parcours(layer,{rituel:true,prologue,ile:mode==="tresor"});}
     finally {if(generation()===gen){layer.replaceChildren(precedent);layer.scrollTop=scroll;enJeu=ancienEnJeu;}}
   }
-  function htmlIndices() {
-    const e=etat();return `<section class="noel-ui noel-indices"><div class="noel-entete"><span class="noel-surtitre">Le secret du grand coffre</span><h3>Les indices du code</h3><p>Onze indices à réunir pour raisonner ensemble.</p></div><ol>${portes().map(p=>`<li class="${e.portes[p.id]?.indiceLe?"revele":"vide"}"><span class="noel-indice-numero">${p.numero}</span><div><small>${ech(dateTexte(p.date,true))} · ${ech(p.pays)}</small>${e.portes[p.id]?.indiceLe?`<p>${ech(p.indice)}</p>`:'<p>Un indice à découvrir…</p>'}</div></li>`).join("")}</ol>${bouton("voir-calendrier","Ouvrir le calendrier",{classe:"mer"})}</section>`;
+  function htmlIndices(pourCadenas=false) {
+    const e=etat();
+    const liste=portes().map(p=>{
+      const acquis=!!e.portes[p.id]?.indiceLe;
+      const origine=pourCadenas?"":`<small>${ech(dateTexte(p.date,true))} · ${ech(p.pays)}</small>`;
+      return `<li class="${acquis?"revele":"vide"}"><span class="noel-indice-numero">${p.numero}</span><div>${origine}<p>${acquis?ech(p.indice):"Un indice à découvrir…"}</p></div></li>`;
+    }).join("");
+    if(pourCadenas)return `<section class="noel-indices noel-indices-coffre">
+      <header><h2>Les indices du code</h2>${bouton("retour-cadenas","Retour au cadenas",{classe:"prim"})}</header>
+      <ol>${liste}</ol></section>`;
+    return `<section class="noel-ui noel-indices"><div class="noel-entete"><span class="noel-surtitre">Le secret du grand coffre</span><h3>Les indices du code</h3><p>Onze indices à réunir pour raisonner ensemble.</p></div><ol>${liste}</ol>${bouton("voir-calendrier","Ouvrir le calendrier",{classe:"mer"})}</section>`;
   }
   function brancheIndices(cible) {
     const b=cible.querySelector('[data-noel-action="voir-calendrier"]');if(b)b.onclick=()=>calendrier();
@@ -16142,6 +16206,14 @@ const Accueil = (() => {
 .aa-tele-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .aa-tele-b .btn{width:100%;padding:.7em .6em;font-size:1rem;line-height:1.15}
 .aa-tele-b .btn:only-child{grid-column:1/-1}
+/* Les touches restent à la même place quand « Effacer » et « Ouvrir » deviennent disponibles. */
+.aa-tele-b:has([data-go="noel-chiffre-0"]){grid-template-columns:repeat(3,minmax(0,1fr))}
+.aa-tele-b [data-go^="noel-chiffre-"]{min-height:48px;font-size:1.45rem;padding:4px}
+.aa-tele-b [data-go="noel-effacer"]{grid-area:4/1}
+.aa-tele-b [data-go="noel-chiffre-0"]{grid-area:4/2}
+.aa-tele-b [data-go="noel-valider"]{grid-area:4/3}
+.aa-tele-b [data-go="noel-indices"]{grid-column:1/3}
+.aa-tele-b:has([data-go="noel-chiffre-0"]) [data-go="noel-fermer-panneau"]{grid-column:1/-1}
 .aa-son{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);z-index:30;background:var(--soleil);color:var(--nuit);border-radius:999px;padding:10px 20px;font:800 1.1rem var(--display);box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
 .bar .btn.aa-maison svg{width:1.1em;height:1.1em}
 #scr-tel header .aa-retour{margin-right:4px}
@@ -16270,7 +16342,10 @@ const Accueil = (() => {
     let boutons = [], ouverte = false;
     const dessine = () => { z.hidden = !boutons.length || ouverte;
       z.innerHTML = `<div class="aa-tele-t">Sur l'écran de la classe</div><div class="aa-tele-b">${boutons.map(b=>`<button class="btn ${b.p?"prim":""}" data-go="${esc(b.go)}">${esc(b.t)}</button>`).join("")}</div>`; };
-    z.onclick = e=>{ const b = e.target.closest("[data-go]"); if (!b) return; b.disabled = true; setTimeout(()=>{ b.disabled = false; }, 900);
+    z.onclick = e=>{ const b = e.target.closest("[data-go]"); if (!b) return;
+      if(!b.matches('[data-go^="noel-chiffre-"],[data-go="noel-effacer"]')){
+        b.disabled = true; setTimeout(()=>{ b.disabled = false; }, 900);
+      }
       useCap("room").then(r=>r && r.emit("cmd", {a:"clic", go:b.dataset.go}).catch(()=>{})); };
     useCap("room").then(r=>{ if (!r) return;
       r.on("ecran", m=>{ const d = m.data||{}; boutons = Array.isArray(d.boutons) ? d.boutons.filter(b=>b && typeof b.go==="string").slice(0,21) : []; dessine(); });
