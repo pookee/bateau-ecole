@@ -666,18 +666,21 @@ img{max-width:100%}
    autonome utilisent les mêmes espaces de stockage et la même liaison. */
 (() => {
   const cle = "bateau-ecole-version";
-  const versions = ["1", "3", "4"];
+  const versions = ["1", "2", "3", "4"];
   let choix = new URLSearchParams(location.search).get("version");
   if (!versions.includes(choix)) {
     try { choix = localStorage.getItem(cle); } catch {}
   }
-  const telephone = !!(window.Capacitor?.isNativePlatform?.() || window.BATEAU_LOCAL);
-  const numero = versions.includes(choix) ? Number(choix) : telephone ? 4 : 1;
-  const active = numero !== 1, v4 = numero === 4;
+  const numero = versions.includes(choix) ? Number(choix) : 2;
+  // Les scènes V3 et V4 partagent le même moteur de présentation.
+  const active = numero >= 3, v4 = numero === 4, v2 = numero === 2;
   const dossier = "v" + numero;
   document.documentElement.dataset.version = dossier;
   window.VersionJeu = {
-    active, numero, v4,
+    active, numero, v4, v2,
+    visuel(chemin) {
+      return v2 && this.ressources?.has(chemin) ? "grand-large/" + chemin : chemin;
+    },
     image(nom) {
       const ext = v4 ? window.VisuelsV4[nom] : undefined;
       return dossier + "/illustrations/" + nom + "." + (ext || "svg");
@@ -722,6 +725,120 @@ img{max-width:100%}
   }
 }
 ;window.LucideV4={"anchor":"<svg data-lucide=\"anchor\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 6v16\"/><path d=\"m19 13 2-1a9 9 0 0 1-18 0l2 1\"/><path d=\"M9 11h6\"/><circle cx=\"12\" cy=\"4\" r=\"2\"/></svg>","arrow-left":"<svg data-lucide=\"arrow-left\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/></svg>","arrow-right":"<svg data-lucide=\"arrow-right\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg>","arrow-up-right":"<svg data-lucide=\"arrow-up-right\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg>","award":"<svg data-lucide=\"award\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/><circle cx=\"12\" cy=\"8\" r=\"6\"/></svg>","audio-lines":"<svg data-lucide=\"audio-lines\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 10v3\"/><path d=\"M6 6v11\"/><path d=\"M10 3v18\"/><path d=\"M14 8v7\"/><path d=\"M18 5v13\"/><path d=\"M22 10v3\"/></svg>","badge-check":"<svg data-lucide=\"badge-check\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76\"/><path d=\"m16 9-5.5 5.5L8 12\"/></svg>","bird":"<svg data-lucide=\"bird\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 7h.01\"/><path d=\"M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20\"/><path d=\"m20 7 2 .5-2 .5\"/><path d=\"M10 18v3\"/><path d=\"M14 17.75V21\"/><path d=\"M7 18a6 6 0 0 0 3.84-10.61\"/></svg>","book-open":"<svg data-lucide=\"book-open\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v16\"/><path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\"/></svg>","book-open-check":"<svg data-lucide=\"book-open-check\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v16\"/><path d=\"m16 12 2 2 4-4\"/><path d=\"M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344\"/></svg>","book-bookmark":"<svg data-lucide=\"book-bookmark\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 2v7.751a.25.25 0 0 0 .407.195l2.28-1.834a.5.5 0 0 1 .627 0l2.28 1.834A.25.25 0 0 0 16 9.751V2\"/><path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\"/></svg>","box":"<svg data-lucide=\"box\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7 8.7 5 8.7-5\"/><path d=\"M12 22V12\"/></svg>","calendar-days":"<svg data-lucide=\"calendar-days\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M8 13h.01\"/><path d=\"M12 13h.01\"/><path d=\"M16 13h.01\"/><path d=\"M8 17h.01\"/><path d=\"M12 17h.01\"/><path d=\"M16 17h.01\"/></svg>","calendar-check":"<svg data-lucide=\"calendar-check\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"m9 15 2 2 4-4\"/></svg>","camera":"<svg data-lucide=\"camera\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/></svg>","check":"<svg data-lucide=\"check\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg>","check-check":"<svg data-lucide=\"check-check\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/></svg>","chevron-down":"<svg data-lucide=\"chevron-down\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg>","chevron-left":"<svg data-lucide=\"chevron-left\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m15 18-6-6 6-6\"/></svg>","chevron-right":"<svg data-lucide=\"chevron-right\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m9 18 6-6-6-6\"/></svg>","chevron-up":"<svg data-lucide=\"chevron-up\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m18 15-6-6-6 6\"/></svg>","circle-check":"<svg data-lucide=\"circle-check\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16 9-5.5 5.5L8 12\"/></svg>","circle-question-mark":"<svg data-lucide=\"circle-question-mark\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\"/><path d=\"M12 17h.01\"/></svg>","circle-pause":"<svg data-lucide=\"circle-pause\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"10\" x2=\"10\" y1=\"15\" y2=\"9\"/><line x1=\"14\" x2=\"14\" y1=\"15\" y2=\"9\"/></svg>","circle-play":"<svg data-lucide=\"circle-play\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/></svg>","circle-stop":"<svg data-lucide=\"circle-stop\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><rect x=\"9\" y=\"9\" width=\"6\" height=\"6\" rx=\"1\"/></svg>","circle-x":"<svg data-lucide=\"circle-x\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6\"/><path d=\"m9 9 6 6\"/></svg>","clipboard-check":"<svg data-lucide=\"clipboard-check\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"m9 14 2 2 4-4\"/></svg>","cloud-lightning":"<svg data-lucide=\"cloud-lightning\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973\"/><path d=\"m13 12-3 5h4l-3 5\"/></svg>","compass":"<svg data-lucide=\"compass\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\"/></svg>","crown":"<svg data-lucide=\"crown\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\"/><path d=\"M5 21h14\"/></svg>","download":"<svg data-lucide=\"download\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/></svg>","egg":"<svg data-lucide=\"egg\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2C8 2 4 8 4 14a8 8 0 0 0 16 0c0-6-4-12-8-12\"/></svg>","expand":"<svg data-lucide=\"expand\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m15 15 6 6\"/><path d=\"m15 9 6-6\"/><path d=\"M21 16v5h-5\"/><path d=\"M21 8V3h-5\"/><path d=\"M3 16v5h5\"/><path d=\"m3 21 6-6\"/><path d=\"M3 8V3h5\"/><path d=\"M9 9 3 3\"/></svg>","eye":"<svg data-lucide=\"eye\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>","eye-off":"<svg data-lucide=\"eye-off\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49\"/><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"/><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"/><path d=\"m2 2 20 20\"/></svg>","feather":"<svg data-lucide=\"feather\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14.086 18.412A2 2 0 0 1 12.67 19H5v-7.672a2 2 0 0 1 .586-1.414L11.75 3.75a6 6 0 1 1 8.49 8.49z\"/><path d=\"M16 8 2 22\"/><path d=\"M17.488 15H9\"/></svg>","fish":"<svg data-lucide=\"fish\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6.5 12c.94-3.46 4.94-6 8.5-6s6.06 2.54 7 6c-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6\"/><path d=\"M18 12v.5\"/><path d=\"M16 17.93a9.77 9.77 0 0 1 0-11.86\"/><path d=\"M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33\"/><path d=\"M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4\"/><path d=\"m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98\"/></svg>","flag":"<svg data-lucide=\"flag\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/></svg>","flower-2":"<svg data-lucide=\"flower-2\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1\"/><circle cx=\"12\" cy=\"8\" r=\"2\"/><path d=\"M12 10v12\"/><path d=\"M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5\"/><path d=\"M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5\"/></svg>","gift":"<svg data-lucide=\"gift\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 7v14\"/><path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\"/><path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\"/><rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\"/></svg>","globe":"<svg data-lucide=\"globe\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/></svg>","graduation-cap":"<svg data-lucide=\"graduation-cap\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/></svg>","hammer":"<svg data-lucide=\"hammer\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9\"/><path d=\"m18 15 4-4\"/><path d=\"m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5\"/></svg>","heart":"<svg data-lucide=\"heart\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/></svg>","rotate-ccw-clock":"<svg data-lucide=\"rotate-ccw-clock\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/></svg>","house":"<svg data-lucide=\"house\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></svg>","key-round":"<svg data-lucide=\"key-round\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/></svg>","leaf":"<svg data-lucide=\"leaf\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20\"/><path d=\"M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13\"/></svg>","list-checks":"<svg data-lucide=\"list-checks\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/></svg>","loader":"<svg data-lucide=\"loader\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2v4\"/><path d=\"m16.2 7.8 2.9-2.9\"/><path d=\"M18 12h4\"/><path d=\"m16.2 16.2 2.9 2.9\"/><path d=\"M12 18v4\"/><path d=\"m4.9 19.1 2.9-2.9\"/><path d=\"M2 12h4\"/><path d=\"m4.9 4.9 2.9 2.9\"/></svg>","lock-keyhole":"<svg data-lucide=\"lock-keyhole\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"16\" r=\"1\"/><rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M7 10V7a5 5 0 0 1 10 0v3\"/></svg>","mail":"<svg data-lucide=\"mail\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\"/><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/></svg>","map":"<svg data-lucide=\"map\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"/><path d=\"M15 5.764v15\"/><path d=\"M9 3.236v15\"/></svg>","map-pin":"<svg data-lucide=\"map-pin\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg>","medal":"<svg data-lucide=\"medal\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15\"/><path d=\"M11 12 5.12 2.2\"/><path d=\"m13 12 5.88-9.8\"/><path d=\"M8 7h8\"/><circle cx=\"12\" cy=\"17\" r=\"5\"/><path d=\"M12 18v-2h-.5\"/></svg>","menu":"<svg data-lucide=\"menu\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/></svg>","message-circle":"<svg data-lucide=\"message-circle\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\"/></svg>","monitor":"<svg data-lucide=\"monitor\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"/><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"/></svg>","moon":"<svg data-lucide=\"moon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/></svg>","eighth-notes":"<svg data-lucide=\"eighth-notes\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/><circle cx=\"6\" cy=\"19\" r=\"3\"/></svg>","notebook-tabs":"<svg data-lucide=\"notebook-tabs\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><path d=\"M15 2v20\"/><path d=\"M15 7h5\"/><path d=\"M15 12h5\"/><path d=\"M15 17h5\"/></svg>","package-open":"<svg data-lucide=\"package-open\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 22v-9\"/><path d=\"M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.66 1.66 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z\"/><path d=\"M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13\"/><path d=\"M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.64 1.64 0 0 0 1.63 0z\"/></svg>","palette":"<svg data-lucide=\"palette\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\"/><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/></svg>","panel-left":"<svg data-lucide=\"panel-left\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/></svg>","pause":"<svg data-lucide=\"pause\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/><rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/></svg>","pen-line":"<svg data-lucide=\"pen-line\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 21h8\"/><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/></svg>","play":"<svg data-lucide=\"play\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/></svg>","plus":"<svg data-lucide=\"plus\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg>","printer":"<svg data-lucide=\"printer\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/></svg>","qr-code":"<svg data-lucide=\"qr-code\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"5\" height=\"5\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"5\" height=\"5\" x=\"16\" y=\"3\" rx=\"1\"/><rect width=\"5\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/><path d=\"M21 16h-3a2 2 0 0 0-2 2v3\"/><path d=\"M21 21v.01\"/><path d=\"M12 7v3a2 2 0 0 1-2 2H7\"/><path d=\"M3 12h.01\"/><path d=\"M12 3h.01\"/><path d=\"M12 16v.01\"/><path d=\"M16 12h1\"/><path d=\"M21 12v.01\"/><path d=\"M12 21v-1\"/></svg>","rotate-ccw":"<svg data-lucide=\"rotate-ccw\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/></svg>","route":"<svg data-lucide=\"route\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><circle cx=\"6\" cy=\"5\" r=\"3\"/></svg>","sailboat":"<svg data-lucide=\"sailboat\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 2v15\"/><path d=\"M7 22a4 4 0 0 1-4-4 1 1 0 0 1 1-1h16a1 1 0 0 1 1 1 4 4 0 0 1-4 4z\"/><path d=\"M9.159 2.46a1 1 0 0 1 1.521-.193l9.977 8.98A1 1 0 0 1 20 13H4a1 1 0 0 1-.824-1.567z\"/></svg>","scan-line":"<svg data-lucide=\"scan-line\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M7 12h10\"/></svg>","school":"<svg data-lucide=\"school\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M18 4.933V21\"/><path d=\"m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6\"/><path d=\"m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11\"/><path d=\"M6 4.933V21\"/><circle cx=\"12\" cy=\"9\" r=\"2\"/></svg>","scroll-text":"<svg data-lucide=\"scroll-text\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 12h-5\"/><path d=\"M15 8h-5\"/><path d=\"M19 17V5a2 2 0 0 0-2-2H4\"/><path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\"/></svg>","settings":"<svg data-lucide=\"settings\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>","ship":"<svg data-lucide=\"ship\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2v2\"/><path d=\"M12 9.189V13\"/><path d=\"M19 12V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6\"/><path d=\"M19.38 19A11.6 11.6 0 0 0 21 13l-8.188-3.639a2 2 0 0 0-1.624 0L3 13.001a11.6 11.6 0 0 0 2.81 7.76\"/><path d=\"M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/></svg>","ship-wheel":"<svg data-lucide=\"ship-wheel\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 2v7.5\"/><path d=\"m19 5-5.23 5.23\"/><path d=\"M22 12h-7.5\"/><path d=\"m19 19-5.23-5.23\"/><path d=\"M12 14.5V22\"/><path d=\"M10.23 13.77 5 19\"/><path d=\"M9.5 12H2\"/><path d=\"M10.23 10.23 5 5\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/></svg>","shield-check":"<svg data-lucide=\"shield-check\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/></svg>","skip-forward":"<svg data-lucide=\"skip-forward\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 4v16\"/><path d=\"M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z\"/></svg>","sliders-horizontal":"<svg data-lucide=\"sliders-horizontal\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/></svg>","smartphone":"<svg data-lucide=\"smartphone\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" ry=\"2\"/><path d=\"M12 18h.01\"/></svg>","snowflake":"<svg data-lucide=\"snowflake\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m10 20-1.25-2.5L6 18\"/><path d=\"M10 4 8.75 6.5 6 6\"/><path d=\"m14 20 1.25-2.5L18 18\"/><path d=\"m14 4 1.25 2.5L18 6\"/><path d=\"m17 21-3-6h-4\"/><path d=\"m17 3-3 6 1.5 3\"/><path d=\"M2 12h6.5L10 9\"/><path d=\"m20 10-1.5 2 1.5 2\"/><path d=\"M22 12h-6.5L14 15\"/><path d=\"m4 10 1.5 2L4 14\"/><path d=\"m7 21 3-6-1.5-3\"/><path d=\"m7 3 3 6h4\"/></svg>","sparkles":"<svg data-lucide=\"sparkles\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/></svg>","star":"<svg data-lucide=\"star\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z\"/></svg>","sun":"<svg data-lucide=\"sun\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/></svg>","sunrise":"<svg data-lucide=\"sunrise\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v6\"/><path d=\"M16 17a4 4 0 0 0-8 0\"/><path d=\"m19.07 9.93-1.41 1.41\"/><path d=\"M2 17h2\"/><path d=\"M20 17h2\"/><path d=\"M22 21H2\"/><path d=\"m4.93 9.93 1.41 1.41\"/><path d=\"m9 6 3-3 3 3\"/></svg>","table-properties":"<svg data-lucide=\"table-properties\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 3v18\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M21 9H3\"/><path d=\"M21 15H3\"/></svg>","telescope":"<svg data-lucide=\"telescope\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44\"/><path d=\"m13.56 11.747 4.332-.924\"/><path d=\"m16 21-3.105-6.21\"/><path d=\"M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z\"/><path d=\"m6.158 8.633 1.114 4.456\"/><path d=\"m8 21 3.105-6.21\"/><circle cx=\"12\" cy=\"13\" r=\"2\"/></svg>","timer":"<svg data-lucide=\"timer\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\"/><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/></svg>","tree-palm":"<svg data-lucide=\"tree-palm\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4\"/><path d=\"M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3\"/><path d=\"M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35\"/><path d=\"M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14\"/></svg>","trophy":"<svg data-lucide=\"trophy\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\"/><path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\"/><path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\"/></svg>","upload":"<svg data-lucide=\"upload\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/></svg>","user-round":"<svg data-lucide=\"user-round\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/></svg>","users-round":"<svg data-lucide=\"users-round\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 21a8 8 0 0 0-16 0\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\"/></svg>","volume-2":"<svg data-lucide=\"volume-2\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\"/><path d=\"M16 9a5 5 0 0 1 0 6\"/><path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\"/></svg>","volume-x":"<svg data-lucide=\"volume-x\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z\"/><path d=\"m16.5 14.5 5-5\"/><path d=\"m16.5 9.5 5 5\"/></svg>","waves-horizontal":"<svg data-lucide=\"waves-horizontal\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12q2.5 2 5 0t5 0 5 0 5 0\"/><path d=\"M2 19q2.5 2 5 0t5 0 5 0 5 0\"/><path d=\"M2 5q2.5 2 5 0t5 0 5 0 5 0\"/></svg>","wind":"<svg data-lucide=\"wind\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12.8 19.6A2 2 0 1 0 14 16H2\"/><path d=\"M17.5 8a2.5 2.5 0 1 1 2 4H2\"/><path d=\"M9.8 4.4A2 2 0 1 1 11 8H2\"/></svg>","x":"<svg data-lucide=\"x\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/></svg>","zap":"<svg data-lucide=\"zap\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\"/></svg>","zoom-in":"<svg data-lucide=\"zoom-in\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" x2=\"16.65\" y1=\"21\" y2=\"16.65\"/><line x1=\"11\" x2=\"11\" y1=\"8\" y2=\"14\"/><line x1=\"8\" x2=\"14\" y1=\"11\" y2=\"11\"/></svg>","gem":"<svg data-lucide=\"gem\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10.5 3 8 9l4 13 4-13-2.5-6\"/><path d=\"M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z\"/><path d=\"M2 9h20\"/></svg>","ghost":"<svg data-lucide=\"ghost\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 10v1\"/><path d=\"M7.528 20.472a1.6 1.6 0 0 1 2.277 0l1.057 1.056a1.6 1.6 0 0 0 2.276 0l1.057-1.056a1.6 1.6 0 0 1 2.277 0l1.114 1.114a1.4 1.4 0 0 0 2.414-1V10a8 8 0 0 0-16 0v10.586a1.4 1.4 0 0 0 2.414 1z\"/><path d=\"M9 10v1\"/></svg>","drama":"<svg data-lucide=\"drama\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 11h.01\"/><path d=\"M14 6h.01\"/><path d=\"M18 6h.01\"/><path d=\"M6.5 13.1h.01\"/><path d=\"M22 5c0 9-4 12-6 12s-6-3-6-12q0-3 6-3c6 0 6 1 6 3\"/><path d=\"M17.4 9.9c-.8.8-2 .8-2.8 0\"/><path d=\"M10.1 7.1C9 7.2 7.7 7.7 6 8.6c-3.5 2-4.7 3.9-3.7 5.6 4.5 7.8 9.5 8.4 11.2 7.4.9-.5 1.9-2.1 1.9-4.7\"/><path d=\"M9.1 16.5c.3-1.1 1.4-1.7 2.4-1.4\"/></svg>","shell":"<svg data-lucide=\"shell\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 11a2 2 0 1 1-4 0 4 4 0 0 1 8 0 6 6 0 0 1-12 0 8 8 0 0 1 16 0 10 10 0 1 1-20 0 11.93 11.93 0 0 1 2.42-7.22 2 2 0 1 1 3.16 2.44\"/></svg>","tree-pine":"<svg data-lucide=\"tree-pine\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7z\"/><path d=\"M12 22v-3\"/></svg>","file-down":"<svg data-lucide=\"file-down\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M12 18v-6\"/><path d=\"m9 15 3 3 3-3\"/></svg>","file-up":"<svg data-lucide=\"file-up\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M12 12v6\"/><path d=\"m15 15-3-3-3 3\"/></svg>","clapperboard":"<svg data-lucide=\"clapperboard\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12.296 3.464 3.02 3.956\"/><path d=\"M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z\"/><path d=\"M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><path d=\"m6.18 5.276 3.1 3.899\"/></svg>","chart-no-axes-combined":"<svg data-lucide=\"chart-no-axes-combined\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 16v5\"/><path d=\"M16 14.639V21\"/><path d=\"M20 10.656V21\"/><path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\"/><path d=\"M4 18.463V21\"/><path d=\"M8 14.656V21\"/></svg>","calendar-range":"<svg data-lucide=\"calendar-range\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v3\"/><path d=\"M3 9h18\"/><path d=\"M8 2v3\"/><path d=\"M17 13h-6\"/><path d=\"M13 17H7\"/><path d=\"M7 13h.01\"/><path d=\"M17 17h.01\"/></svg>","landmark":"<svg data-lucide=\"landmark\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 18v-7\"/><path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\"/><path d=\"M14 18v-7\"/><path d=\"M18 18v-7\"/><path d=\"M3 22h18\"/><path d=\"M6 18v-7\"/></svg>","mail-open":"<svg data-lucide=\"mail-open\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0z\"/><path d=\"m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10\"/></svg>","puzzle":"<svg data-lucide=\"puzzle\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z\"/></svg>","lightbulb":"<svg data-lucide=\"lightbulb\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/></svg>","gamepad-2":"<svg data-lucide=\"gamepad-2\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"6\" x2=\"10\" y1=\"11\" y2=\"11\"/><line x1=\"8\" x2=\"8\" y1=\"9\" y2=\"13\"/><line x1=\"15\" x2=\"15.01\" y1=\"12\" y2=\"12\"/><line x1=\"18\" x2=\"18.01\" y1=\"10\" y2=\"10\"/><path d=\"M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5\"/></svg>","circle-exclamation-point":"<svg data-lucide=\"circle-exclamation-point\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/></svg>","book-heart":"<svg data-lucide=\"book-heart\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\"/><path d=\"M8.62 9.8A2.25 2.25 0 1 1 12 6.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z\"/></svg>","chevrons-right":"<svg data-lucide=\"chevrons-right\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 17 5-5-5-5\"/><path d=\"m13 17 5-5-5-5\"/></svg>","mountain-snow":"<svg data-lucide=\"mountain-snow\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114\"/><path d=\"M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z\"/></svg>","cloud-sun":"<svg data-lucide=\"cloud-sun\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"M20 12h2\"/><path d=\"m19.07 4.93-1.41 1.41\"/><path d=\"M15.947 12.65a4 4 0 0 0-5.925-4.128\"/><path d=\"M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6\"/></svg>","tablet-smartphone":"<svg data-lucide=\"tablet-smartphone\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-4.4\"/><path d=\"M7 18h.01\"/><rect x=\"3\" y=\"8\" width=\"8\" height=\"14\" rx=\"2\"/></svg>","footprints":"<svg data-lucide=\"footprints\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0\"/><path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0\"/><path d=\"M16 17h4\"/><path d=\"M4 13h4\"/></svg>","eighth-note":"<svg data-lucide=\"eighth-note\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m19 6-5.2-3.9a.5.5 0 0 0-.8.4V18\"/><circle cx=\"9\" cy=\"18\" r=\"4\"/></svg>","radio":"<svg data-lucide=\"radio\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16.247 7.761a6 6 0 0 1 0 8.478\"/><path d=\"M19.075 4.933a10 10 0 0 1 0 14.134\"/><path d=\"M4.925 19.067a10 10 0 0 1 0-14.134\"/><path d=\"M7.753 16.239a6 6 0 0 1 0-8.478\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/></svg>","bell-ring":"<svg data-lucide=\"bell-ring\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M22 8c0-2.3-.8-4.3-2-6\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/><path d=\"M4 2C2.8 3.7 2 5.7 2 8\"/></svg>","ice-cream-cone":"<svg data-lucide=\"ice-cream-cone\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m7 11 4.08 10.35a1 1 0 0 0 1.84 0L17 11\"/><path d=\"M17 7A5 5 0 0 0 7 7\"/><path d=\"M17 7a2 2 0 0 1 0 4H7a2 2 0 0 1 0-4\"/></svg>","files":"<svg data-lucide=\"files\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"/><path d=\"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z\"/><path d=\"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1\"/></svg>","sparkle":"<svg data-lucide=\"sparkle\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/></svg>","hand-helping":"<svg data-lucide=\"hand-helping\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14\"/><path d=\"m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\"/><path d=\"m2 13 6 6\"/></svg>","door-open":"<svg data-lucide=\"door-open\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 21H2\"/><path d=\"M10 3H7a2 2 0 0 0-2 2v16\"/><path d=\"M14 12h.01\"/><path d=\"M19 21V5a2 2 0 0 0-1.675-1.974l-6.163-1.013A1 1 0 0 0 10 3v18a1 1 0 0 0 1.124.992z\"/><path d=\"M22 21h-3\"/></svg>","door-closed":"<svg data-lucide=\"door-closed\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16\"/><path d=\"M2 21h20\"/><path d=\"M9 12h.01\"/></svg>","life-buoy":"<svg data-lucide=\"life-buoy\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m4.93 4.93 4.24 4.24\"/><path d=\"m14.83 9.17 4.24-4.24\"/><path d=\"m14.83 14.83 4.24 4.24\"/><path d=\"m9.17 14.83-4.24 4.24\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/></svg>","earth":"<svg data-lucide=\"earth\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21.54 15H17a2 2 0 0 0-2 2v4.54\"/><path d=\"M7 3.34V5a3 3 0 0 0 3 3 2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17\"/><path d=\"M11 21.95V18a2 2 0 0 0-2-2 2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/></svg>","send":"<svg data-lucide=\"send\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z\"/><path d=\"M20.7 3.3 9.34 14.66\"/></svg>","binoculars":"<svg data-lucide=\"binoculars\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 10h4\"/><path d=\"M19 7V4a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3\"/><path d=\"M20 21a2 2 0 0 0 2-2v-3.851c0-1.39-2-2.962-2-4.829V8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v11a2 2 0 0 0 2 2z\"/><path d=\"M22 16H2\"/><path d=\"M4 21a2 2 0 0 1-2-2v-3.851c0-1.39 2-2.962 2-4.829V8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2z\"/><path d=\"M9 7V4a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v3\"/></svg>","library":"<svg data-lucide=\"library\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m16 6 4 14\"/><path d=\"M12 6v14\"/><path d=\"M8 8v12\"/><path d=\"M4 4v16\"/></svg>","square-pen":"<svg data-lucide=\"square-pen\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7\"/><path d=\"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z\"/></svg>","triangle-exclamation-point":"<svg data-lucide=\"triangle-exclamation-point\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/></svg>","ban":"<svg data-lucide=\"ban\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M4.929 4.929 19.07 19.071\"/></svg>"};
+}</script>
+<script>if(VersionJeu.v2){
+VersionJeu.ressources = new Set(["img/barre.png", "img/bateau-calme.webp", "img/bateau.webp", "img/boussole.png", "img/cartographes.png", "img/coffre-ferme.png", "img/coffre-ouvert.png", "img/escale00.webp", "img/escale01.webp", "img/escale02.webp", "img/escale03.webp", "img/escale04.webp", "img/escale05.webp", "img/escale06.webp", "img/escale07.webp", "img/escale08.webp", "img/escale09.webp", "img/escale10.webp", "img/escale11.webp", "img/escale12.webp", "img/escale13.webp", "img/escale14.webp", "img/escale15.webp", "img/escale16.webp", "img/escale17.webp", "img/escale18.webp", "img/escale19.webp", "img/escale20.webp", "img/escale21.webp", "img/escale22.webp", "img/escale23.webp", "img/escale24.webp", "img/escale25.webp", "img/escale26.webp", "img/escale27.webp", "img/escale28.webp", "img/halloween-bateau.png", "img/halloween-perroquet-bravo.png", "img/halloween-perroquet-salut.png", "img/halloween-perroquet-tempete.png", "img/ile-noel-accueil.webp", "img/ile-noel-carte.webp", "img/ile-noel-cle.webp", "img/ile-noel-coffre-ferme.webp", "img/ile-noel-coffre-ouvert.webp", "img/ile-noel-etoile.webp", "img/ile-noel-grelot.webp", "img/navire-capitaines-automne.webp", "img/navire-capitaines-base.webp", "img/navire-capitaines-carnaval.webp", "img/navire-capitaines-ete.webp", "img/navire-capitaines-halloween.webp", "img/navire-capitaines-hiver.webp", "img/navire-capitaines-noel.webp", "img/navire-capitaines-oeufs.webp", "img/navire-capitaines-printemps.webp", "img/navire-explorateurs-automne.webp", "img/navire-explorateurs-base.webp", "img/navire-explorateurs-carnaval.webp", "img/navire-explorateurs-ete.webp", "img/navire-explorateurs-halloween.webp", "img/navire-explorateurs-hiver.webp", "img/navire-explorateurs-noel.webp", "img/navire-explorateurs-oeufs.webp", "img/navire-explorateurs-printemps.webp", "img/navire-legendes-automne.webp", "img/navire-legendes-base.webp", "img/navire-legendes-carnaval.webp", "img/navire-legendes-ete.webp", "img/navire-legendes-halloween.webp", "img/navire-legendes-hiver.webp", "img/navire-legendes-noel.webp", "img/navire-legendes-oeufs.webp", "img/navire-legendes-printemps.webp", "img/navire-matelots-automne.webp", "img/navire-matelots-base.webp", "img/navire-matelots-carnaval.webp", "img/navire-matelots-ete.webp", "img/navire-matelots-halloween.webp", "img/navire-matelots-hiver.webp", "img/navire-matelots-noel.webp", "img/navire-matelots-oeufs.webp", "img/navire-matelots-printemps.webp", "img/navire-navigateurs-automne.webp", "img/navire-navigateurs-base.webp", "img/navire-navigateurs-carnaval.webp", "img/navire-navigateurs-ete.webp", "img/navire-navigateurs-halloween.webp", "img/navire-navigateurs-hiver.webp", "img/navire-navigateurs-noel.webp", "img/navire-navigateurs-oeufs.webp", "img/navire-navigateurs-printemps.webp", "img/noel-animal-ours-polaire.webp", "img/noel-animal-renard-polaire.webp", "img/noel-animal-renne.webp", "img/noel-bateau.webp", "img/noel-bouteille.webp", "img/noel-case-01.webp", "img/noel-case-02.webp", "img/noel-case-03.webp", "img/noel-case-04.webp", "img/noel-case-05.webp", "img/noel-case-06.webp", "img/noel-case-07.webp", "img/noel-case-08.webp", "img/noel-case-09.webp", "img/noel-case-10.webp", "img/noel-case-11.webp", "img/noel-courrier.webp", "img/noel-fond-calendrier.webp", "img/noel-islande.webp", "img/noel-laponie.webp", "img/noel-perroquet-bravo.webp", "img/noel-perroquet-salut.webp", "img/noel-perroquet-tempete.webp", "img/noel-pole-nord.webp", "img/noel-porte-fermee.webp", "img/noel-porte-ouverte.webp", "img/perroquet-bravo.webp", "img/perroquet-salut.webp", "img/perroquet-tempete.webp", "img/recompense-bateau-automne.png", "img/recompense-bateau-carnaval.png", "img/recompense-bateau-ete.png", "img/recompense-bateau-halloween.png", "img/recompense-bateau-hiver.png", "img/recompense-bateau-noel.png", "img/recompense-bateau-oeufs.png", "img/recompense-bateau-printemps.png", "img/recompense-constellation.png", "img/recompense-dauphin.png", "img/recompense-kiko-automne.png", "img/recompense-kiko-carnaval.png", "img/recompense-kiko-ete.png", "img/recompense-kiko-halloween.png", "img/recompense-kiko-hiver.png", "img/recompense-kiko-noel.png", "img/recompense-kiko-oeufs.png", "img/recompense-kiko-printemps.png", "img/recompense-lanternes.png", "img/recompense-pavillon.png", "img/recompense-proue-dragon.png", "img/recompense-proue-hippocampe.png", "img/recompense-proue-phoque.png", "img/recompense-voile-automne.png", "img/recompense-voile-ete.png", "img/recompense-voile-noel.png", "img/theme-automne-bateau.webp", "img/theme-carnaval-bateau.webp", "img/theme-ete-bateau.webp", "img/theme-hiver-bateau.webp", "img/theme-noel-bateau-equipage.png", "img/theme-noel-bateau.webp", "img/theme-noel-ciel.webp", "img/theme-noel-perroquet-bravo.png", "img/theme-noel-perroquet-salut.png", "img/theme-noel-perroquet-tempete.png", "img/theme-oeufs-bateau.webp", "img/theme-printemps-bateau.webp", "img/vigies.png"]);
+/* Coordonnées du gréement des illustrations V2. Les objets affichés sont
+   déterminés par le coffre de la classe et ne dépendent pas de ces repères. */
+window.AttachesV2 = (() => {
+  // La voile de récompense remplace la petite voile arrière. La rose des vents
+  // reste visible et le fanion se déploie du côté libre du grand mât.
+  const classique = {
+    pavillon:[800/1448,14/1086,.142,0,true],
+    voile:[490/1448,661/1086,151/1448,655/1086,236/1448,326/1086],
+    proue:[1222/1448,685/1086,.151,-.11],
+    guirlande:[358/1448,787/1086,948/1448,754/1086,.143]
+  };
+  // Par thème, de gauche à droite : mât (x,y), centre et dimensions de
+  // la voile, proue (x,y), deux points d'accroche au bastingage.
+  // Les six lignes suivent les niveaux du voyage.
+  const amarrages={
+    base:[
+      null,
+      [54,2, 60,104,75,73, 161,150, 25,151,145,151],
+      [88,1, 100,107,63,70, 159,149, 26,152,146,153],
+      [95,2, 101,86,79,91, 166,145, 29,142,163,148],
+      [90,1, 99,91,64,69, 164,136, 41,133,156,135],
+      [98,0, 109,98,63,69, 171,129, 40,125,155,134]],
+    automne:[
+      [93,2, 78,103,75,72, 160,151, 34,159,153,155],
+      [58,2, 60,97,76,76, 158,156, 23,142,142,149],
+      [87,3, 95,123,59,58, 160,151, 21,150,147,152],
+      [111,2, 101,82,78,79, 163,144, 28,138,155,150],
+      [101,0, 105,90,64,63, 165,138, 35,122,158,138],
+      [105,1, 107,85,62,64, 170,127, 40,122,151,133]],
+    halloween:[
+      [87,3, 88,109,77,74, 164,155, 32,159,138,155],
+      [67,3, 66,104,74,70, 159,148, 29,149,143,148],
+      [93,3, 94,111,63,60, 160,153, 27,151,147,155],
+      [105,3, 104,86,80,80, 165,148, 28,136,163,148],
+      [102,3, 103,91,65,66, 163,138, 35,129,154,139],
+      [96,2, 106,89,65,70, 170,128, 37,125,153,131]],
+    noel:[
+      [106,2, 83,103,78,77, 161,155, 34,159,148,158],
+      [65,2, 62,105,73,71, 156,153, 22,151,137,156],
+      [88,2, 98,127,61,55, 162,153, 23,155,144,155],
+      [114,2, 106,93,76,80, 165,149, 30,143,155,151],
+      [93,3, 98,92,62,68, 166,139, 34,131,157,137],
+      [101,2, 110,101,63,60, 169,126, 40,123,157,132]],
+    hiver:[
+      [99,2, 81,113,80,73, 161,152, 32,162,150,156],
+      [63,2, 64,109,77,72, 160,151, 27,152,144,151],
+      [97,2, 102,120,64,60, 159,152, 26,154,143,155],
+      [112,2, 108,84,71,84, 166,145, 35,141,159,148],
+      [98,3, 108,91,66,68, 165,138, 35,133,153,140],
+      [103,2, 112,92,65,68, 170,124, 38,127,153,130]],
+    carnaval:[
+      [104,2, 83,107,76,78, 162,151, 36,159,150,157],
+      [68,2, 66,106,77,71, 160,153, 28,150,145,150],
+      [101,2, 98,117,60,56, 160,151, 22,151,147,151],
+      [118,2, 101,90,76,80, 166,143, 30,141,160,146],
+      [108,2, 108,85,61,64, 164,137, 35,132,153,137],
+      [99,2, 110,89,63,66, 170,128, 36,124,154,132]],
+    printemps:[
+      [104,2, 81,112,77,79, 164,156, 31,166,152,161],
+      [59,3, 56,93,79,79, 159,151, 28,144,144,152],
+      [92,3, 95,110,66,61, 161,151, 26,152,145,154],
+      [117,2, 108,86,69,83, 166,145, 29,137,159,146],
+      [100,2, 101,94,64,67, 167,136, 37,129,158,134],
+      [104,2, 109,86,66,69, 170,125, 35,119,155,130]],
+    oeufs:[
+      [102,2, 79,116,77,75, 162,155, 30,163,152,157],
+      [72,2, 61,108,76,68, 160,151, 27,149,145,149],
+      [91,2, 96,107,66,62, 160,151, 26,154,144,154],
+      [109,2, 99,91,76,79, 166,144, 33,143,159,147],
+      [101,2, 101,95,66,67, 165,138, 35,132,154,135],
+      [100,2, 109,87,63,62, 170,129, 36,124,152,132]],
+    ete:[
+      [90,2, 80,109,81,75, 162,149, 37,157,148,153],
+      [52,2, 57,100,71,72, 160,155, 29,146,146,154],
+      [108,2, 108,114,64,63, 161,150, 29,152,145,153],
+      [99,2, 97,89,76,81, 166,148, 35,141,156,150],
+      [100,2, 106,87,64,69, 165,135, 36,127,157,137],
+      [115,2, 115,98,61,66, 170,132, 38,129,153,134]]
+  };
+  const attaches = Object.fromEntries(Object.entries(amarrages).map(([theme,etapes])=>[
+    theme,etapes.map((a,n)=>{
+      if(!a)return classique;
+      const [mx,my,x,y,l,h,px,py,gx,gy,dx,dy]=a.map(v=>v/200);
+      const bas=y+h/2, biais=n===0 ? .025 : 0;
+      return {
+        // Seuls les fanions de la flotte classique flottent vers la droite.
+        pavillon:[mx,my,n===0 ? .155 : .13,0,theme==="base"],
+        voile:[x-l/2,bas-biais,x+l/2,bas,x+l/2-biais,y-h/2],
+        proue:[px,py,n===0 ? .16 : .17,-.16],
+        guirlande:[gx,gy,dx,dy,.16]
+      };
+    })
+  ]));
+  // Boucle du foulard selon le costume et la pose de Kiko.
+  const posesKiko={
+    base:{salut:{x:.725,y:.543,taille:.138},bravo:{x:.66,y:.555,taille:.14},tempete:{x:.854,y:.554,taille:.135}},
+    halloween:{salut:{x:.722,y:.55,taille:.14},bravo:{x:.66,y:.555,taille:.14},tempete:{x:.85,y:.554,taille:.135}},
+    noel:{salut:{x:.735,y:.572,taille:.138},bravo:{x:.68,y:.573,taille:.14},tempete:{x:.89,y:.574,taille:.13}}
+  };
+
+  const supports={dauphin:[.17,.95],"proue-hippocampe":[.29,.94],"proue-dragon":[.27,.93],"proue-phoque":[.44,.94]};
+  return {
+    // L'événement de Noël conserve le voilier turquoise à tous les grades.
+    // Seules les variantes explicites de la flotte ont un gréement de Noël.
+    bateau:(niveau,theme,source="")=>source.endsWith("/noel-bateau.webp")?classique:(attaches[theme]||attaches.base)[niveau],
+    broche:(pose,theme,source)=>(source.includes("noel-perroquet")?posesKiko.noel:posesKiko[theme]||posesKiko.base)[pose],
+    supports
+  };
+})();
+
+const css=document.createElement('link'); css.rel='stylesheet';css.href='grand-large/interface.css'; document.head.append(css);
 }</script>
 </head>
 <body>
@@ -8422,7 +8539,7 @@ const Ports = (() => {
     if(vues.has(ville)) return vues.get(ville);
     const p=PORTS[ville];
     if(!p) return null;
-    if(window.VersionJeu?.active){
+    if(window.VersionJeu?.active||window.VersionJeu?.v2){
       const k=ESCALES.findIndex(e=>e.v===ville);
       const image=new Image();
       image.decoding="async";
@@ -8462,8 +8579,8 @@ const Matelots = (() => {
   const eleve = n => (window.Classe ? Classe.get()?.eleves : typeof S!=="undefined" ? S.eleves : [])?.find(e=>e.n===+n) || {n};
   function portrait(e){
     if(typeof e!=="object")e=eleve(e);
-    if(window.VersionJeu?.active){
-      return `<svg class="matelot" viewBox="0 0 180 260" aria-hidden="true" focusable="false"><image href="${VersionJeu.image(identifiant(e))}" width="180" height="260"/></svg>`;
+    if(window.VersionJeu?.active||window.VersionJeu?.v2){
+      return `<svg class="matelot" viewBox="0 0 180 260" aria-hidden="true" focusable="false"><image href="${dessinJeu(identifiant(e))}" width="180" height="260"/></svg>`;
     }
     const zone=ZONES[+identifiant(e).slice(-2)-1];
     const [x,y,w,h]=zone;
@@ -8867,7 +8984,7 @@ window.Navires = (() => {
     s+=chemin("M63 255Q168 92 612 116Q805 132 958 252Q817 389 609 403Q177 419 63 255Z","url(#coque)",c.ombre,8);
     s+=chemin("M86 255Q190 117 610 137Q792 151 920 253Q791 367 610 381Q194 395 86 255Z","url(#bois)",c.or,8);
     s+=chemin("M130 255Q219 145 609 161Q769 170 873 253Q768 340 609 357Q223 372 130 255Z","url(#bordage)",c.ombre,2);
-    const xm=n===1?[355,614]:n===3?[350,650]:[290,490,699];
+    const xm=n===0?(c===matieres.base?[369,650]:[493]):n===1?[355,614]:n===3?[350,650]:[290,490,699];
     for(const x of xm){s+=ligne(x,131,x,378,c.ombre,12)+ligne(x,130,x,376,c.or,6)+chemin(`M${x-76} 128Q${x+43} 255 ${x-76} 381Q${x+108} 350 ${x+87} 252Q${x+105} 155 ${x-76} 128Z`,"url(#toile)",c.ombre,2)+medaille(c,x+27,254,25);}
     s+=`<rect x="123" y="200" width="102" height="111" rx="31" fill="${c.coque}" stroke="${c.or}" stroke-width="5"/>`;
     if(n>=4)s+=chemin("M94 197H180V314H94Q65 252 94 197Z",c.coque,c.or,5);
@@ -8883,8 +9000,11 @@ window.Navires = (() => {
   function image(n=niveau(),id=theme(),dessus=false){
     n=borne(n);id=theme(id);
     if(window.VersionJeu?.v4)return VersionJeu.image(dessus?"dessus"+(n?"-"+n:""):"flotte-"+n+"-"+id);
-    if(!n)return initial(id,dessus);
-    if(!dessus)return `img/navire-${liste[n].id}-${id}.webp`;
+    if(!n&&!window.VersionJeu?.v2)return initial(id,dessus);
+    if(!dessus){
+      const source=n?`img/navire-${liste[n].id}-${id}.webp`:initial(id);
+      return window.VersionJeu?.v2?VersionJeu.visuel(source):source;
+    }
     const cle=`${n}|${id}`;
     if(!cache.has(cle))cache.set(cle,"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(vueDessus(n,matieres[id])).replace(/'/g,"%27"));
     return cache.get(cle);
@@ -8906,6 +9026,7 @@ window.Navires = (() => {
     noel:{...amarrages[0],voile:[.282,.457, .463,.445, .455,.155]}
   };
   function accessoires(n=niveau(),id=theme()){
+    if(window.VersionJeu?.v2)return AttachesV2.bateau(borne(n),theme(id),arguments.length?"":Themes.image("bateau"));
     return (!n&&petitCap[id])||amarrages[borne(n)];
   }
   let dernier=-1,dernierTheme="";
@@ -8913,7 +9034,7 @@ window.Navires = (() => {
     const n=niveau(),id=theme(),change=n!==dernier||id!==dernierTheme;
     dernier=n;dernierTheme=id;
     document.documentElement.dataset.navire=liste[n].id;
-    document.querySelectorAll('img[data-theme-image="bateau"],img[data-theme-image="bateau-dessus"]').forEach(im=>{const src=image(n,theme(),im.dataset.themeImage==="bateau-dessus");if(im.getAttribute("src")!==src)im.src=src;});
+    document.querySelectorAll('img[data-theme-image="bateau"],img[data-theme-image="bateau-dessus"]').forEach(im=>{const src=window.VersionJeu?.v2?Themes.image(im.dataset.themeImage):image(n,theme(),im.dataset.themeImage==="bateau-dessus");if(im.getAttribute("src")!==src)im.src=src;});
     document.querySelectorAll('.theme-option[data-theme-option] img[data-theme-preview]').forEach(im=>{const src=image(n,im.closest("[data-theme-option]").dataset.themeOption);if(im.getAttribute("src")!==src)im.src=src;});
     if(change)window.dispatchEvent(new CustomEvent("navirechange",{detail:{niveau:n,navire:liste[n]}}));
   }
@@ -8939,6 +9060,10 @@ window.NoelImages = (() => {
   function src(nom){
     const n=normalise(nom);if(!n||echecs.has(n))return null;
     const chemin="img/"+n+".webp";
+    if(window.VersionJeu?.v2){
+      const fichier=VersionJeu.visuel(chemin);
+      if(fichier!==chemin)return fichier;
+    }
     if(!disponibles.has(chemin)&&!disponibles.has(n+".webp")&&!disponibles.has(n))return null;
     return window.VersionJeu?.active?dessinJeu(n):chemin;
   }
@@ -8958,7 +9083,7 @@ window.NoelImages = (() => {
   document.addEventListener("error",e=>{
     const im=e.target;if(!(im instanceof HTMLImageElement))return;
     const chemin=im.getAttribute("src")||"";
-    const nom=im.dataset.noelImage||(/^img\/noel-/.test(chemin)?normalise(chemin):null);
+    const nom=im.dataset.noelImage||(/^(?:grand-large\/)?img\/noel-/.test(chemin)?normalise(chemin.replace(/^grand-large\//,"")):null);
     if(!nom)return;
     indisponible(nom);
     if(im.dataset.noelImage)im.outerHTML=neutre(im.alt,im.className);
@@ -8968,6 +9093,17 @@ window.NoelImages = (() => {
 
 /* Dessins des écrans communs. Les deux versions gardent leurs propres sources. */
 function dessinJeu(nom, format="webp"){
+  if(window.VersionJeu?.v2){
+    const chemin=nom==="tresor"?"img/coffre-ouvert.png":"img/"+nom+"."+format;
+    const visuel=VersionJeu.visuel(chemin);
+    if(visuel!==chemin)return visuel;
+    // L'île classique et quelques éléments communs du voyage n'ont pas
+    // de variante dans les illustrations de la V2.
+    const commun=nom.replace(/^rocher[123]$/,"rocher").replace(/^halloween-pancarte$/,"pancarte");
+    if(/^(timbre|tampon|pancarte|soleil|nuage[123]|orage[12]|ciel-orage|vague-claire|vague-foncee)$/.test(commun))return "v4/illustrations/"+commun+".svg";
+    if(/^(ile|ile-carte|ile-intro|bouteille|port|port-\d\d|papier-\d\d|rocher|bouee[1-4])$/.test(commun))return "v4/illustrations/"+commun+".webp";
+    return chemin;
+  }
   return window.VersionJeu?.active ? VersionJeu.image(nom) : "img/"+nom+"."+format;
 }
 /* ---------- habillage saisonnier, indépendant du voyage et des élèves ---------- */
@@ -9014,7 +9150,9 @@ window.Themes = (() => {
       }
     }
   } catch(e){}
-  const get = id => parId.get(id===undefined ? etat.id : id);
+  // La V2 présente le thème marin par défaut, sans réécrire le choix de la classe.
+  const actuel = () => window.VersionJeu?.v2 && etat.maj<=1 ? "base" : etat.id;
+  const get = id => parId.get(id===undefined ? actuel() : id);
   function image(nom,id){
     const affiche=id===undefined;
     if(window.VersionJeu?.active){
@@ -9033,7 +9171,9 @@ window.Themes = (() => {
       if(affiche && nom==="bateau-dessus") return "v3/illustrations/dessus.webp";
       if(affiche && nom==="ciel") return "v3/illustrations/large.webp";
     }
-    if(!valide(id))id=etat.id;
+    if(!valide(id))id=actuel();
+    if(window.VersionJeu?.v2 && affiche && nom==="ciel" && window.Noel?.actif?.())id="noel";
+    if(window.VersionJeu?.v2 && affiche && nom==="bateau-dessus" && window.Noel?.actif?.())return Navires.imageDessus(0,"base");
     // Pendant les défis de l’île, Kiko garde le même costume que sur la carte.
     if(affiche && /^perroquet-(salut|bravo|tempete)$/.test(nom) && window.IleTresor?.enNoel())id="noel";
     // L'aventure de Noël habille temporairement la vue, jamais le choix enregistré.
@@ -9044,6 +9184,12 @@ window.Themes = (() => {
     // Sans illustration de Noël, le grade et la saison choisissent l'image habituelle.
     // Les neuf aperçus du sélecteur gardent toujours leur propre silhouette.
     if(window.Navires?.niveau()>0 && (nom==="bateau" || nom==="bateau-dessus"))return nom==="bateau-dessus"?Navires.imageDessus(Navires.niveau(),id):Navires.image(Navires.niveau(),id);
+    if(window.VersionJeu?.v2){
+      if(nom==="bateau"||nom==="bateau-dessus")return Navires.image(0,id,nom==="bateau-dessus");
+      if(id==="noel" && /^perroquet-(salut|bravo|tempete)$/.test(nom))return dessinJeu("theme-noel-"+nom,"png");
+      if(id!=="base" && id!=="halloween" && nom==="ciel")return dessinJeu("theme-"+id+"-ciel");
+      return id==="halloween" && imagesHalloween.has(nom)?dessinJeu("halloween-"+nom,"png"):dessinJeu(nom);
+    }
     if(id==="noel" && nom==="bateau")return "img/theme-noel-bateau-equipage.png";
     if(id==="noel" && /^perroquet-(salut|bravo|tempete)$/.test(nom))return `img/theme-noel-${nom}.png`;
     if(id!=="base" && id!=="halloween" && (nom==="ciel" || nom==="bateau"))return `img/theme-${id}-${nom}.webp`;
@@ -9064,7 +9210,7 @@ window.Themes = (() => {
   }
   function selection(){
     document.querySelectorAll(".theme-option[data-theme-option]").forEach(label=>{
-      const active=label.dataset.themeOption===etat.id;
+      const active=label.dataset.themeOption===actuel();
       label.classList.toggle("selectionne",active);
       const input=label.querySelector("input");if(input)input.checked=active;
     });
@@ -9072,13 +9218,16 @@ window.Themes = (() => {
   }
   function applique(){
     const theme=get(), root=document.documentElement;
-    root.dataset.theme=etat.id;
+    root.dataset.theme=theme.id;
     Object.entries(theme.palette).forEach(([k,v])=>root.style.setProperty("--"+k,v));
-    root.style.setProperty("--theme-ciel",`url("${image("ciel")}")`);
-    root.style.setProperty("--theme-pancarte",`url("${image("pancarte")}")`);
+    // La feuille externe de la V2 est dans un sous-dossier, l'URL de ses
+    // variables doit donc être résolue depuis la page du jeu.
+    const decor=nom=>window.VersionJeu?.v2?new URL(image(nom),document.baseURI).href:image(nom);
+    root.style.setProperty("--theme-ciel",`url("${decor("ciel")}")`);
+    root.style.setProperty("--theme-pancarte",`url("${decor("pancarte")}")`);
     const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme.palette.nuit;
     imagesDans(document);selection();
-    window.dispatchEvent(new CustomEvent("themechange",{detail:{id:etat.id,theme}}));
+    window.dispatchEvent(new CustomEvent("themechange",{detail:{id:theme.id,theme}}));
   }
   function recoit(d){ const suivant=propre(d);if(!plusRecent(etat,suivant))return;etat=suivant;memorise();applique(); }
   const pret = Promise.resolve().then(async()=>{
@@ -9123,7 +9272,7 @@ window.Themes = (() => {
   function rendSelecteur(conteneur){
     conteneur.oninput=conteneur.onchange=conteneur.onclick=null;
     const groupe="theme-"+(++numero);
-    conteneur.innerHTML=`<div class="theme-selecteur"><p class="note">Choisis le décor de la période. Il s’applique immédiatement et reste sélectionné au prochain démarrage. Le téléphone et l’écran reliés partagent le même choix.</p><fieldset class="theme-grille"><legend class="theme-legende">Choisir une thématique</legend>${liste.map(t=>`<label class="theme-option" data-theme-option="${t.id}"><input type="radio" name="${groupe}" value="${t.id}" ${t.id===etat.id?"checked":""}><span class="theme-apercu" aria-hidden="true" style="--apercu-mer:${t.palette.mer};--apercu-accent:${t.palette.soleil};--apercu-fond:${t.palette.ecume};--apercu-ciel:url('${image("ciel",t.id)}')"><img class="theme-apercu-bateau" data-theme-preview src="${image("bateau",t.id)}" alt=""><span class="theme-icone">${t.icone}</span></span><span class="theme-nom">${t.nom}</span><span class="theme-description">${t.description}</span><span class="theme-coche" aria-hidden="true">✓</span></label>`).join("")}</fieldset><p class="theme-statut" role="status" aria-live="polite"></p></div>`;
+    conteneur.innerHTML=`<div class="theme-selecteur"><p class="note">Choisis le décor de la période. Il s’applique immédiatement et reste sélectionné au prochain démarrage. Le téléphone et l’écran reliés partagent le même choix.</p><fieldset class="theme-grille"><legend class="theme-legende">Choisir une thématique</legend>${liste.map(t=>`<label class="theme-option" data-theme-option="${t.id}"><input type="radio" name="${groupe}" value="${t.id}" ${t.id===actuel()?"checked":""}><span class="theme-apercu" aria-hidden="true" style="--apercu-mer:${t.palette.mer};--apercu-accent:${t.palette.soleil};--apercu-fond:${t.palette.ecume};--apercu-ciel:url('${image("ciel",t.id)}')"><img class="theme-apercu-bateau" data-theme-preview src="${image("bateau",t.id)}" alt=""><span class="theme-icone">${t.icone}</span></span><span class="theme-nom">${t.nom}</span><span class="theme-description">${t.description}</span><span class="theme-coche" aria-hidden="true">✓</span></label>`).join("")}</fieldset><p class="theme-statut" role="status" aria-live="polite"></p></div>`;
     if(window.AmbianceSonore){
       conteneur.querySelector('.theme-grille').insertAdjacentHTML('beforebegin',`<fieldset class="theme-musique"><legend>Musique et vagues</legend><label class="theme-musique-interrupteur"><input type="checkbox" role="switch" data-ambiance-actif><span>Activer la musique et les vagues</span><b data-ambiance-etat></b></label><div class="theme-musique-volume"><label for="${groupe}-volume">Volume</label><output for="${groupe}-volume"></output><input id="${groupe}-volume" type="range" min="0" max="100" step="1" data-ambiance-volume aria-describedby="${groupe}-musique-note"></div><p id="${groupe}-musique-note">Un seul volume pour la musique et les vagues. À 0 %, les deux sont silencieuses. Ce réglage est partagé avec le téléphone et l’écran.</p></fieldset>`);
       selectionMusique();
@@ -9141,7 +9290,7 @@ window.Themes = (() => {
     // Cliquer le thème déjà affiché constitue aussi un choix explicite de période.
     conteneur.onclick=e=>{
       const input=e.target.closest('input[type="radio"]');
-      if(input&&input.value===etat.id&&etat.maj<=1)choisir(input.value);
+      if(input&&input.value===actuel()&&etat.maj<=1)choisir(input.value);
     };
     selection();
   }
@@ -9173,7 +9322,7 @@ window.Themes = (() => {
   window.addEventListener("ambiancechange",selectionMusique);
   window.addEventListener("noel-change",applique);
   window.addEventListener("noel-images-change",applique);
-  return {liste,actuel:()=>etat.id,choix:()=>({id:etat.id,explicite:etat.maj>1}),get,image,valide,choisir,rendSelecteur,ouvre,pret};
+  return {liste,actuel,choix:()=>({id:actuel(),explicite:etat.maj>1}),get,image,valide,choisir,rendSelecteur,ouvre,pret};
 })();
 
 /* Une coque pour toute la classe. Les réponses individuelles ne sont jamais
@@ -9388,7 +9537,8 @@ const KrakenMer = (() => {
     const rotation=immersion*.48+(etat.coque<=1?-.085:etat.coque===2?-.025:0)+vivant+(calme?0:Math.sin(now/47)*coup*.105);
     const f={...o,now,calme,palette:palette(o.theme),presence:borne(presence),coup,rotation,
       x:o.x+(calme?0:Math.sin(now/31)*coup*o.w*.027),y:(calme?o.mer+38*o.w/290-8:o.y)+immersion*(o.h+o.w*.15)+(etat.coque===0&&!immersion?o.w*.038:0),
-      alpha:1-doux((immersion-.65)/.35),immersion,coque:etat.coque,phase:passage?.type||etat.phase,effet:effet?.type||null};
+      alpha:1-doux((immersion-.65)/.35),immersion,coque:etat.coque,phase:passage?.type||etat.phase,effet:effet?.type||null,
+      tempsImpact:effet?.type==="impact" ? (now-effet.debut)/1000 : null};
     // Le roulis d'un coup ne coupe pas la coque au bord du canvas.
     // Seul le naufrage autorise le bateau à passer sous cette limite.
     if(!immersion)f.y=Math.min(f.y,o.H-4-Math.abs(Math.sin(rotation))*o.w*.5);
@@ -9523,7 +9673,9 @@ const KrakenMer = (() => {
     if(!f)return;const c=f.palette,s=f.w/300;
     // Anneaux d'écume ancrés à la mer et fragments flottants après le naufrage.
     if(f.presence>.05||f.immersion){g.save();g.globalAlpha=.45;g.strokeStyle=c.ecume;g.lineWidth=2*s;for(let i=0;i<3;i++){const q=f.calme?.45:((f.now/1800+i/3)%1);g.globalAlpha=(1-q)*.42;g.beginPath();g.ellipse(f.x+(i-1)*f.w*.45,f.mer+28*s,f.w*(.12+q*.24),s*(4+q*8),0,0,Math.PI*2);g.stroke();}g.restore();}
-    dessineDebris(g,f);
+    if(!f.epaveIllustree){
+      dessineDebris(g,f);
+    }
     for(const p of particules){const a=1-p.age/p.vie;g.save();g.translate(p.x,p.y);g.rotate(p.rotation);g.globalAlpha=a;
       if(p.type==="bois"){g.fillStyle="#E5B56D";g.strokeStyle="#714626";g.lineWidth=s;g.beginPath();g.moveTo(-p.taille*1.8,-p.taille*.4);g.lineTo(p.taille*1.6,-p.taille*.2);g.lineTo(p.taille,.55*p.taille);g.lineTo(-p.taille*1.5,.35*p.taille);g.closePath();g.fill();g.stroke();}
       else if(p.type==="fumee"){g.globalAlpha=a*.28;g.fillStyle="#DAE2EB";g.beginPath();g.arc(0,0,p.taille*(1+p.age*.7),0,Math.PI*2);g.fill();}
@@ -9827,7 +9979,10 @@ let DEMO = false, avantDemo = null;
 function sauve(){
   if (DEMO) return;
   memoriseCoursNovembre(S);
-  S.maj = Date.now();
+  // La copie locale précède l’écriture en base. Si l’horloge recule entre
+  // deux étapes, la dernière doit encore l’emporter après un rechargement.
+  const suivante = Number(S.maj)+1;
+  S.maj = Math.max(Date.now(), Number.isSafeInteger(suivante) ? suivante : 0);
   lsSet("bateau-ecole-etat", JSON.stringify(S));
   clearTimeout(saveTimer);
   // Conserve l'état au moment de la sauvegarde, même si une démo commence avant l'écriture.
@@ -10008,7 +10163,7 @@ const Mer = (() => {
   // réactive l'observateur. Appliquer la nouvelle taille au prochain dessin.
   const recadre=()=>{taille();if(typeof ajusteMer==="function")ajusteMer();};
   if(typeof ResizeObserver!=="undefined"){
-    if(window.VersionJeu?.active){
+    if(window.VersionJeu?.active || window.VersionJeu?.v2){
       // L'écran du tableau est masqué pendant le choix du rôle. Sous WebKit,
       // attendre sa première mise en page avant de mesurer le canevas.
       const tailleVisible=new ResizeObserver(()=>requestAnimationFrame(recadre));
@@ -10078,7 +10233,8 @@ const Mer = (() => {
     const theme=Themes.get(), original=theme.id==="base";
     const noel=!!window.Noel?.actif?.();
     // Même horloge, même géométrie des questions et du combat pour les deux rendus.
-    if(window.Voyage3D?.traversee({cv,g,W,H,st,mer,s,combat,now,theme,noel,port,etiquette})){
+    if(window.GrandLarge?.traversee({cv,g,W,H,st,mer,s,combat,now,theme,noel,port,etiquette,cadre,images:IMG}) ||
+       window.Voyage3D?.traversee({cv,g,W,H,st,mer,s,combat,now,theme,noel,port,etiquette})){
       requestAnimationFrame(frame);
       return;
     }
@@ -10590,7 +10746,15 @@ async function verifArrivee(){
   if(window.NoelVoyage?.actif()){
     if(!Object.values(NoelVoyage.get().escales).some(e=>e.commenceeLe&&!e.termineeLe))return false;
     enJeu=true;rituelEnCours=false;chrono(false);document.body.classList.remove("rituel-en-cours");
-    const generation=GEN;await NoelVoyageUI.parcoursEscale(layer);
+    const generation=GEN;
+    // Reprendre une ancienne escale ne remplace pas le rituel du 18. Après son
+    // bilan, enchaîner les arrêts dus, y compris si on reprend après une pause.
+    const poursuivre=NoelVoyage.jourDuPole() && (DEMO || (S.journal||[]).some(j=>
+      (j.type==="tresor" || j.type==="tempete") && jourJeu(new Date(j.d))===Noel.date()));
+    // « Retour à l'accueil » interrompt la suite et laisse cet arrêt à reprendre.
+    do {
+      if(!await NoelVoyageUI.parcoursEscale(layer))break;
+    } while(generation===GEN && poursuivre && NoelVoyage.escaleDue());
     if(generation===GEN){enJeu=false;accueil();}return true;
   }
   const a=rythmeVoyage(S).arrivee;
@@ -11410,6 +11574,70 @@ function rendR(){
   }
 }
 let filtreBanque={texte:"",type:"toutes",date:""};
+// La fiche de la V2 reste indépendante du chapitre ouvert et des filtres.
+// Le brouillon ne rejoint la banque qu'au clic sur Enregistrer.
+function editeQuestionV2(c,q,creation){
+  const d=document.createElement("dialog");
+  d.className="fq-editeur";
+  d.setAttribute("aria-labelledby","fq-titre");
+  const chapitre=S.notions.find(n=>n.id===q.n);
+  const choix=Object.entries(MATIERES).map(([m,matiere])=>{
+    const notions=S.notions.filter(n=>n.m===m);
+    if(!notions.length)return "";
+    return `<optgroup label="${esc(matiere.nom)}">${notions.map(n=>`<option value="${esc(n.id)}">${esc([n.s,n.t].filter(Boolean).join(" · "))}</option>`).join("")}</optgroup>`;
+  }).join("");
+  d.innerHTML=`<header><h3 id="fq-titre">${creation?"Créer":"Modifier"} une question</h3>
+    ${chapitre?`<p>${esc([MATIERES[chapitre.m]?.nom,chapitre.t].filter(Boolean).join(" · "))}</p>`:""}</header>
+    <div class="fq-contenu">
+      <div class="form-q fq-saisie">
+        ${chapitre?"":`<label for="fq-chapitre">Chapitre</label><select id="fq-chapitre" required><option value="">Choisir un chapitre</option>${choix}</select>`}
+        <label for="fq-t">Question</label>
+        <textarea id="fq-t" rows="2" maxlength="280" placeholder="Écris la question à poser à la classe…">${esc(q.q)}</textarea>
+        <fieldset><legend>Réponses</legend><p>Propose 2 à 4 réponses et coche la bonne.</p>
+        <div class="opts">${[0,1,2,3].map(k=>`<div class="fq-option">
+          <label><input type="radio" name="fq-ok" value="${k}" ${q.ok===k?"checked":""} aria-label="Bonne réponse ${LET[k]}"><b>${LET[k]}</b></label>
+          <input type="text" id="fq-c${k}" aria-label="Réponse ${LET[k]}" value="${esc(q.c[k]||"")}" placeholder="${k<2?"Réponse":"Réponse facultative"}" maxlength="90">
+        </div>`).join("")}</div></fieldset>
+        <label for="fq-truc">Le truc de Kiko <small>Facultatif</small></label>
+        <textarea id="fq-truc" rows="2" maxlength="220" placeholder="Une astuce à révéler après la réponse…">${esc(q.truc||trucDe(q))}</textarea>
+        <label for="fq-date">Date de la leçon <small>Facultatif</small></label>
+        <input type="date" id="fq-date" value="${esc(q.le||"")}">
+      </div>
+      <details class="fq-apercu" open><summary>Aperçu de la question</summary>
+        <div class="fq-rendu"></div><p class="fq-aide">Pour une fraction, saisis 3/4 pour afficher ${texteMath("3/4")}.</p>
+      </details>
+    </div>
+    <footer><p class="fq-erreur" role="alert"></p>
+      <button class="btn" data-annule="1">Annuler</button>
+      <button class="btn prim" data-save="${esc(q.id)}">Enregistrer</button>
+    </footer>`;
+  // Réutiliser la zone du chapitre conserve les sélecteurs et la validation
+  // de l'éditeur existant, y compris si un filtre masque ce chapitre.
+  const zone=c.querySelector(`[data-form="${CSS.escape(q.n)}"]`)||document.createElement("div");
+  const parent=zone.parentElement;
+  zone.dataset.form=q.n;
+  zone._q=q;
+  c.querySelector(".banque-questions").prepend(d);
+  zone.append(...d.childNodes);d.append(zone);
+  const apercu=()=>{
+    const question=zone.querySelector("#fq-t").value.trim(),truc=zone.querySelector("#fq-truc").value.trim();
+    const ok=+zone.querySelector('[name="fq-ok"]:checked').value;
+    const reponses=[0,1,2,3].map(k=>zone.querySelector("#fq-c"+k).value.trim());
+    zone.querySelector(".fq-erreur").textContent="";
+    zone.querySelector(".fq-rendu").innerHTML=`
+      <p class="fq-enonce">${question?texteMath(question):"Ta question apparaîtra ici."}</p>
+      <ul>${reponses.map((v,k)=>v?`<li class="${k===ok?"fq-juste":""}"><b>${LET[k]}</b><span>${texteMath(v)}</span>${k===ok?'<small>✓ Bonne réponse</small>':""}</li>`:"").join("")}</ul>
+      ${truc?`<p class="fq-astuce"><b>Le truc de Kiko</b>${texteMath(truc)}</p>`:""}`;
+  };
+  zone.oninput=apercu;
+  d.onclose=()=>{
+    zone.oninput=null;zone.replaceChildren();delete zone._q;
+    if(parent?.isConnected)parent.append(zone);
+    d.remove();
+  };
+  d.onkeydown=e=>e.stopPropagation();
+  apercu();d.showModal();
+}
 function filtreQuestionsBanque(c){
   const normal=t=>String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
   let visibles=0;
@@ -11441,7 +11669,7 @@ function rendQuestions(c){
       <button class="btn mer" data-add="${esc(n.id)}">Ajouter une question</button><div data-form="${esc(n.id)}"></div></details>`;
   };
   const dateBanque = new Date(Object.values(COURS).filter(c=>c.disponible!==false).map(c=>c.date).sort().pop()+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
-  c.innerHTML = `<div class="banque-questions"><p class="note">Banque vérifiée avec les diaporamas de classe jusqu’au ${esc(dateBanque)}. Ouvre un chapitre, puis coche les questions à utiliser dans les rituels.</p>
+  c.innerHTML = `<div class="banque-questions">${window.VersionJeu?.v2?'<div class="fq-entete"><h3>Banque de questions</h3><button class="btn prim" id="banque-creer" aria-haspopup="dialog">Créer une question</button></div>':""}<p class="note">Banque vérifiée avec les diaporamas de classe jusqu’au ${esc(dateBanque)}. Ouvre un chapitre, puis coche les questions à utiliser dans les rituels.</p>
     <div class="banque-filtres"><label>Rechercher<input type="search" id="banque-recherche" value="${esc(filtreBanque.texte)}" placeholder="Question, réponse ou chapitre…"></label><label>Afficher<select id="banque-filtre">${[["toutes","Toutes les questions"],["selectionnees","Sélectionnées"],["personnalisees","Personnalisées"],["ratees","À reprendre : moins de 65 % la dernière fois"]].map(([v,t])=>`<option value="${v}" ${filtreBanque.type===v?"selected":""}>${t}</option>`).join("")}</select></label><label>Leçon du<input type="date" id="banque-date" value="${esc(filtreBanque.date)}"></label><button class="btn" id="banque-effacer">Effacer les filtres</button></div>
     <p id="banque-resultats" role="status"></p><p class="banque-total" aria-live="polite"></p>
     ${Object.entries(MATIERES).map(([id,m])=>{ const ns=S.notions.filter(n=>n.m===id); if(!ns.length) return "";
@@ -11485,7 +11713,11 @@ function rendQuestions(c){
       toast("Copie créée, désactivée jusqu'à ta sélection.");return;
     }
     if (t.dataset.del){ if(!t.dataset.sur){ t.dataset.sur=1; t.textContent="Sûr ?"; return; } S.questions=S.questions.filter(q=>q.id!==t.dataset.del); sauve(); rendQuestions(c); }
-    if (t.dataset.add||t.dataset.ed){ const q = t.dataset.ed ? S.questions.find(x=>x.id===t.dataset.ed) : {id:"u"+Date.now().toString(36),n:t.dataset.add,q:"",c:["","","",""],ok:0,active:true};
+    if (t.dataset.add||t.dataset.ed||t.id==="banque-creer"){ const q = t.dataset.ed ? S.questions.find(x=>x.id===t.dataset.ed) : {id:"u"+Date.now().toString(36),n:t.dataset.add||"",q:"",c:["","","",""],ok:0,active:true};
+      if(window.VersionJeu?.v2){
+        if(!S.notions.length){c.querySelector("#nn-t").focus();toast("Crée d’abord un chapitre.");return;}
+        editeQuestionV2(c,q,!t.dataset.ed);return;
+      }
       c.querySelectorAll("[data-form]").forEach(el=>el.innerHTML="");
       const zone = c.querySelector(`[data-form="${CSS.escape(q.n)}"]`); zone.innerHTML = `<div class="form-q">
         <label for="fq-t">Question</label><textarea id="fq-t" rows="2" maxlength="280">${esc(q.q)}</textarea>
@@ -11501,16 +11733,23 @@ function rendQuestions(c){
       };
       apercu();zone.querySelector(".fq-apercu").open=!!zone.querySelector(".fq-rendu .fraction");
       zone.oninput=apercu;zone._q = q; }
-    if (t.dataset.annule){ t.closest("[data-form]").innerHTML=""; }
+    if (t.dataset.annule){const editeur=t.closest(".fq-editeur");if(editeur)editeur.close();else t.closest("[data-form]").innerHTML=""; }
     if (t.dataset.save){ const zone=t.closest("[data-form]"), q=zone._q;
       const txt=zone.querySelector("#fq-t").value.trim(); const ch=[0,1,2,3].map(k=>zone.querySelector("#fq-c"+k).value.trim());
       const ok=+(zone.querySelector('input[name="fq-ok"]:checked')||{value:0}).value;
-      if(!txt){ toast("Écris la question."); return; }
-      if(!ch[ok]){ toast("La bonne réponse est vide."); return; }
+      const invalide=(message,champ)=>{
+        const erreur=zone.querySelector(".fq-erreur");
+        if(!erreur)return toast(message);
+        erreur.textContent=message;zone.querySelector(champ).focus();
+      };
+      const chapitre=zone.querySelector("#fq-chapitre");
+      if(chapitre&&!chapitre.value)return invalide("Choisis un chapitre.","#fq-chapitre");
+      if(!txt)return invalide("Écris la question.","#fq-t");
+      if(!ch[ok])return invalide("La bonne réponse est vide.","#fq-c"+ok);
       const garde=[]; let nok=0; ch.forEach((v,k)=>{ if(v){ if(k===ok) nok=garde.length; garde.push(v); } });
-      if(garde.length<2){ toast("Il faut au moins 2 réponses."); return; }
+      if(garde.length<2)return invalide("Il faut au moins 2 réponses.","#fq-c"+ch.indexOf(""));
       const tr=(zone.querySelector("#fq-truc")?.value||"").trim();
-      const nq={id:q.id,n:q.n,q:txt,c:garde,ok:nok,active:q.active!==false}; if(tr && tr!==trucDe({id:q.id,q:txt})) nq.truc=tr; const i=S.questions.findIndex(x=>x.id===q.id);
+      const nq={id:q.id,n:chapitre?.value||q.n,q:txt,c:garde,ok:nok,active:q.active!==false}; if(tr && tr!==trucDe({id:q.id,q:txt})) nq.truc=tr; const i=S.questions.findIndex(x=>x.id===q.id);
       nq.le = zone.querySelector("#fq-date").value || undefined; if(!nq.le) delete nq.le; // une question ajoutée compte comme une leçon récente
       if(i>=0) S.questions[i]=nq; else S.questions.push(nq);
       delete S.stats.q[q.id]; sauve(); rendQuestions(c); toast("Question enregistrée."); }
@@ -11549,7 +11788,7 @@ function etoiles(g){ return `<span class="etoiles" aria-label="${g+1} étoile${g
 
 /* ---------- carnet de voyage : passeport + album ---------- */
 const dateCourte = d => { try { return new Date(d).toLocaleDateString("fr-FR",{day:"numeric",month:"short"}); } catch(e){ return ""; } };
-const imgEscale = k => dessinJeu("escale"+String(k===ESCALES.length-1?0:k).padStart(2,"0"));
+const imgEscale = k => dessinJeu("escale"+(window.VersionJeu?.v2?String(k):String(k===ESCALES.length-1?0:k)).padStart(2,"0"));
 function htmlPasseport(aTamponner){
   S.tampons = S.tampons||{};
   return `<div class="passeport">${ESCALES.slice(1).map((e,i)=>{ const k=i+1; const fait=S.tampons[k]; const atteint=S.escalesVues.includes(k);
@@ -14146,14 +14385,29 @@ const Preparation = (()=>{
     const brouillons={};
     const d=panneau(`<h2>Préparer la prochaine séance</h2><div id="prep-corps"></div>`,"preparation");
     const z=d.querySelector("#prep-corps");
+    // Les épingles et l'annulation restent propres à cette fenêtre et à son mode.
+    const atelier=window.AtelierQuestions?.(z);
+    function nouveauTirage(objectif=s.objectif, nb=nombre){
+      const gardees=atelier?.avantTirage(s,nombre)||[];
+      const ids=new Set(gardees.map(q=>q.id));
+      const source=ids.size ? {...etat,questions:etat.questions.filter(q=>!ids.has(q.id))} : etat;
+      s.objectif=objectif;
+      nombre=Math.max(nb,gardees.length);
+      const nouvelles=tire(source,objectif,nombre-gardees.length,s.notions,s.filtres);
+      // Garder les questions épinglées à leur rang quand le nouveau tirage le permet.
+      for(const q of gardees)nouvelles.splice(s.questions.indexOf(q),0,q);
+      s.questions=nouvelles;
+      rend();
+    }
     const disponibles=()=>etat.questions.filter(q=>questionActive(q,etat)&&q.c.length>=2&&(!s.notions.length||s.notions.includes(q.n)));
     function filtresHTML(f,prefixe){
-      const ns=etat.notions.filter(n=>disponibles().some(q=>q.n===n.id));
+      const ids=new Set(disponibles().map(q=>q.n));
+      const ns=etat.notions.filter(n=>ids.has(n.id));
       const options=(items,val)=>items.map(([k,t])=>`<option value="${esc(k)}" ${val===k?"selected":""}>${esc(t)}</option>`).join("");
       const dansMatiere=ns.filter(n=>!f.matiere||n.m===f.matiere);
       return `<div class="prep-filtres">
-        <label>Matière<select id="${prefixe}-matiere" data-filtre="matiere"><option value="">Toutes les matières</option>${options(Object.entries(MATIERES).filter(([k])=>ns.some(n=>n.m===k)).map(([k,m])=>[k,m.nom]),f.matiere)}</select></label>
-        <label>Sous-matière<select id="${prefixe}-sous" data-filtre="sous"><option value="">Toutes les sous-matières</option>${options([...new Set(dansMatiere.map(n=>n.s).filter(Boolean))].map(t=>[t,t]),f.sous)}</select></label>
+        <label>Matière<select id="${prefixe}-matiere" data-filtre="matiere"><option value="">${atelier?"Toutes":"Toutes les matières"}</option>${options(Object.entries(MATIERES).filter(([k])=>ns.some(n=>n.m===k)).map(([k,m])=>[k,m.nom]),f.matiere)}</select></label>
+        <label>Sous-matière<select id="${prefixe}-sous" data-filtre="sous"><option value="">${atelier?"Toutes":"Toutes les sous-matières"}</option>${options([...new Set(dansMatiere.map(n=>n.s).filter(Boolean))].map(t=>[t,t]),f.sous)}</select></label>
         <label>Chapitre<select id="${prefixe}-chapitre" data-filtre="chapitre"><option value="">Tous les chapitres</option>${options(dansMatiere.filter(n=>!f.sous||n.s===f.sous).map(n=>[n.id,n.t]),f.chapitre)}</select></label>
         <label>Rechercher<input type="search" id="${prefixe}-texte" data-filtre="texte" value="${esc(f.texte)}" placeholder="Un mot dans la question ou la réponse"></label></div>`;
     }
@@ -14166,6 +14420,7 @@ const Preparation = (()=>{
       const n=disponibles().filter(q=>correspond(q,etat,s.filtres)).length;
       z.querySelector("#prep-disponibles").textContent=`${n} question${n>1?"s":""} disponible${n>1?"s":""}${n?"":". Élargis les filtres ou active des questions dans la banque."}`;
       z.querySelector('[data-prep="tirer"]').disabled=!n;
+      atelier?.compte(s,n,nombre);
     }
     function noticeVendredi(){
       if(window.NoelVoyage?.actif()){
@@ -14203,6 +14458,7 @@ const Preparation = (()=>{
       rendChoix();box.querySelector("select").focus();
     }
     function rend(){
+      const defilement=atelier?.position();
       z.innerHTML=`<div class="prep-champs"><label>Type de séance<select id="prep-mode">${Object.entries(MODES).map(([k,t])=>`<option value="${k}" ${s.mode===k?"selected":""}>${t}</option>`).join("")}</select></label><label>Date de la séance<input type="date" id="prep-date" value="${esc(s.date)}"></label><label>Objectif<select id="prep-objectif">${Object.entries(OBJECTIFS).map(([k,t])=>`<option value="${k}" ${s.objectif===k?"selected":""}>${t}</option>`).join("")}</select></label><label>Questions<input id="prep-nb" type="number" min="1" max="15" value="${nombre}"></label><label>Fin de séance<select id="prep-recompense"><option value="podium" ${s.recompense!=="collectif"?"selected":""}>Podium avec ex æquo</option><option value="collectif" ${s.recompense==="collectif"?"selected":""}>Bilan collectif</option></select></label></div>
         <p class="note">Les prochaines séances sont préparées automatiquement avec les leçons récentes, des révisions et les notions à reprendre. Tu peux garder cette sélection ou la modifier. Une séance que tu enregistres reste prioritaire, jusqu’à son utilisation.</p>
         ${s.automatique?`<p class="prep-info">Cette séance est déjà prête. Tu n’as rien à enregistrer si elle te convient.</p>`:""}
@@ -14217,6 +14473,7 @@ const Preparation = (()=>{
         <ol class="prep-liste">${s.questions.map((q,i)=>`<li><span class="note">${esc(etat.notions.find(n=>n.id===q.n)?.t||q.n)}</span><b>${texteMath(q.q)}</b><span>Réponse : ${texteMath(q.c[q.ok])}</span><div class="prep-actions"><button class="btn petit" data-prep="haut" data-i="${i}" aria-label="Monter la question ${i+1}" ${i===0?"disabled":""}>↑</button><button class="btn petit" data-prep="bas" data-i="${i}" aria-label="Descendre la question ${i+1}" ${i===s.questions.length-1?"disabled":""}>↓</button><button class="btn petit" data-prep="remplacer" data-i="${i}">Remplacer</button></div></li>`).join("")}</ol>
         ${!s.questions.length?`<p>Aucune question sélectionnée pour cet objectif. Active des questions dans la banque ou choisis toutes les notions.</p>`:""}
         <p id="prep-message" role="status"></p><div class="ligne"><button class="btn prim" data-prep="sauver" ${!s.questions.length?"disabled":""}>Enregistrer mon choix</button>${ancien&&!ancien.automatique?`<button class="btn" data-prep="effacer">Revenir à la préparation automatique</button>`:""}</div>`;
+      atelier?.affiche(s,etat,nombre,defilement);
       majCompte();noticeVendredi();
     }
     z.oninput=e=>{if(e.target.id==="prep-texte"){s.filtres.texte=e.target.value;majCompte();}};
@@ -14226,14 +14483,12 @@ const Preparation = (()=>{
       if(e.target.id==="prep-mode"){
         brouillons[s.mode]=s;const mode=e.target.value;ancien=get(mode);
         s=brouillons[mode] || ancien || {...copieJeu(s),id:idVoyage(),mode};
-        s.filtres ||= {matiere:"",sous:"",chapitre:"",texte:""};nombre=s.questions.length;rend();
+        s.filtres ||= {matiere:"",sous:"",chapitre:"",texte:""};nombre=s.questions.length||nombre;rend();
       }
       if(e.target.id==="prep-date"){s.date=e.target.value;noticeVendredi();}
       if(e.target.id==="prep-groupe") s.groupe=e.target.checked ? opt.eleves.slice() : [];
       if(e.target.id==="prep-objectif" || e.target.id==="prep-nb"){
-        s.objectif=z.querySelector("#prep-objectif").value;
-        nombre=Math.max(1,Math.min(15,+z.querySelector("#prep-nb").value||6));
-        s.questions=tire(etat,s.objectif,nombre,s.notions,s.filtres);rend();
+        nouveauTirage(z.querySelector("#prep-objectif").value,Math.max(1,Math.min(15,+z.querySelector("#prep-nb").value||6)));
       }
     };
     z.onclick=async e=>{
@@ -14242,7 +14497,8 @@ const Preparation = (()=>{
       if(a==="haut"||a==="bas"){const j=i+(a==="haut"?-1:1);[s.questions[i],s.questions[j]]=[s.questions[j],s.questions[i]];rend();}
       if(a==="toutes"){s.notions=[];s.questions=tire(etat,s.objectif,nombre,[],s.filtres);rend();}
       if(a==="classe"){s.groupe=[];rend();}
-      if(a==="tirer"){s.questions=tire(etat,s.objectif,nombre,s.notions,s.filtres);rend();}
+      if(a==="tirer"){nouveauTirage();atelier?.voirTirage();}
+      if(a==="annuler-tirage" && atelier){nombre=atelier.annule(s);rend();}
       if(a==="filtres-effacer"){s.filtres={matiere:"",sous:"",chapitre:"",texte:""};rend();}
       if(a==="remplacer") remplacement(i);
       if(a==="chapitres"){
@@ -14250,7 +14506,8 @@ const Preparation = (()=>{
         d.querySelector('h2').textContent='Chapitres à réviser';
         await editeChapitres(ed,async()=>{
           etat=await banque();
-          const ns=etat.notions.filter(n=>disponibles().some(q=>q.n===n.id));
+          const ids=new Set(disponibles().map(q=>q.n));
+          const ns=etat.notions.filter(n=>ids.has(n.id));
           if(!ns.some(n=>n.m===s.filtres.matiere))s.filtres.matiere='';
           if(!ns.some(n=>(!s.filtres.matiere||n.m===s.filtres.matiere)&&n.s===s.filtres.sous))s.filtres.sous='';
           if(!ns.some(n=>n.id===s.filtres.chapitre))s.filtres.chapitre='';
@@ -14485,7 +14742,13 @@ const Competition = (() => {
     enregistre(propose(l,h));
     return true;
   }
-  function drapeau(id){const r=role(id);return `<span class="eq-pavillon" style="--eq:${r.couleur}" aria-hidden="true">${iconeLucide(r.icone)}</span>`;}
+  function drapeau(id){
+    const r=role(id);
+    if(window.VersionJeu?.v2 && (id==="vigies"||id==="cartographes")){
+      return `<span class="eq-pavillon" style="--eq:${r.couleur};background:none;clip-path:none" aria-hidden="true"><img src="${dessinJeu(id,"png")}" alt="" style="width:100%;height:100%;object-fit:contain"></span>`;
+    }
+    return `<span class="eq-pavillon" style="--eq:${r.couleur}" aria-hidden="true">${iconeLucide(r.icone)}</span>`;
+  }
   function carte(g,detail=false){
     const r=role(g.id),actifs=new Set(liste().map(e=>e.n)),membres=g.membres.filter(n=>actifs.has(n));
     return `<article class="eq-carte" style="--eq:${r.couleur}">${drapeau(g.id)}<h2>${esc(r.nom)}</h2><p class="eq-effectif">${membres.length} matelot${membres.length>1?"s":""}</p><p>${esc(r.mission)}</p><ul class="eq-membres">${membres.map(n=>`<li>${Matelots.portrait(n)}<span>${esc(nom(n))}</span></li>`).join("")}</ul>${detail?`<p class="eq-devise">${esc(r.devise)}</p>`:""}</article>`;
@@ -14600,7 +14863,7 @@ window.CoffreUI = (() => {
   // Une seule source de vérité pour la collection, le coffre et les accessoires portés.
   const objets = window.Coffre.CATALOGUE;
   const cible=o=>o?.cible==="kiko"?"kiko":"bateau";
-  const imageObjet=o=>window.VersionJeu?.active?dessinJeu("recompense-"+o.id):o?.image||`img/recompense-${o.id}.png`;
+  const imageObjet=o=>window.VersionJeu?.active||window.VersionJeu?.v2?dessinJeu("recompense-"+o.id,"png"):o?.image||`img/recompense-${o.id}.png`;
   const destination=o=>cible(o)==="kiko"?"Kiko":"notre bateau";
   const connu=id=>objets.find(o=>o.id===id);
   const html=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -14805,10 +15068,12 @@ window.CoffreUI = (() => {
         g.transform((finX-x)*w,(finY-y)*h,0,retombee*h,x*w,y*h);
         g.drawImage(image,...zone,0,-.06,1,1);
       }else{
-        const [x,y,taille,angle]=p,dh=taille*h,dw=dh*zone[2]/zone[3];
-        const [px,py]=slot==="pavillon"?[1,0]:supports[id]||[.5,.9];
+        const [x,y,taille,angle,retourne]=p,dh=taille*h,dw=dh*zone[2]/zone[3];
+        const points=window.VersionJeu?.v2?AttachesV2.supports:supports;
+        const [px,py]=slot==="pavillon"?[window.VersionJeu?.v2 ? .95 : 1,0]:points[id]||[.5,.9];
         g.translate(x*w,y*h);
         if(angle)g.rotate(angle);
+        if(retourne)g.scale(-1,1);
         g.drawImage(image,...zone,-px*dw,-py*dh,dw,dh);
       }
       g.restore();
@@ -14851,7 +15116,7 @@ window.CoffreUI = (() => {
     const [base]=await Promise.all([chargeImage(src).pret,...accessoires.map(o=>chargeImage(vueBateau(o)).pret)]);
     if(!base||!d.open||cv.dataset.rendu!==cle)return;
     const im=base.image,w=im.naturalWidth,h=im.naturalHeight;
-    cv.width=Math.ceil(w*1.08);cv.height=h; // la figure de proue dépasse la coque
+    cv.width=Math.ceil(w*(window.VersionJeu?.v2?1.2:1.08));cv.height=h; // la figure de proue dépasse la coque
     const g=cv.getContext("2d");
     g.translate(cv.width/2,h);g.drawImage(im,-w/2,-h,w,h);
     dessineBateau(g,{w,h});
@@ -14882,7 +15147,7 @@ window.CoffreUI = (() => {
       if(!base||!broche)return source;
       const c=document.createElement("canvas"),im=base.image;c.width=im.naturalWidth;c.height=im.naturalHeight;
       const g=c.getContext("2d");g.drawImage(im,0,0);
-      const p=window.VersionJeu?.v4?VersionJeu.broches[pose]:window.VersionJeu?.active?{x:166/300,y:218/320,taille:44/320}:(posesKiko[theme]||posesKiko.base)[pose]||posesKiko.base.salut,taille=c.height*p.taille;
+      const p=window.VersionJeu?.v2?AttachesV2.broche(pose,theme,source):window.VersionJeu?.v4?VersionJeu.broches[pose]:window.VersionJeu?.active?{x:166/300,y:218/320,taille:44/320}:(posesKiko[theme]||posesKiko.base)[pose]||posesKiko.base.salut,taille=c.height*p.taille;
       imageDans(g,broche,c.width*p.x-taille/2,c.height*p.y-taille/2,taille,taille);
       return c.toDataURL("image/png");
     });compositesKiko.set(cle,promise);
@@ -15050,7 +15315,8 @@ window.CoffreLiaison=(()=>{
 /* L'expédition de l'île : les votes ne sont jamais des réponses scolaires.
    Chaque transition est conservée dans la séance ; la promotion est reçue une fois. */
 const IleTresor = (() => {
-  const imageIle=(nom,format="webp")=>window.VersionJeu?.active?dessinJeu(nom):"img/"+nom+"."+format;
+  const imageIle=(nom,format="webp")=>dessinJeu(nom,format);
+  const ileClassique=nom=>window.VersionJeu?.v2?imageIle(nom):"img/ile-carte.webp";
   const lieux = [
     {nom:"La grotte",x:24,y:27,objet:"Une boussole ancienne",texte:"Elle indique l'est… mais le trésor n'est pas dans la grotte.",icone:"◈"},
     {nom:"Le volcan",x:74,y:18,objet:"Une pierre qui étincelle",texte:"Kiko souffle dessus : c'est de la poussière dorée ! Le vrai coffre est ailleurs.",icone:"✦"},
@@ -15112,7 +15378,7 @@ const IleTresor = (() => {
   function montre(html,etape){layer.innerHTML=`<section class="ile-tresor${enNoel()?" ile-noel":""}" data-ile-etape="${etape}" aria-label="${enNoel()?titreNoel:"L'île au trésor"}">${html}</section>`;}
   const titre = (petit,grand) => `<header class="ile-entete"><div><div class="ile-surtitre">${petit}</div><h2>${grand}</h2></div><span class="ile-embleme" aria-hidden="true">✦</span></header>`;
   const kiko = (pose="salut") => enNoel()
-    && !window.VersionJeu?.active ? `<img class="ile-kiko" data-theme-preview src="${Themes.image("perroquet-"+pose,"noel")}" alt="Kiko">`
+    && !window.VersionJeu?.active && !window.VersionJeu?.v2 ? `<img class="ile-kiko" data-theme-preview src="${Themes.image("perroquet-"+pose,"noel")}" alt="Kiko">`
     : `<img class="ile-kiko" data-theme-image="perroquet-${pose}" src="${e(Themes.image("perroquet-"+pose))}" alt="Kiko">`;
   const bouton = (go,texte,prim=true) => `<button class="btn ${prim?"prim":""} big" data-go="${go}">${texte}</button>`;
   const particules = () => `<div class="ile-particules" aria-hidden="true">${Array.from({length:18},(_,i)=>`<i style="--i:${i};--x:${(i*37)%100}%"></i>`).join("")}</div>`;
@@ -15130,7 +15396,7 @@ const IleTresor = (() => {
     const faits=visites(num);
     const fond=noel
       ? `<img class="ile-carte-image" src="${imageIle("ile-noel-carte")}" alt="Île enneigée. En haut, la grotte de glace et le phare. En bas, le traîneau et l’atelier.">`
-      : '<img class="ile-carte-image" src="img/ile-carte.webp" alt="Île : grotte en haut à gauche, volcan en haut à droite, épave en bas à gauche, temple gardé par deux oiseaux en bas à droite. Une rivière sépare les deux côtés."><div class="ile-brume" aria-hidden="true"></div><div class="ile-rose" aria-hidden="true"><b>N</b><span>✧</span></div>';
+      : `<img class="ile-carte-image" src="${ileClassique("ile-carte")}" alt="Île : grotte en haut à gauche, volcan en haut à droite, épave en bas à gauche, temple gardé par deux oiseaux en bas à droite. Une rivière sépare les deux côtés."><div class="ile-brume" aria-hidden="true"></div><div class="ile-rose" aria-hidden="true"><b>N</b><span>✧</span></div>`;
     return `<div class="ile-carte">${fond}
       ${options.map((l,k)=>{
         const fait=faits.includes(lettre(k));
@@ -15155,7 +15421,7 @@ const IleTresor = (() => {
       </section>`;
     }
     return `<section class="ile-tresor ile-intro" data-ile-etape="intro">${titre("Une expédition extraordinaire","L'île au trésor")}
-      <div class="ile-intro-paysage"><img src="img/ile-carte.webp" alt="Une île mystérieuse avec une grotte, un volcan, une épave et un temple"><div class="ile-intro-voile"></div><div class="ile-intro-texte"><span>Un secret attend votre équipage.</span><p>${Math.max(1,n)} défis · 3 indices · 1 grand trésor</p></div></div>
+      <div class="ile-intro-paysage"><img src="${ileClassique("ile-intro")}" alt="Une île mystérieuse avec une grotte, un volcan, une épave et un temple"><div class="ile-intro-voile"></div><div class="ile-intro-texte"><span>Un secret attend votre équipage.</span><p>${Math.max(1,n)} défis · 3 indices · 1 grand trésor</p></div></div>
       <div class="ile-intro-bas"><p>Gagnez les clés, observez la carte et votez ensemble pour choisir où fouiller.${port?`<small class="ile-suite-voyage">Puis cap sur ${e(port)}${window.NoelVoyage?.actif()?" !":" pour le passeport et la carte postale."}</small>`:""}</p><div>${bouton("go","Débarquer sur l'île !")}${bouton("non","Pas maintenant",false)}</div></div></section>`;
   }
   /* Un vote peut être lu par la caméra ou décidé au tableau. En cas d'égalité,
@@ -16448,6 +16714,12 @@ const Accueil = (() => {
   /* ---------- lancer une activité ---------- */
   function boutonVersion(parent){
     if (!window.VersionJeu || VersionJeu.active || !parent) return;
+    const classique = document.createElement("button");
+    classique.className = "btn petit jaune";
+    classique.textContent = VersionJeu.v2 ? "Version classique" : "Grand large";
+    classique.onclick = ()=>VersionJeu.choisir(VersionJeu.v2 ? 1 : 2);
+    parent.append(classique);
+    if(VersionJeu.v2)return;
     const bouton = document.createElement("button");
     bouton.className = "btn petit jaune";
     const nouvelle = document.createElement("button");
@@ -16788,8 +17060,15 @@ const Accueil = (() => {
           ${a.id==="bateau"?`<div class="ec-equipage">${perro("salut")}<img data-theme-image="bateau" src="${imgAct(a)}" alt=""></div>`:`<img src="${imgAct(a)}" alt="">`}
           <b>${esc(a.nom)}</b><em data-etat="${a.id}"></em><i class="go">${a.bientot?"Bientôt":"Jouer"}</i></button>`).join("")}
       </div></div><div class="mer"></div><div class="mer2"></div>`;
+    if(window.VersionJeu?.v2){
+      s.querySelector("h1").innerHTML="Le Bateau-<span>école</span>";
+      const liaison=s.querySelector("#ec-tel");
+      liaison.tabIndex=0;
+      liaison.setAttribute("role","button");
+      liaison.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();liaison.click();}};
+    }
     boutonVersion(s.querySelector(".ec-haut"));
-    s.onclick = e=>{ if (e.target.closest("#ec-theme")){ Themes.ouvre(); return; } const a = e.target.closest("[data-act]"); if (a) ouvreActivite(a.dataset.act); const p = e.target.closest("#ec-tel"); if (p && !tbiVuTel){ if (!tbiLance){ tbiLance = true; lanceTBI(); ajouteMaisonTBI(); montre("aa-ecran"); } ongletR = "tel"; montre("scr-tbi"); ouvreReglages(); } };
+    s.onclick = e=>{ if (e.target.closest("#ec-theme")){ Themes.ouvre(); return; } const a = e.target.closest("[data-act]"); if (a) ouvreActivite(a.dataset.act); const p = e.target.closest("#ec-tel"); if (p && !tbiVuTel){ if(carteQR?.popover==="auto"){carteQR.togglePopover();return;} if (!tbiLance){ tbiLance = true; lanceTBI(); ajouteMaisonTBI(); montre("aa-ecran"); } ongletR = "tel"; montre("scr-tbi"); ouvreReglages(); } };
     const p = s.querySelector('[data-etat="pavillons"]'); if (p) p.textContent = "Tables, additions et soustractions";
     const e = s.querySelector('[data-etat="bateau"]'); if (e) e.textContent = await etatBateau();
     dessineTelEcran();
@@ -16802,14 +17081,19 @@ const Accueil = (() => {
     const s = document.getElementById("aa-ecran");
     if (!tbiVuTel && !carteQR && s && L.code() && !Autonome.LOCAL){ carteQR = document.createElement("div"); carteQR.className = "aut-accueil";
       carteQR.innerHTML = `<b>Relie ton téléphone</b><div class="lier-qr">${L.qr(null, 240)}</div><p>Dans l'appli du téléphone : « Afficher le jeu sur l'ordinateur », puis « Scanner le QR code ».</p>`;
+      if(window.VersionJeu?.v2 && carteQR.togglePopover){
+        carteQR.id="qr-v2";carteQR.popover="auto";
+        carteQR.insertAdjacentHTML("beforeend",'<button class="btn mer" popovertarget="qr-v2" popovertargetaction="hide">Fermer</button>');
+      }
       s.appendChild(carteQR); }
+    else if(carteQR && !carteQR.isConnected && s && !tbiVuTel)s.appendChild(carteQR);
     if (tbiVuTel && carteQR){ carteQR.remove(); carteQR = null; }
   }
 
   /* ---------- démarrage ---------- */
   async function demarre(mode){
     roleCourant = mode;
-    intro();
+    if(!window.VersionJeu?.v2)intro();
     await Classe.init();
     await window.Noel?.branche();
     await window.NoelVoyage?.branche();
@@ -16846,7 +17130,7 @@ const Accueil = (() => {
         room.on("cmd", m=>{ const d = m.data||{}; if (d.a!=="activite") return; // le téléphone choisit l'activité, sauf en pleine partie
           const libre = courant==="aa-ecran" || (courant==="pv-ecran" && !Pavillons.occupe()) || (courant==="scr-tbi" && typeof enJeu!=="undefined" && !enJeu);
           if (libre && !(courant==="pv-ecran" && d.id==="pavillons") && !(courant==="scr-tbi" && d.id==="bateau")) ouvreActivite(d.id, true); }); }
-      if (window.VersionJeu?.active) ouvreActivite("bateau");
+      if (window.VersionJeu?.active || (window.VersionJeu?.v2 && new URLSearchParams(location.search).get("version")==="2")) ouvreActivite("bateau");
       else ecran();
     } else {
       if (room){ room.presence({role:"scanner"}).catch(()=>{});
@@ -18351,6 +18635,16 @@ if (VersionJeu.v4) {
     const script = document.createElement("script");
     script.async = false;
     script.src = nom + ".js";
+    document.body.append(script);
+  }
+}
+</script>
+<script>
+if(VersionJeu.v2){
+  for(const nom of ["interface","mer"]){
+    const script=document.createElement("script");
+    script.async=false;
+    script.src="grand-large/"+nom+".js";
     document.body.append(script);
   }
 }

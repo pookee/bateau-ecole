@@ -1,0 +1,2601 @@
+/* L'écran des activités et le pont partagent le même horizon. */
+html[data-version="v2"] #aa-ecran{
+  --bord:clamp(22px,5vw,110px);
+  display:grid;grid-template-rows:auto minmax(min-content,1fr) auto;
+  padding:0 var(--bord);color:#fff;isolation:isolate;min-height:100svh;height:auto;
+  background:#055bb0;overflow:auto;align-items:center
+}
+#aa-ecran:before,#aa-ecran:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+#aa-ecran:before{background:url(illustrations/mer.webp) right 8vh/100% 93% no-repeat;mask-image:linear-gradient(transparent 8vh,black 15vh)}
+#aa-ecran:after{background:linear-gradient(#00205266,transparent 19%,transparent 66%,#012650ed),radial-gradient(ellipse 52% 64% at 2% 46%,#002b71ca 0%,#00357870 56%,transparent 90%)}
+#aa-ecran .ec-haut{padding:clamp(14px,3.8vh,42px) 0 0;gap:clamp(10px,1.3vw,26px)}
+#aa-ecran .ec-classe{display:inline-flex;align-items:center;gap:.45em;font-size:clamp(22px,2.1vw,38px);text-shadow:0 2px 6px #003679}
+#aa-ecran .ec-classe:before{content:"";width:1.75em;height:1.75em;background:url(img/barre.png) center/contain no-repeat}
+#aa-ecran .ec-date{font:700 clamp(16px,1.3vw,24px) var(--texte);color:#dbf4ff;border-left:1px solid #ffffff80;padding-left:1em;text-shadow:none}
+#ec-tel,#aa-ecran #ec-theme{font:800 clamp(17px,1.45vw,26px)/1.1 var(--display);display:inline-flex;align-items:center;gap:.48em;padding:.6em 1em;color:white!important;background:#05316dac!important;border:1px solid #ffffff60;border-radius:99px;box-shadow:0 .14em .35em #052d6442;min-height:46px}
+#ec-tel:before{content:"";display:inline-block;width:.64em;height:1.06em;border:2px solid currentColor;border-radius:.2em;background:radial-gradient(circle at 50% 84%,currentColor 6%,transparent 9%)}
+#ec-tel:hover,#aa-ecran #ec-theme:hover{background:#05316d!important}
+#ec-tel[disabled]{color:#a1ffda!important}
+#aa-ecran .ec-milieu,#aa-ecran:has(.aut-accueil) .ec-milieu{padding:3vh 0 5vh;justify-items:start;gap:2.6vh;position:static}
+#aa-ecran .ec-milieu h1{text-align:left;font:800 min(7.7vw,13.7vh)/.94 var(--display);text-shadow:0 .052em 0 #04377d,0 .07em .2em #0036718f;letter-spacing:-.04em}
+#aa-ecran .ec-milieu h1 span{display:block;color:#ffdd4d}
+#aa-ecran .ec-tuiles{display:grid;grid-template-columns:1fr;gap:clamp(12px,2.4vh,30px);justify-items:start}
+#aa-ecran .ec-tuile{display:flex;align-items:center;padding:0;width:auto;background:none;border:0;text-align:left;gap:0;box-shadow:none;border-radius:1em}
+#aa-ecran .ec-tuile[data-act=bateau]{flex-direction:column;align-items:start;gap:3vh}
+#aa-ecran .ec-tuile[data-act=bateau] b,#aa-ecran .ec-equipage{display:none}
+#aa-ecran .ec-tuile em{font:700 clamp(18px,1.65vw,31px)/1.25 var(--texte);color:white;max-width:40vw;text-shadow:0 2px 6px #043979}
+#aa-ecran .ec-tuile .go{display:flex;align-items:center;justify-content:center;gap:1em;padding:.46em 1.65em;font-size:clamp(24px,2.4vw,47px);color:#093462;background:linear-gradient(#ffe97c,#ffca28);border:2px solid #fff4ad;box-shadow:0 5px 0 #ce840c,0 12px 25px #00316452;border-radius:.7em;margin:0}
+#aa-ecran .ec-tuile .go:after{content:"";width:.38em;height:.38em;transform:rotate(45deg);border:solid;border-width:.11em .11em 0 0;border-radius:2px}
+#aa-ecran .ec-tuile[data-act=pavillons]{background:#042f64be;gap:.65em;padding:.28em 1em .28em .5em;border:1px solid #ffffff70;font-size:clamp(17px,1.4vw,29px);border-radius:.9em}
+#aa-ecran [data-act=pavillons] img{width:2.2em;height:2.2em;object-fit:contain;animation:none}
+#aa-ecran [data-act=pavillons] b{color:#fff;font-size:1.06em}
+#aa-ecran [data-act=pavillons] :is(.go,em){display:none}
+.pont-galerie{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4.7vw,98px);padding:1.55vh 0 3vh;z-index:2;border-top:1px solid #ffffff52}
+.pont-galerie a{display:flex;align-items:center;gap:.7em;color:white;text-decoration:none;font:800 clamp(17px,1.65vw,35px)/1.15 var(--display);text-shadow:0 3px 4px #002954;border-radius:14px}
+.pont-galerie img{width:2.75em;height:2.75em;object-fit:contain;filter:drop-shadow(0 3px 4px #042c56);transition:transform .23s}
+.pont-galerie a:hover img{transform:scale(1.13) rotate(-5deg)}
+.pont-galerie a:hover{color:#ffdc58}
+#aa-ecran #qr-v2.aut-accueil{display:none;position:fixed;inset:0;margin:auto;max-height:92svh;width:min(410px,90vw);border:0;border-radius:30px;background:#fffcf4;box-shadow:0 18px 70px #001c4a70;padding:24px;text-align:center;gap:14px;overflow:auto}
+#aa-ecran #qr-v2:popover-open{display:grid}
+#qr-v2::backdrop{background:#071d40bd;backdrop-filter:blur(4px)}
+#qr-v2 b{font-size:1.7rem;color:#103461}
+#qr-v2 .lier-qr{background:white}
+#qr-v2 svg{max-width:100%;width:min(310px,56vh);height:auto}
+#qr-v2 p{font-size:1.15rem;color:#21496d}
+#qr-v2 .btn{justify-self:center}
+@media (max-aspect-ratio:6/5){
+  #aa-ecran:before{background-size:140% auto;background-position:68% 32%;mask-image:linear-gradient(transparent 14%,black 24%,black 65%,transparent 84%)}
+  #aa-ecran .ec-date{display:none}
+  #aa-ecran .ec-classe{margin-right:auto}
+  #aa-ecran .ec-milieu h1{font-size:min(10vw,11vh)}
+  #aa-ecran .ec-tuile em{max-width:39vw}
+  .pont-galerie a{flex-direction:column;text-align:center}
+}
+@media(max-width:700px){
+  #aa-ecran .ec-haut{justify-content:space-between}
+  #aa-ecran .ec-classe{width:100%;font-size:20px}
+  #ec-tel,#aa-ecran #ec-theme{font-size:15px;padding:.4em .8em;min-height:42px}
+  #aa-ecran .ec-milieu,#aa-ecran:has(.aut-accueil) .ec-milieu{align-content:space-between;gap:22vh;padding:4vh 0}
+  #aa-ecran .ec-milieu h1{font-size:min(12vw,10vh)}
+  #aa-ecran .ec-tuile em{max-width:none;font-size:16px}
+  #aa-ecran .ec-tuile[data-act=bateau]{gap:1.5vh}
+  #aa-ecran:before{background-size:145% auto;background-position:84% 38%}
+  .pont-galerie a{font-size:14px}
+}
+@media(max-height:550px) and (orientation:landscape){
+  #aa-ecran .ec-milieu,#aa-ecran:has(.aut-accueil) .ec-milieu{gap:1.8vh;padding:2vh 0}
+  #aa-ecran .ec-tuile em{font-size:16px}
+  #aa-ecran .ec-tuiles{gap:14px}
+  .pont-galerie a{font-size:15px}
+}
+img:is([src*="img/escale"],[src*="img/noel-animal-"]){object-fit:contain!important;background:radial-gradient(ellipse at 50% 63%,#fff5b4ac,transparent 74%),url(illustrations/large.webp) center/cover}
+
+
+/* Tableau de bord avant d'embarquer. */
+#scr-tbi:has(.menu-voyage) .bar{background:linear-gradient(110deg,#042548,#064478);padding:10px 1.6vw;gap:1vw}
+#scr-tbi:has(.menu-voyage) .bar .outils{gap:.42vw}
+#scr-tbi:has(.menu-voyage) .bar .outils .btn{font-size:clamp(16px,1.3vw,26px);border:1px solid #ffffff50;background:#ffffff13;border-radius:12px;padding:.52em .7em;min-height:43px}
+#scr-tbi:has(.menu-voyage) .bar .outils .btn:hover{background:#ffffff33}
+#scr-tbi:has(.menu-voyage) #b-grade{background:#052a54;padding:3px}
+#scr-tbi:has(.menu-voyage) .grade-pill{background:none;color:#fff;border:none;box-shadow:none;font-size:clamp(16px,1.4vw,27px)}
+#scr-tbi:has(.menu-voyage) .grade-pill b{color:#ffdc58}
+#scr-tbi:has(.menu-voyage) #b-nom{font-size:clamp(21px,1.9vw,38px)}
+#scr-tbi:has(.menu-voyage) #b-tel{font-size:clamp(14px,1.13vw,20px)}
+#scr-tbi:has(.menu-voyage) .route .lbl{font-size:clamp(14px,1.14vw,23px)}
+@media(min-width:1191px){
+  #scr-tbi:has(.menu-voyage) .route .lbl{display:grid;gap:0;line-height:1.13}
+  #scr-tbi:has(.menu-voyage) .route .jauge{height:7px}
+}
+#scr-tbi #layer .menu-voyage .pancarte{background:none;padding:0;align-items:flex-start;text-align:left;aspect-ratio:auto;filter:none;gap:.25rem;text-shadow:0 2px 6px #003067}
+#scr-tbi #layer .menu-voyage .pancarte .k{color:#ffdd4a;font-size:clamp(16px,4.2cqw,35px)}
+#scr-tbi #layer .menu-voyage .pancarte .t{color:white;font-size:clamp(28px,min(10cqw,7vh),85px);letter-spacing:-.03em}
+#scr-tbi #layer .menu-voyage .pancarte .s{color:#ebf9ff;font-size:clamp(18px,5.3cqw,41px);margin:0}
+#scr-tbi #layer .menu-voyage .accueil{width:100%;display:grid;grid-template-columns:20% 1fr;gap:3%;align-items:center}
+#scr-tbi #layer .menu-voyage .vue-kiko{width:100%}
+#scr-tbi #layer .menu-voyage .vue-kiko .perro{max-height:18vh;object-fit:contain}
+#scr-tbi #layer .menu-voyage .carte:has([data-go=bapteme]){order:1;padding:0!important;background:none;box-shadow:none;border:0;width:100%}
+#scr-tbi .menu-voyage .carte:has([data-go=bapteme]) :is(.msg-big,.sous){display:none}
+#scr-tbi .menu-voyage .carte:has([data-go=bapteme]) .centre{margin:0!important}
+#scr-tbi .menu-voyage .carte [data-go=bapteme],#scr-tbi .menu-voyage .home-preparation .btn,#scr-tbi .vue-bateau span{
+  font-size:clamp(17px,1.46vw,30px);color:white;background:#052f62dd;box-shadow:0 3px 8px #08284933;border:1px solid #ffffff69;border-radius:16px;padding:.55em 1em;text-shadow:none
+}
+#scr-tbi .menu-voyage .home-preparation{margin:0}
+#scr-tbi .menu-voyage .coffre-compact{background:#fffaf0;border:2px solid #fffef9;color:#103461;font-size:clamp(16px,1.45vw,32px);width:100%;padding-block:.23em}
+#scr-tbi .menu-voyage .coffre-compact strong{font-size:1.04em}
+#scr-tbi .menu-voyage .coffre-compact .coffre-compteur{font-size:.9em}
+#scr-tbi .menu-voyage .coffre-compact .coffre-jauge{height:8px}
+#scr-tbi #layer .menu-voyage .home-cta{display:grid;grid-template-columns:100%;width:100%;gap:clamp(10px,1.65vh,24px)}
+body:not(.rituel-en-cours) #scr-tbi #layer .menu-voyage .home-cta .btn.big{
+  display:grid;grid-template-columns:auto 1fr auto;justify-items:start;gap:0 .55em;text-align:left;align-items:center;
+  font:800 clamp(21px,min(2.4vw,4.1vh),48px)/1.07 var(--display);padding:.38em .7em .38em .47em;
+  color:#103461;text-shadow:none;border:2px solid #fff;border-radius:.68em;background:#fffaf0;box-shadow:0 4px 0 #9dc8df,0 8px 16px #02377559
+}
+#scr-tbi #layer .menu-voyage .home-cta .btn.big small{font-size:clamp(15px,1.2vw,25px);line-height:1.1;margin:.18em 0 0;grid-column:2;color:#33557a}
+#scr-tbi #layer .menu-voyage .home-cta .btn.big:before{content:"";grid-row:1/3;align-self:center;display:block;width:2em;aspect-ratio:1;background:url(illustrations/objets.webp) no-repeat 0 / 300% 100%}
+#scr-tbi #layer .menu-voyage .home-cta .btn.big[data-go=tempete]:before{background-position:50%}
+#scr-tbi #layer .menu-voyage .home-cta .btn.big[data-go=tresor]:before{background-position:100%}
+#scr-tbi #layer .menu-voyage .home-cta .btn.big:after{content:"";height:.4em;width:.4em;border:solid;border-width:.11em .11em 0 0;transform:rotate(45deg);grid-column:3;grid-row:1/3}
+body:not(.rituel-en-cours) #scr-tbi #layer .menu-voyage .home-cta .btn.big:first-child{background:linear-gradient(#ffeb82,#ffce35);box-shadow:0 4px 0 #db8d14,0 8px 16px #02377559;border-color:#fff1a0}
+#scr-tbi .vue-bateau span{border-radius:99px;margin-bottom:2vh}
+#scr-tbi .vue-bateau:hover span{background:#054c87}
+@media(min-width:820px) and (min-height:480px){
+  #scr-tbi #layer:has(>.menu-voyage){display:grid;grid-template-columns:47% 53%;grid-template-rows:100%;padding:0;gap:0;overflow:hidden;align-items:stretch}
+  #scr-tbi #layer .menu-voyage{display:flex;flex-direction:column;justify-content:safe center;align-items:center;overflow:auto;gap:clamp(10px,1.9vh,28px);padding:2vh 0 2vh 3.6vw;scrollbar-width:thin}
+  #scr-tbi #layer .menu-voyage>*{flex:none}
+  #scr-tbi .vue-bateau{padding-bottom:1vh}
+}
+@media(max-width:1190px){
+  #scr-tbi:has(.menu-voyage) .bar{flex-wrap:wrap;justify-content:space-between}
+  #scr-tbi:has(.menu-voyage) .bar .outils{width:100%;justify-content:space-between;gap:6px}
+  #scr-tbi:has(.menu-voyage) .bar .outils .btn{flex:auto}
+}
+@media(max-width:819px),(max-height:479px){
+  #scr-tbi:has(.menu-voyage) .bar{padding:7px;gap:7px}
+  #scr-tbi:has(.menu-voyage) .bar .outils{overflow-x:auto;flex-wrap:nowrap;padding-bottom:3px}
+  #scr-tbi:has(.menu-voyage) .bar .outils .btn{font-size:15px;padding-inline:.62em;white-space:nowrap;min-height:40px}
+  #scr-tbi:has(.menu-voyage) .route{order:4;flex-basis:100%}
+  #scr-tbi #layer:has(>.menu-voyage){display:flex;background:linear-gradient(165deg,#002f74bb,#043e6740);gap:10px;padding:12px}
+  #scr-tbi #layer .menu-voyage{display:flex;flex-direction:column;align-items:center;gap:13px;width:min(560px,100%)}
+  #scr-tbi #layer .menu-voyage>*{flex:none}
+  #scr-tbi .vue-bateau span{margin-bottom:0}
+}
+#scr-tbi #layer:has(.menu-voyage) .menu-voyage .home-preparation:has([data-go=reprendre]){order:-1}
+.pont-galerie img[src*="img/escale"]{background:none}
+
+/* L’Avent au tableau et au téléphone. Les étapes sont toujours pilotées
+   par NoelUI, y compris les raccourcis et les commandes de la télécommande. */
+.noel-panneau,.noel-rituel{
+  --avent-encre:#082750;--avent-or:#ffda70;--avent-neige:#fffaf0;
+  --avent-bleu:#042750e6;--avent-menthe:#8affda;--avent-sapin:#036254;
+  --avent-bord:clamp(12px,3.8vw,72px);--avent-gap:clamp(10px,2.1vh,28px);
+  --avent-nuit:linear-gradient(180deg,#001334b8,#0724503d 34%,#0523473d 68%,#031635b3),url(img/noel-fond-calendrier.webp) center/cover no-repeat,#082750;
+}
+body .panneau:has(.noel-panneau :is(.noel-calendrier,.noel-case,.noel-binomes,.noel-ouverture,.noel-menu-essais,.noel-essai-fini)){
+  padding:0;background:#082750;scroll-padding-block:16px
+}
+body .panneau>.carte.noel-panneau:has(:is(.noel-calendrier,.noel-case,.noel-binomes,.noel-ouverture,.noel-menu-essais,.noel-essai-fini)),
+#stage #layer .noel-rituel:has(:is(.noel-calendrier,.noel-case,.noel-binomes,.noel-ouverture)){
+  display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-height:100%;width:100%;max-width:none!important;
+  background:var(--avent-nuit)!important;border:0;border-radius:0;box-shadow:none;
+  padding:clamp(10px,2.5svh,32px) var(--avent-bord)!important;color:white
+}
+#stage #layer:has(.noel-rituel :is(.noel-calendrier,.noel-case,.noel-binomes,.noel-ouverture)){padding:0;justify-content:start;scroll-padding-block:16px}
+body .panneau>.carte.noel-panneau-essais:has(:is(.noel-calendrier,.noel-case,.noel-binomes,.noel-ouverture,.noel-menu-essais,.noel-essai-fini)){
+  padding-top:68px!important
+}
+body .panneau .noel-panneau:has(:is(.noel-calendrier,.noel-case,.noel-binomes,.noel-ouverture,.noel-menu-essais,.noel-essai-fini))>.panneau-entete{
+  position:absolute;inset:12px 16px auto auto;z-index:5;display:flex;align-items:center;
+  padding:0;margin:0;background:none;border:0;box-shadow:none
+}
+body .panneau .noel-panneau:has(:is(.noel-calendrier,.noel-case,.noel-binomes,.noel-ouverture,.noel-menu-essais,.noel-essai-fini))>.panneau-entete>.fermer,
+body .panneau .noel-panneau .noel-essai-barre .btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:.55em .9em;line-height:1;font-size:clamp(16px,1.3vw,24px);color:white;
+  background:#05264ad9;box-shadow:0 3px 6px #04163c40;border:1px solid #cae9ff70;border-radius:99px
+}
+.noel-ui:is(.noel-rituel,[data-noel-contenu])>:is(.noel-calendrier,.noel-case,.noel-ouverture,.noel-binomes,.noel-menu-essais,.noel-essai-fini){
+  width:100%;max-width:1510px;margin:auto;color:white;min-width:0
+}
+body .noel-ui:is(.noel-rituel,[data-noel-contenu]) :is(.noel-calendrier,.noel-case,.noel-ouverture,.noel-binomes,.noel-essai-fini,.noel-indice-dialog,.noel-essai-avance) .btn{
+  padding:.64em 1.05em;min-height:44px;border-radius:15px;
+  font:800 clamp(17px,1.52vw,27px)/1.08 var(--display);color:white;text-shadow:none;
+  border:1px solid #bedfff91;background:#042450df;box-shadow:0 3px 0 #03173791;
+}
+body .noel-ui:is(.noel-rituel,[data-noel-contenu]) :is(.noel-calendrier,.noel-case,.noel-ouverture,.noel-binomes,.noel-essai-fini,.noel-indice-dialog) .btn.prim{
+  background:linear-gradient(#ffeb8a,#ffc12e);color:var(--avent-encre);
+  border:2px solid #fff3af;box-shadow:0 4px 0 #cf820f,0 6px 14px #02214852
+}
+body .noel-ui:is(.noel-rituel,[data-noel-contenu]) .btn:not(:disabled):hover{filter:brightness(1.09)}
+body .noel-ui:is(.noel-rituel,[data-noel-contenu]) :is(.noel-calendrier,.noel-case,.noel-ouverture,.noel-binomes,.noel-essai-fini) :is(.noel-actions,.noel-ouverture-actions){
+  padding:0;gap:clamp(10px,1.2vw,20px);margin:var(--avent-gap) 0 4px;border:none
+}
+body .noel-ui :is(.noel-calendrier,.noel-case,.noel-binomes,.noel-menu-essais) :focus-visible:not(h2,h3){
+  outline:3px solid white;outline-offset:3px;box-shadow:0 0 0 8px #007ba8
+}
+/* NoelUI place le focus sur le titre pour annoncer la nouvelle vue. */
+body .noel-ui :is(.noel-calendrier,.noel-case,.noel-binomes,.noel-ouverture,.noel-menu-essais,.noel-essai-fini,.noel-indice-dialog) :is(h2,h3)[tabindex="-1"]:focus-visible{
+  outline:none
+}
+
+/* Le titre et le binôme accompagnent la grille, sans masquer les cases. */
+.noel-ui .noel-calendrier{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:var(--avent-gap);
+  padding:0;overflow:visible;border:none;background:none;box-shadow:none
+}
+.noel-ui .noel-calendrier::before,.noel-ui .noel-calendrier::after{content:none}
+.noel-ui .noel-calendrier>*{grid-column:1/-1}
+.noel-ui .noel-calendrier .noel-calendrier-entete{
+  grid-column:1;grid-row:1;gap:clamp(10px,1.35vw,22px);width:100%;max-width:none;
+  flex-direction:row-reverse;text-align:start;padding:0;margin:0
+}
+.noel-ui .noel-calendrier .noel-entete h2{
+  margin:0;padding:0;font:800 clamp(30px,min(3.55vw,6.6vh),64px)/1.03 var(--display);
+  letter-spacing:-.025em;color:white;text-shadow:0 .06em #062855,0 4px 16px #011534
+}
+.noel-ui .noel-calendrier-kiko{
+  width:clamp(62px,min(9.4vw,13.3vh),170px);height:clamp(71px,min(10vw,14.4vh),184px)
+}
+.noel-ui .noel-progression{
+  display:inline-flex;align-items:center;gap:.45em;padding:0 .72em 0 .1em;margin:.4em 0 0;
+  font:800 clamp(16px,min(1.44vw,2.5vh),24px)/1.1 var(--display);
+  color:var(--avent-or);border:1px solid #ffe4a54d;background:#062552db
+}
+.noel-ui .noel-progression:before{
+  content:"";width:1.75em;height:1.75em;background:url(img/recompense-kiko-hiver.png) center/contain no-repeat
+}
+.noel-ui .noel-calendrier .noel-lecteurs,.noel-ui .noel-case .noel-lecteurs{
+  padding:.55em 1.05em;margin:0;max-width:none;text-align:center;border-radius:18px;
+  background:linear-gradient(115deg,#093b57ed,#063050e3);color:white;
+  border:1px solid #92eadf96;box-shadow:inset 0 1px 5px #bdefff19,0 4px 10px #02193b51;
+  font-size:clamp(16px,min(1.4vw,2.4vh),24px)
+}
+.noel-ui .noel-calendrier .noel-lecteurs{grid-column:2;grid-row:1;width:fit-content;justify-self:end}
+.noel-panneau:not(.noel-panneau-essais) .noel-ui .noel-calendrier .noel-lecteurs{margin-right:clamp(128px,10.6vw,180px)}
+.noel-ui :is(.noel-calendrier,.noel-case) .noel-lecteurs>span{font-size:.96em;line-height:1.2;color:#b1f4ec}
+.noel-ui :is(.noel-calendrier,.noel-case) .noel-lecteurs>strong{
+  color:white;font:800 clamp(22px,min(2.22vw,3.9vh),43px)/1.08 var(--display);margin:.1em 0 0;overflow-wrap:anywhere
+}
+.noel-ui :is(.noel-calendrier,.noel-case) .noel-lecteurs .noel-et{color:var(--avent-or)}
+.noel-ui :is(.noel-calendrier,.noel-case) .noel-lecteurs>small{color:white;font-size:.88em}
+.noel-ui .noel-calendrier .noel-avant-depart{margin:0 auto}
+.noel-ui .noel-calendrier .noel-actions{margin-top:0!important}
+.noel-ui .noel-calendrier .noel-portes{
+  --jour-gap:clamp(8px,1.2vw,24px);--jour-h:clamp(88px,min(11.9vw,19svh),208px);
+  display:flex;align-items:stretch;width:100%;max-width:none;gap:clamp(12px,2.1vh,28px) var(--jour-gap)
+}
+.noel-ui .noel-porte{
+  --jour-couleur:#fff;position:relative;flex:0 0 calc((100% - var(--jour-gap)*5)/6);gap:3px;
+  justify-content:center;padding:clamp(7px,1.1vh,18px) 2px;box-sizing:border-box;
+  background-color:#052754e6;background-image:linear-gradient(155deg,#1446787a,#051e4550);border:1px solid #c0e8ff80;
+  border-radius:clamp(14px,1.65vw,28px);box-shadow:0 4px 11px #02193740,inset 0 1px 2px #fff3
+}
+.noel-ui .noel-porte.ouverte{background:linear-gradient(155deg,#095c6ff2,#043849ed);border-color:#97ffd5a1}
+.noel-ui .noel-porte.a-ouvrir{
+  --jour-couleur:#082750;background:radial-gradient(ellipse at 60% 48%,#fff5cd,#ffcb4e 85%);
+  border-color:#fff8ba;box-shadow:0 0 0 2px #ffe690,0 4px 0 2px #c78518,0 0 28px #ffbd3670
+}
+.noel-ui .noel-porte:not(:disabled):hover{background:#164772;filter:brightness(1.12);border-color:white}
+.noel-ui .noel-porte.ouverte:not(:disabled):hover{background:#065969}
+.noel-ui .noel-porte.a-ouvrir:hover:not(:disabled){background:linear-gradient(#fff4c8,#ffce4d)}
+.noel-ui .noel-porte:disabled{
+  background:#041d42c4;border-color:#96bee654;box-shadow:none;--jour-couleur:#c9e6ff
+}
+.noel-ui .noel-porte .noel-porte-jour,.noel-ui .noel-porte .noel-porte-etat{
+  border:none;box-shadow:none;background:none;padding:0;color:var(--jour-couleur);text-shadow:none
+}
+.noel-ui .noel-porte .noel-porte-jour{font:800 clamp(17px,min(1.73vw,3svh),34px)/1.1 var(--display)}
+.noel-ui .noel-porte .noel-porte-etat{
+  font:700 clamp(15px,min(1.35vw,2.4svh),26px)/1.2 var(--texte);min-height:1.2em
+}
+.noel-ui .noel-porte:disabled .noel-porte-etat:empty::before{content:"Ensuite"}
+.noel-ui .noel-porte:disabled:has(.noel-cadenas) .noel-porte-etat:empty::before{content:"À venir"}
+.noel-ui .noel-porte.ouverte .noel-porte-etat{color:var(--avent-menthe)}
+.noel-ui .noel-porte.a-ouvrir .noel-porte-etat{color:var(--avent-encre)}
+.noel-ui .noel-porte .noel-porte-visuel{height:var(--jour-h);width:min(100%,var(--jour-h))}
+.noel-ui .noel-porte .noel-porte-visuel>b{
+  top:60%;font-size:calc(var(--jour-h)*.31);text-shadow:0 3px 2px #780c20
+}
+.noel-ui .noel-porte:disabled .noel-porte-visuel>img{filter:saturate(.6) hue-rotate(210deg) brightness(.84)}
+.noel-ui .noel-porte:disabled .noel-porte-visuel>b{text-shadow:0 2px 3px #011639}
+.noel-ui .noel-porte.ouverte .noel-porte-visuel>b{
+  top:33%;font-size:calc(var(--jour-h)*.16);text-shadow:0 2px 3px #5a2402
+}
+.noel-ui .noel-porte-souvenir{
+  left:26%;top:44%;width:62%;height:43%;transform:rotate(-5deg);
+  padding:1px;border-radius:5px;border:1px solid #fff1b0;box-shadow:0 3px 5px #7133127a
+}
+.noel-ui .noel-porte-souvenir img{border-radius:4px}
+.noel-ui .noel-porte-souvenir:before,.noel-ui .noel-porte-souvenir:after{content:none}
+.noel-ui :is(.noel-cadenas,.noel-porte-acquise){
+  right:0;bottom:2%;height:clamp(21px,calc(var(--jour-h)*.22),35px);width:auto;aspect-ratio:1;
+  background:var(--avent-encre);border:1px solid #c0e6ff;color:white;box-shadow:0 2px 5px #02143099
+}
+.noel-ui .noel-porte-acquise{background:#08775d;border-color:#aeffe4;font-size:clamp(15px,1.4vw,24px)}
+.noel-ui .noel-cadenas svg{height:60%;width:auto}
+.noel-ui .noel-calendrier .noel-actions [data-noel-action="lettre"]::before{
+  content:"";display:inline-block;width:1em;height:.73em;vertical-align:-.08em;
+  margin-right:.6em;border:2px solid;border-radius:4px;background:
+    linear-gradient(34deg,transparent 58%,currentColor 59% 68%,transparent 69%) left top/53% 70% no-repeat,
+    linear-gradient(-34deg,transparent 58%,currentColor 59% 68%,transparent 69%) right top/53% 70% no-repeat
+}
+
+
+/* Ouverture en perspective. L’animation de la section porte le nom écouté
+   par NoelUI et garde sa durée, le bouton Passer reste disponible. */
+.noel-ui .noel-ouverture{
+  --profil:29.5% 84%,70.3% 84%,70.3% 46%,69.5% 41%,67% 36%,63% 31.7%,59% 29%,55% 27.1%,50% 26.5%,45% 27.1%,41% 29%,37% 31.7%,33% 36%,30.3% 41%,29.5% 46%;
+  --noel-ouverture-porte:polygon(var(--profil));
+  border:0;padding:0;box-shadow:none;background:none;overflow:clip;overflow-clip-margin:4px
+}
+.noel-ui .noel-ouverture-cadre{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--profil),29.5% 84%,0 0)}
+.noel-ui .noel-ouverture-battant{transform-origin:29.5% 55%}
+.noel-ui .noel-ouverture .noel-ouverture-date{
+  font:700 clamp(16px,1.4vw,25px)/1.2 var(--texte);padding:.38em 1em;
+  color:var(--avent-or);background:var(--avent-bleu);border-color:#ffe8a06b
+}
+.noel-ui .noel-ouverture h2{
+  padding:0;margin:.3em 0;color:white;font:800 clamp(30px,min(3.9vw,6.6vh),65px)/1.02 var(--display);
+  text-shadow:0 .06em #062855,0 4px 16px #011534
+}
+.noel-ui .noel-ouverture-scene{width:min(95%,clamp(170px,calc(100svh - 304px),590px))}
+.noel-ui .noel-ouverture-halo{background:radial-gradient(ellipse,#ffe289cc,#ffcb4b99 37%,#ffc75a40 55%,transparent 70%)}
+.noel-ui .noel-ouverture-decor{filter:drop-shadow(0 16px 13px #001c4670)}
+.noel-ui .noel-ouverture-battant>b{
+  color:#fff9de;text-shadow:0 4px 0 #990b20,0 7px 10px #6b0915;
+  font-size:clamp(50px,min(11vw,17vh),160px)
+}
+.noel-ui .noel-ouverture-parchemin{width:48%;left:26%;top:35%;height:48%;z-index:4}
+.noel-ui .noel-ouverture-papier img{height:55%;width:82%;left:9%;top:9%;object-fit:cover}
+.noel-ui .noel-ouverture-lignes{top:72%}
+@media (prefers-reduced-motion:no-preference){
+  .noel-ui .noel-ouverture-battant{animation-name:avent-battant;animation-duration:1460ms}
+  .noel-ui .noel-ouverture-battant>b{animation:avent-numero .15s .66s both}
+  .noel-ui .noel-ouverture-parchemin{animation:avent-rouleau 1280ms 820ms cubic-bezier(.16,.74,.34,1) both}
+  .noel-ui .noel-ouverture-etoile{animation-name:avent-etincelles;animation-duration:1180ms}
+}
+@keyframes avent-numero{to{opacity:0}}
+@keyframes avent-battant{
+  0%,8%{transform:rotateY(0)}15%{transform:rotateY(-6deg)}
+  68%{transform:rotateY(-107deg)}88%{transform:rotateY(-98deg)}100%{transform:rotateY(-101deg)}
+}
+@keyframes avent-rouleau{
+  0%{opacity:0;transform:translateY(25%) scale(.8)}
+  20%{opacity:1}78%{transform:translateY(-3%) scale(1.15)}
+  100%{opacity:1;transform:translateY(-2%) scale(1.09)}
+}
+@keyframes avent-etincelles{
+  from{opacity:0;transform:scale(.3)}
+  32%{opacity:1}
+  72%{opacity:.95}
+  to{opacity:0;transform:translate(calc(var(--envol,3) * var(--etoile-dx)),calc(var(--envol,3) * var(--etoile-dy))) scale(1.35) rotate(45deg)}
+}
+
+/* Une tradition par double page. Les illustrations gardent leurs proportions,
+   le repère du pays et le récit restent visibles en même temps au tableau. */
+body .panneau .noel-ui .noel-case,.noel-rituel .noel-case{box-shadow:none}
+.noel-ui .noel-case .noel-lecteurs{
+  display:flex;align-items:center;width:fit-content;max-width:100%;
+  margin:0 auto var(--avent-gap);padding:.45em 1em;gap:.22em .72em
+}
+.noel-ui .noel-case .noel-lecteurs>strong{margin:0;font-size:1.35em}
+.noel-ui .noel-case .noel-feuille{
+  --recit-texte:clamp(20px,min(1.98vw,3.47svh),36px);
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(322px,min(32vw,49svh),600px);
+  grid-template-rows:1fr auto auto 1fr;column-gap:clamp(20px,3vw,60px);align-items:start;
+  width:100%;max-width:1410px;padding:clamp(16px,3.3svh,48px) clamp(20px,3vw,56px);
+  margin:0 auto;border-radius:26px;box-shadow:0 6px 0 #cfb78c,0 19px 36px #00102c45;
+  background:linear-gradient(112deg,#fffef9,#fff6e3);border:2px solid #fffdf6;color:var(--avent-encre)
+}
+.noel-ui .noel-case .noel-feuille:before{
+  inset:7px;border-radius:18px;border:1px solid #d6aa6375;background:none;
+  height:auto;box-shadow:none;pointer-events:none
+}
+.noel-ui .noel-case .noel-feuille:after{content:none}
+.noel-ui .noel-case .noel-surtitre{
+  align-self:end;text-align:left;color:#a12334;font:800 clamp(16px,1.34vw,23px)/1.18 var(--display);
+  letter-spacing:.045em
+}
+.noel-ui .noel-case .noel-feuille h2{
+  margin:.25em 0 .45em;padding:0;font:800 clamp(30px,min(3.6vw,5.7svh),62px)/1.02 var(--display);
+  text-align:left;color:var(--avent-sapin);letter-spacing:-.02em
+}
+.noel-ui .noel-case .noel-texte{max-width:none;margin:0;grid-column:1;align-self:start}
+.noel-ui .noel-case .noel-texte p{
+  margin:0;font:400 var(--recit-texte)/1.42 var(--texte);letter-spacing:0;
+  color:var(--avent-encre);text-align:left;text-wrap:pretty
+}
+.noel-ui .noel-case .noel-case-voyage{
+  grid-column:2;grid-row:1/5;display:flex;flex-direction:column;justify-content:center;align-self:center;
+  gap:clamp(10px,1.9svh,22px);margin:0;width:100%
+}
+.noel-ui .noel-case .noel-illustration{
+  width:100%;height:auto;max-height:none;overflow:visible;aspect-ratio:3/2;order:-1;
+  border:none;box-shadow:0 4px 11px #06234b20;background:none;margin:0;padding:0;border-radius:16px
+}
+.noel-ui .noel-case .noel-illustration>img{
+  width:100%;height:100%;aspect-ratio:3/2;max-height:none;display:block;object-fit:cover;border-radius:16px
+}
+.noel-ui .noel-case .noel-repere{
+  padding:6px 8px 8px;gap:3px;background:linear-gradient(#174775,#092d58);
+  color:white;border:none;box-shadow:none;border-radius:16px
+}
+.noel-ui .noel-case .noel-repere svg{width:100%;max-height:22svh}
+.noel-ui .noel-case .noel-repere svg path:first-child{fill:#8ee0c8;stroke:#9ae3e8}
+.noel-ui .noel-case .noel-repere svg path:nth-child(2){stroke:#e6f4f98c}
+.noel-ui .noel-case .noel-repere svg circle:last-child{fill:#d0203b;stroke:#ffb74d}
+.noel-ui .noel-case .noel-repere figcaption strong{
+  color:white;font:800 clamp(17px,1.5vw,25px)/1.1 var(--display)
+}
+.noel-ui .noel-case .noel-actions{padding-top:5px!important}
+body .noel-ui:is(.noel-rituel,[data-noel-contenu]) .noel-indice-dialog{
+  --avent-encre:#082750;--avent-sapin:#036254;
+  background:radial-gradient(ellipse at top,#fffef8,#fff4d8);border:3px solid #ffdd89;
+  width:min(820px,calc(100vw - 32px));padding:clamp(16px,2.7vw,42px);
+  box-shadow:inset 0 0 0 5px #fff9ee,inset 0 0 0 6px #ebc48999,0 12px 40px #041e4c66
+}
+body .noel-ui .noel-indice-dialog::backdrop{background:#031637bd;backdrop-filter:blur(7px)}
+body .noel-ui .noel-indice-dialog h2{
+  color:var(--avent-sapin);font:800 clamp(26px,3.1vw,48px)/1.12 var(--display);margin-bottom:.45em
+}
+body .noel-ui .noel-indice-dialog p{
+  color:var(--avent-encre);font:700 clamp(21px,2.45vw,40px)/1.36 var(--texte)
+}
+body .noel-ui .noel-indice-dialog .noel-indice-sceau{
+  margin-bottom:12px;width:clamp(50px,6.8vw,95px);height:auto;aspect-ratio:1;
+  font-size:0;background:url(img/recompense-kiko-hiver.png) center/contain no-repeat;
+  border:none;box-shadow:none;filter:drop-shadow(0 3px 4px #0e43753b)
+}
+
+
+/* Les binômes du calendrier. Le même composant a une autre disposition
+   lorsqu’il fait partie du formulaire de réglages. */
+.noel-ui:is(.noel-rituel,[data-noel-contenu])>.noel-binomes{
+  max-width:1100px;text-align:center;padding:clamp(16px,2.4vh,24px);
+  border-radius:25px;border:1px solid #a6e2fc7d;background:#062351d9;box-shadow:0 12px 30px #04133250
+}
+.noel-ui:is(.noel-rituel,[data-noel-contenu])>.noel-binomes h3,
+.noel-ui .noel-essais-titre h2,.noel-ui .noel-essai-fini h2{
+  padding:0;margin:0;color:white;letter-spacing:-.02em;text-shadow:0 .06em #062855,0 4px 16px #011534;
+  font:800 clamp(32px,min(3.9vw,6.8vh),64px)/1.08 var(--display)
+}
+.noel-ui:is(.noel-rituel,[data-noel-contenu])>.noel-binomes ol{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(6px,1.3vh,16px);
+  list-style:none;margin:var(--avent-gap) 0;padding:0
+}
+.noel-ui:is(.noel-rituel,[data-noel-contenu])>.noel-binomes li{
+  margin:0;padding:0;gap:0;grid-template-columns:minmax(76px,20%) minmax(0,1fr);
+  border-radius:13px;border:2px solid #ffeecd;background:var(--avent-neige);overflow:hidden
+}
+.noel-ui:is(.noel-rituel,[data-noel-contenu])>.noel-binomes li>span{
+  display:grid;place-items:center;align-self:stretch;color:white;background:var(--avent-sapin);
+  font:700 clamp(16px,1.3vw,24px)/1.2 var(--texte)
+}
+.noel-ui:is(.noel-rituel,[data-noel-contenu])>.noel-binomes li:nth-child(4n+2)>span,
+.noel-ui:is(.noel-rituel,[data-noel-contenu])>.noel-binomes li:nth-child(4n+3)>span{background:#a02438}
+.noel-ui:is(.noel-rituel,[data-noel-contenu])>.noel-binomes li>strong{
+  font:800 clamp(18px,min(1.7vw,3.2vh),28px)/1.12 var(--display);
+  align-self:center;text-align:left;overflow-wrap:anywhere;padding:.6em;color:var(--avent-encre)
+}
+.noel-ui:is(.noel-rituel,[data-noel-contenu])>.noel-binomes p.note{
+  margin:0 auto .75em;font-size:clamp(16px,1.32vw,23px);color:#e1faff;line-height:1.2
+}
+.noel-ui:is(.noel-rituel,[data-noel-contenu])>.noel-binomes [data-noel-action="tirer"]{margin-top:12px}
+
+/* Essais des scénarios de l’Avent. */
+body .panneau .noel-panneau .noel-essai-barre{
+  position:absolute;top:12px;left:16px;z-index:4;display:flex;align-items:center;
+  width:fit-content;max-width:calc(100% - 205px);gap:12px;min-height:44px;
+  padding:0;margin:0;background:none;color:white;border:0;box-shadow:none
+}
+body .panneau .noel-panneau:has(.noel-calendrier,.noel-case,.noel-binomes,.noel-ouverture,.noel-menu-essais,.noel-essai-fini) .noel-essai-barre{
+  left:max(16px,var(--avent-bord))
+}
+body .panneau .noel-panneau .noel-essai-barre>span{
+  color:white;font:700 clamp(15px,1.12vw,20px)/1.15 var(--texte);
+  border-radius:99px;background:#082750bb;gap:.55em;padding:.35em .8em .35em .38em
+}
+body .panneau .noel-panneau .noel-essai-barre b{
+  letter-spacing:.03em;font:800 .85em/1.1 var(--display);background:var(--avent-or);
+  color:var(--avent-encre);padding:.38em .6em;border-radius:20px
+}
+body .panneau .noel-panneau .noel-essai-repere{
+  width:fit-content;margin:0 auto 10px;padding:.3em .85em;background:#fff2c7;color:#823710;
+  border:0;border-radius:12px;font-weight:700
+}
+.noel-ui .noel-menu-essais .noel-essais-titre{
+  display:flex;align-items:center;justify-content:center;gap:1em;margin:0 auto var(--avent-gap)
+}
+.noel-ui .noel-menu-essais .noel-essais-titre>img{width:clamp(70px,min(10vw,16vh),190px);height:auto;max-height:18vh}
+.noel-ui .noel-menu-essais .noel-binomes-prets{
+  margin:6px 0 0!important;padding:.26em .85em;line-height:1.16;font-size:clamp(16px,1.3vw,22px);
+  color:var(--avent-menthe)!important;background:var(--avent-bleu)
+}
+.noel-ui .noel-menu-essais .noel-scenarios{gap:clamp(11px,1.8vh,22px);margin:0 auto}
+.noel-ui .noel-scenarios .noel-scenario{
+  position:relative;display:flex;align-items:center;gap:clamp(12px,1.6vw,27px);
+  overflow:hidden;padding:clamp(9px,1.55vh,20px) clamp(13px,1.7vw,32px);max-width:100%;
+  border-radius:20px;border:2px solid #fff;box-shadow:0 4px 0 #b9a789,0 8px 20px #0216394f;
+  background:linear-gradient(120deg,#fffbef,white);color:var(--avent-encre)
+}
+.noel-ui .noel-scenarios .noel-scenario:nth-child(2){
+  color:#004c41;background:linear-gradient(120deg,#dbfff6,white);box-shadow:0 4px 0 #80bead,0 8px 20px #0216394f
+}
+.noel-ui .noel-scenarios .noel-scenario:nth-child(3){
+  color:#882239;background:linear-gradient(120deg,#ffe4de,white);box-shadow:0 4px 0 #ce9491,0 8px 20px #0216394f
+}
+.noel-ui .noel-scenario-icone{
+  display:block;aspect-ratio:1;width:clamp(48px,min(7.7vw,10.6vh),92px);height:auto;flex:none;
+  font-size:0;background:url(img/noel-bouteille.webp) center/contain no-repeat;filter:drop-shadow(0 3px 4px #0e43753b)
+}
+.noel-ui .noel-scenario:nth-child(2) .noel-scenario-icone{background-image:url(img/noel-porte-fermee.webp)}
+.noel-ui .noel-scenario:nth-child(3) .noel-scenario-icone{background-image:url(img/noel-porte-ouverte.webp)}
+.noel-ui .noel-scenarios .noel-scenario-texte>strong{font:800 clamp(19px,2vw,32px)/1.04 var(--display)}
+.noel-ui .noel-scenarios .noel-scenario-texte>small{font:400 clamp(16px,1.4vw,25px)/1.22 var(--texte);margin-top:.25em}
+.noel-ui .noel-essai-avance{
+  background:#05264de3;border:1px solid #cdf6ff78;border-radius:16px;padding:.45em 1em;
+  color:white;margin:var(--avent-gap) auto 0
+}
+.noel-ui .noel-essai-avance summary{font:700 clamp(18px,1.4vw,26px)/1.1 var(--texte);padding:.36em 0}
+.noel-ui .noel-essai-avance[open]{padding-bottom:1em}
+.noel-ui .noel-essai-avance input{height:44px;max-width:100%}
+body .noel-ui:is(.noel-rituel,[data-noel-contenu]) .noel-essai-avance .btn{color:var(--avent-encre);background:var(--avent-or)}
+.noel-ui[data-noel-contenu]>.noel-actions:has([data-noel-action="ile-essai"]){margin:0 auto 10px}
+body .noel-ui[data-noel-contenu]>.noel-essai-fini{
+  max-width:740px;padding:clamp(24px,3vw,54px);border:1px solid #a5eaff9c;
+  border-radius:26px;background:#062351e6;box-shadow:0 12px 30px #04133250
+}
+.noel-ui .noel-essai-succes{
+  font-size:0;display:block;width:clamp(90px,18vh,210px);aspect-ratio:1;height:auto;
+  background:url(img/theme-noel-perroquet-bravo.png) center/contain no-repeat;border-radius:0
+}
+
+/* Écrans peu hauts ou étroits. Le contenu peut défiler sur les plus petits. */
+@media(max-height:790px) and (min-width:881px){
+  .noel-panneau,.noel-rituel{--avent-gap:12px}
+  .noel-ui .noel-calendrier .noel-portes{--jour-h:clamp(72px,min(11.9vw,18svh),142px);row-gap:12px}
+  .noel-ui .noel-calendrier-kiko{height:12vh}
+  .noel-ui .noel-porte{padding-block:6px}
+  .noel-ui .noel-case .noel-feuille{padding-block:16px;--recit-texte:clamp(18px,min(1.92vw,3.4vh),24px)}
+}
+@media(min-width:881px){
+  .noel-ui .noel-essai-avance :is(label,input,.btn){display:inline-block;margin:.3em .58em 0 0;vertical-align:middle}
+  .noel-ui .noel-essai-avance :is(label,input){font-size:clamp(16px,1.3vw,20px)}
+  .noel-ui:is(.noel-rituel,.noel-panneau-essais .noel-ui) .noel-case .noel-feuille{
+    grid-template-columns:minmax(0,1fr) clamp(320px,min(31vw,46svh),538px)
+  }
+  .noel-ui .noel-calendrier:has(.noel-suite-rituel,.noel-avant-depart) .noel-portes,
+  .noel-ui .noel-actions+.noel-calendrier .noel-portes{
+    --jour-h:clamp(74px,min(10.5vw,16svh),180px)
+  }
+  .noel-ui .noel-essai-repere+.noel-case .noel-lecteurs{margin-bottom:10px}
+  .noel-panneau:not(.noel-panneau-essais) .noel-ui .noel-calendrier .noel-lecteurs{max-width:calc(100% - clamp(128px,10.6vw,180px))}
+}
+@media(min-width:881px) and (max-height:675px){
+  #stage #layer .noel-rituel{--avent-gap:8px;--avent-bord:2.5vw}
+  .noel-rituel .noel-calendrier .noel-portes{--jour-h:clamp(72px,15svh,102px);row-gap:9px}
+  .noel-rituel .noel-case .noel-illustration{
+    width:clamp(190px,calc(100svh - 340px),320px);align-self:center
+  }
+  .noel-rituel .noel-case .noel-feuille{padding:12px 20px;--recit-texte:clamp(17px,3.2svh,21px)}
+  .noel-rituel .noel-case .noel-feuille h2{font-size:clamp(26px,3vw,34px)}
+  .noel-rituel .noel-case .noel-texte p{line-height:1.36}
+}
+@media(max-width:880px){
+  .noel-panneau,.noel-rituel{--avent-bord:clamp(12px,3.4vw,26px);--avent-gap:15px}
+  .noel-ui .noel-calendrier{grid-template-columns:minmax(0,1fr);justify-items:center}
+  .noel-ui .noel-calendrier .noel-lecteurs,.noel-panneau:not(.noel-panneau-essais) .noel-ui .noel-calendrier .noel-lecteurs{
+    grid-column:1;grid-row:auto;width:100%;margin:0;padding:.52em 1em
+  }
+  .noel-ui .noel-calendrier .noel-calendrier-entete{max-width:540px;justify-content:center;width:fit-content}
+  .noel-panneau:not(.noel-panneau-essais) .noel-ui .noel-calendrier .noel-calendrier-entete{
+    justify-self:start;max-width:calc(100% - 114px)
+  }
+  .noel-ui .noel-calendrier .noel-portes{--jour-h:clamp(87px,14vw,118px)}
+  .noel-ui .noel-porte{flex-basis:calc((100% - 3*var(--jour-gap))/4)}
+  .noel-ui .noel-case .noel-feuille{
+    display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:20px 24px;
+    --recit-texte:clamp(18px,3.35vw,24px);border-radius:20px
+  }
+  .noel-ui .noel-case .noel-surtitre{align-self:start}
+  .noel-ui .noel-case .noel-feuille h2{margin:0}
+  .noel-ui .noel-case .noel-case-voyage{flex-direction:row;align-items:center;gap:10px}
+  .noel-ui .noel-case .noel-illustration{width:min(46%,calc(100% - 328px));flex:none}
+  .noel-ui .noel-case .noel-lecteurs{padding:.45em .69em}
+  .noel-panneau:not(.noel-panneau-essais) .noel-ui .noel-case .noel-lecteurs{
+    max-width:calc(100% - 115px);margin-inline:0;text-align:left;justify-content:start
+  }
+  .noel-ui:is(.noel-rituel,[data-noel-contenu])>.noel-binomes ol{grid-template-columns:1fr}
+  .noel-ui:is(.noel-rituel,[data-noel-contenu])>.noel-binomes li>strong{font-size:17px}
+  .noel-ui .noel-ouverture-scene{width:min(86%,calc(100svh - 295px));min-width:150px;--envol:1.75}
+}
+@media(max-width:620px){
+  .noel-panneau,.noel-rituel{--avent-gap:11px}
+  .noel-ui .noel-calendrier .noel-portes{--jour-gap:8px;--jour-h:clamp(64px,18.3vw,96px);row-gap:9px}
+  .noel-ui .noel-porte{flex-basis:calc((100% - 2*var(--jour-gap))/3);gap:1px;padding-block:4px;border-radius:12px}
+  .noel-ui .noel-porte .noel-porte-jour{font-size:16px}
+  .noel-ui .noel-porte .noel-porte-etat{font-size:13px}
+  .noel-ui .noel-calendrier .noel-entete h2{font-size:clamp(23px,6.9vw,31px);line-height:1}
+  .noel-ui .noel-progression{font-size:14px}
+  .noel-ui .noel-progression:before{width:1.32em;height:1.32em}
+  .noel-ui .noel-calendrier-kiko{width:15vw;height:18vw}
+  .noel-ui .noel-calendrier .noel-lecteurs{padding:.44em .55em;font-size:15px}
+  .noel-ui .noel-calendrier .noel-lecteurs>strong{font-size:19px}
+  .noel-ui .noel-case .noel-feuille{padding:18px 15px;gap:10px}
+  .noel-ui .noel-case .noel-feuille h2{font-size:26px}
+  .noel-ui .noel-case .noel-surtitre{font-size:14px}
+  .noel-ui .noel-case .noel-feuille:before{inset:5px;border-radius:15px}
+  .noel-ui .noel-case .noel-case-voyage{flex-direction:column}
+  .noel-ui .noel-case .noel-illustration{width:100%;max-width:360px}
+  .noel-ui .noel-case .noel-lecteurs>strong{font-size:19px}
+  .noel-ui .noel-case .noel-lecteurs>span{font-size:14px}
+  .noel-ui .noel-case .noel-repere{max-width:360px}
+  .noel-ui .noel-case .noel-repere svg{max-height:160px}
+  body .panneau>.carte.noel-panneau:not(.noel-panneau-essais):has(.noel-ouverture,.noel-binomes){
+    padding-top:66px!important
+  }
+  body .noel-ui:is(.noel-rituel,[data-noel-contenu]) :is(.noel-calendrier,.noel-case,.noel-ouverture,.noel-binomes,.noel-essai-fini) .btn{
+    padding:.62em .7em;font-size:16px;width:auto
+  }
+  body .noel-ui .noel-calendrier .noel-actions{gap:8px}
+  body .panneau .noel-panneau .noel-essai-barre{max-width:calc(100% - 165px)}
+  body .panneau .noel-panneau .noel-essai-barre:has(.btn)>span{display:none}
+  body .panneau .noel-panneau .noel-essai-barre>span{padding:.3em .45em}
+  body .panneau .noel-panneau .noel-essai-barre>span b{display:none}
+  body .panneau .noel-panneau .noel-essai-barre .btn,
+  body .panneau .noel-panneau:has(:is(.noel-calendrier,.noel-case,.noel-binomes,.noel-ouverture,.noel-menu-essais,.noel-essai-fini))>.panneau-entete .fermer{
+    font-size:15px;padding-inline:.72em
+  }
+  body .noel-ui .noel-menu-essais .noel-scenarios .noel-scenario-texte>strong{font-size:18px}
+  body .noel-ui .noel-menu-essais .noel-scenarios .noel-scenario-texte>small{font-size:15px}
+  .noel-ui .noel-menu-essais .noel-scenarios{gap:12px}
+  .noel-ui .noel-menu-essais .noel-scenario{padding:15px 11px;gap:10px}
+  .noel-ui .noel-menu-essais .noel-scenario-icone{width:44px}
+}
+
+/* Voyage de Noël. La fenêtre Carte et l'escale en direct partagent le même atlas. */
+:is(.noel-voyage-panneau,.noel-voyage-ecran,.noel-voyage-souvenirs){
+  --polaire-encre:#082750;--polaire-or:#ffda70;--polaire-pin:#00695e;--polaire-baie:#ac2343;
+  --polaire-jour:#fffaf0;--polaire-givre:#dcf7ff;
+  --polaire-ecart:clamp(12px,1.9vh,28px);
+}
+[data-noel-escale="islande"],[data-noel-tampon="islande"],.noel-voyage-itineraire li:nth-child(2){--polaire-ville:url(img/noel-islande.webp)}
+[data-noel-escale="laponie"],[data-noel-tampon="laponie"],.noel-voyage-itineraire li:nth-child(3){--polaire-ville:url(img/noel-laponie.webp)}
+[data-noel-escale="pole-nord"],[data-noel-tampon="pole-nord"],.noel-voyage-itineraire li:nth-child(4){--polaire-ville:url(img/noel-pole-nord.webp)}
+#stage #layer:has(>.noel-voyage-ecran),.v2-projection .panneau:has(.noel-voyage-panneau){
+  background:linear-gradient(180deg,#05193694,#06214ac7 62%,#051936c2),url(illustrations/noel/baie.webp) center/cover,#0a2b56;
+  padding:clamp(8px,1.5vh,24px) clamp(10px,2.4vw,48px);overscroll-behavior:contain
+}
+#stage #layer>.noel-voyage-ecran,.v2-projection .panneau>.noel-voyage-panneau{
+  box-sizing:border-box;position:relative;max-width:min(95vw,1480px)!important;width:min(100%,153vh);margin:auto;
+  flex:none;padding:var(--polaire-ecart) clamp(14px,2vw,40px)!important;
+  color:#fff;background:none!important;border:none;box-shadow:none
+}
+:is(.noel-voyage-carte,.noel-voyage-escale,.noel-voyage-retour) h2{
+  padding:0;margin:0;color:white;font:800 clamp(31px,min(3.65vw,5.9vh),64px)/1.07 var(--display);
+  text-shadow:0 3px 4px #00152d4a;letter-spacing:-.02em
+}
+.noel-ui :is(.noel-voyage-carte,.noel-voyage-escale) .noel-surtitre{
+  display:block;margin-bottom:4px;color:var(--polaire-or);font:800 clamp(14px,1.26vw,22px)/1.2 var(--display);letter-spacing:.085em
+}
+#layer .noel-voyage-ecran .noel-actions{gap:12px;margin:var(--polaire-ecart) 0 6px}
+#layer .noel-voyage-ecran .noel-actions .btn{
+  font:800 clamp(17px,1.55vw,28px)/1.1 var(--display);padding:.56em 1.15em;border-radius:15px;
+  min-height:46px;color:white;background:#093362;border:1px solid #aacfee;box-shadow:none
+}
+#layer .noel-voyage-ecran .noel-actions .prim{
+  background:linear-gradient(#fff19c,#ffd147);border:2px solid #fff3a7;color:var(--polaire-encre);box-shadow:0 4px 0 #d88b11
+}
+#layer .noel-voyage-ecran .noel-actions .prim:after{content:"";display:inline-block;width:.4em;height:.4em;margin-left:.72em;transform:rotate(45deg);border:solid;border-width:.12em .12em 0 0}
+#layer .noel-voyage-ecran .btn:enabled:hover{filter:brightness(1.11)}
+#layer .noel-voyage-ecran :focus-visible{outline:3px solid white;outline-offset:4px}
+#layer .noel-voyage-ecran h2:focus{outline:none;box-shadow:none}
+.v2-projection .panneau .noel-voyage-panneau .panneau-entete{
+  position:absolute;right:1.55vw;top:var(--polaire-ecart);background:none;box-shadow:none;border:0;padding:0;margin:0
+}
+.v2-projection .panneau .noel-voyage-panneau .fermer{
+  background:#082750a3;color:white;border:1px solid #a1e2ed91;border-radius:99px;box-shadow:none
+}
+.noel-voyage-carte header{
+  display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;
+  column-gap:1em;margin-block:0 var(--polaire-ecart)
+}
+.noel-voyage-panneau .noel-voyage-carte header{padding-right:clamp(145px,12vw,220px)}
+.noel-voyage-carte header .noel-surtitre,.noel-voyage-carte header h2{grid-column:1}
+.noel-voyage-carte header .noel-voyage-cap{
+  grid-column:2;grid-row:1/3;max-width:24ch;color:#fff4c2;text-align:right;
+  font:800 clamp(19px,2.12vw,35px)/1.12 var(--display);margin:0;text-wrap:balance
+}
+.noel-voyage-carte .noel-voyage-atlas{
+  padding:0;gap:0;grid-template-columns:1.55fr minmax(330px,1fr);background:var(--polaire-jour);
+  border:0;border-radius:20px;overflow:hidden;align-items:stretch;box-shadow:0 4px 14px #02183e57
+}
+.noel-voyage-carte .noel-voyage-atlas>svg{
+  width:100%;height:100%;max-height:none;min-height:0;border-radius:0;border:none;
+  background:radial-gradient(ellipse at 45% 50%,#126996,#103d6a 68%,#082c57)
+}
+.noel-voyage-carte .noel-voyage-terres{stroke:#d9ffef;stroke-width:.35;filter:drop-shadow(0 1px .2px #042c46a8)}
+.noel-voyage-carte .noel-voyage-equateur{stroke:#a8e7ff;stroke-width:.4;stroke-dasharray:1.5 2}
+.noel-voyage-carte .noel-voyage-route{stroke:#f3f8ff;stroke-width:1.05;stroke-dasharray:1.3 2.45}
+.noel-voyage-carte .noel-voyage-route-faite{stroke:#ffd860;stroke-width:1.35;filter:drop-shadow(0 .3px .22px #052244)}
+.noel-voyage-carte .noel-voyage-repere circle{fill:#9d2342;stroke:#fffaf0;stroke-width:.74}
+.noel-voyage-carte .noel-voyage-repere.visite circle{fill:#fff0a3;stroke:#09365a}
+.noel-voyage-carte .noel-voyage-repere text{font:800 5.2px var(--display);fill:white;transform:translateY(.58px)}
+.noel-voyage-carte .noel-voyage-repere.visite text{fill:var(--polaire-encre)}
+.noel-voyage-carte .noel-voyage-navire image{filter:drop-shadow(0 .45px .25px #00172c)}
+.noel-voyage-carte .noel-voyage-navire .battement{
+  fill:none;stroke:#ffdd65;stroke-width:.8;transform-origin:0 0;animation:noel-cap 2.8s ease-out infinite
+}
+@keyframes noel-cap{0%,12%{opacity:1;transform:scale(.85)}90%,100%{opacity:0;transform:scale(1.65)}}
+.noel-voyage-carte .noel-voyage-itineraire{
+  position:relative;grid-template-rows:repeat(4,1fr);gap:clamp(3px,.6vh,10px);padding:clamp(8px,1.4vh,24px);
+  background:linear-gradient(140deg,#f6fcff,#e6f4fb)
+}
+.noel-voyage-carte .noel-voyage-itineraire li{
+  position:relative;gap:.65em;padding:.6em 29% .6em .7em;border-radius:14px;
+  font-size:clamp(15px,1.3vw,23px);line-height:1.12;color:#344b6a
+}
+.noel-voyage-itineraire li:after{
+  content:"";position:absolute;inset:8% 2% 8% 74%;background:var(--polaire-ville) center/contain no-repeat;
+  filter:drop-shadow(0 2px 2px #07335d3b)
+}
+.noel-voyage-itineraire li:first-child:after{display:none}
+.noel-voyage-carte .noel-voyage-itineraire li[aria-current]{
+  background:var(--polaire-encre);border-color:#295283;box-shadow:0 4px 8px #1e486225
+}
+.noel-voyage-carte .noel-voyage-itineraire li>span{
+  width:2.1em;height:2.1em;font-size:1em;background:var(--polaire-baie);color:white
+}
+.noel-voyage-carte .noel-voyage-itineraire li:is(:first-child,:has(em))>span{
+  background:var(--polaire-or);color:var(--polaire-encre)
+}
+.noel-voyage-carte .noel-voyage-itineraire strong{color:var(--polaire-encre);font-size:1.38em;line-height:1.05}
+.noel-voyage-carte .noel-voyage-itineraire li[aria-current] strong{color:var(--polaire-or)}
+.noel-voyage-carte .noel-voyage-itineraire li[aria-current] small{color:white}
+.noel-voyage-carte .noel-voyage-itineraire :is(small,em){font-size:.98em;color:#304d64;line-height:1.15;margin-top:3px}
+.noel-voyage-carte .noel-voyage-itineraire em{color:var(--polaire-pin);font-size:.88em}
+.noel-voyage-carte .noel-voyage-itineraire li[aria-current] em{color:#93fbe3}
+.noel-ui .noel-voyage-carte .noel-voyage-avance{
+  margin:var(--polaire-ecart) auto 0;color:var(--polaire-givre);line-height:1.2;
+  font:700 clamp(16px,1.4vw,26px)/1.2 var(--texte)
+}
+.noel-voyage-carte .noel-voyage-avance progress{
+  width:min(340px,38%);height:12px;appearance:none;-webkit-appearance:none;overflow:hidden;
+  accent-color:var(--polaire-or);border:0;border-radius:9px;background:#ffffff3d
+}
+.noel-voyage-avance progress::-webkit-progress-bar{background:transparent}
+.noel-voyage-avance progress::-webkit-progress-value{border-radius:8px;background:linear-gradient(90deg,#ffbb49,#ffe892)}
+.noel-voyage-avance progress::-moz-progress-bar{border-radius:8px;background:linear-gradient(90deg,#ffbb49,#ffe892)}
+/* Carnet vivant pendant la découverte. */
+.noel-voyage-ecran .noel-voyage-fiche{
+  display:grid;grid-template-columns:37% minmax(0,1fr);column-gap:clamp(16px,2.4vw,36px);row-gap:0
+}
+.noel-voyage-fiche .noel-voyage-decouverte{display:contents}
+.noel-voyage-fiche:has(.noel-voyage-illustration) header{grid-area:1/2;align-self:end;text-align:left}
+.noel-voyage-fiche header h2{margin:0 0 .25em}
+.noel-voyage-fiche .noel-voyage-illustration{
+  grid-area:1/1/3/2;align-self:center;aspect-ratio:auto;max-height:34vh;object-fit:contain;
+  filter:drop-shadow(0 6px 6px #0414386b);border:none;box-shadow:none;background:none;border-radius:0
+}
+.noel-voyage-fiche .noel-voyage-decouverte>p{
+  grid-area:2/2;align-self:start;font-size:clamp(18px,1.68vw,30px);line-height:1.35;color:#f0f8ff
+}
+.noel-voyage-fiche:not(:has(.noel-voyage-illustration)) :is(header,.noel-voyage-decouverte>p){grid-column:1/-1}
+.noel-voyage-fiche :is(.noel-voyage-culture,.noel-voyage-message,.noel-actions){grid-column:1/-1}
+.noel-voyage-fiche .noel-voyage-culture{
+  margin-top:var(--polaire-ecart);gap:0;grid-template-columns:1fr 1.65fr 1.1fr;
+  border-radius:20px;overflow:hidden;background:var(--polaire-jour);box-shadow:0 4px 12px #04143844
+}
+.noel-voyage-fiche .noel-voyage-culture>section{
+  background:none;border:0;border-radius:0;color:var(--polaire-encre);
+  padding:clamp(10px,1.3vw,28px);gap:.45em
+}
+.noel-voyage-fiche .noel-voyage-culture .noel-voyage-faune{
+  grid-template-columns:35% minmax(0,1fr);background:linear-gradient(120deg,#beeef0,#f1fcff);
+  text-align:left;gap:12px
+}
+.noel-voyage-fiche .noel-voyage-culture h3{
+  color:var(--polaire-pin);font-size:clamp(21px,1.85vw,33px);line-height:1.1
+}
+.noel-voyage-fiche .noel-voyage-culture p{
+  color:var(--polaire-encre);font:700 clamp(17px,1.46vw,27px)/1.26 var(--texte)
+}
+.noel-voyage-album figcaption strong:first-letter,
+.noel-voyage-animal-decouvert h3:first-letter{text-transform:uppercase}
+.noel-ui img.noel-voyage-animal{
+  object-fit:contain;background:none;filter:drop-shadow(0 7px 5px #11375830)
+}
+.noel-voyage-faune .noel-voyage-animal{height:clamp(110px,21vh,210px);width:100%}
+#layer .noel-voyage-ecran .noel-voyage-culture .noel-voyage-ecoute{
+  min-height:44px;background:var(--polaire-pin);color:#fff;
+  border:0;border-radius:99px;box-shadow:0 3px 0 #014d4a;line-height:1.1;
+  font-size:clamp(16px,1.38vw,26px);padding:.5em 1em;text-shadow:none
+}
+#layer .noel-voyage-ecran .noel-voyage-culture .noel-voyage-ecoute[aria-pressed=true]{
+  background:var(--polaire-baie);box-shadow:0 3px 0 #73192e
+}
+.noel-voyage-fiche .noel-voyage-message:not(:empty){
+  margin:8px 0 0;text-align:center;color:#ffdd97;line-height:1.3
+}
+
+/* Le passeport et le portrait de l'animal font partie de la même collection. */
+.noel-voyage-escale:has(.noel-voyage-a-tamponner,.noel-voyage-animal-decouvert),.noel-voyage-retour{
+  padding-block:clamp(6px,1vh,20px)
+}
+.noel-voyage-escale .noel-voyage-invitation,.noel-voyage-animal-decouvert p{
+  color:var(--polaire-givre);margin:7px auto 0;font:700 clamp(17px,1.5vw,25px)/1.25 var(--texte)
+}
+.noel-voyage-escale .noel-voyage-a-tamponner{
+  --cote:clamp(24px,3vw,54px);
+  display:grid;grid-template-columns:41% 1fr;grid-template-rows:1fr auto 1fr;
+  justify-items:start;text-align:left;width:min(790px,100%);gap:4px 2vw;
+  margin:clamp(18px,3vh,36px) auto;padding:var(--cote);min-height:min(32vh,320px);
+  color:var(--polaire-encre);border:4px solid #fffdf6;border-radius:21px;
+  outline:2px dashed #aa954f;outline-offset:-14px;
+  background:radial-gradient(ellipse at 10% 12%,#fffcf2,transparent 58%),linear-gradient(145deg,#fff1ce,#fffdf4);
+  box-shadow:0 5px 0 #cca85e,0 13px 15px #0414385c;transition:transform .2s ease
+}
+.noel-voyage-escale .noel-voyage-a-tamponner:before{
+  content:"";grid-area:1/1/4/2;align-self:stretch;width:100%;background:var(--polaire-ville) center/contain no-repeat;
+  filter:drop-shadow(0 5px 8px #08275029)
+}
+.noel-voyage-escale .noel-voyage-a-tamponner strong{
+  align-self:end;font:800 clamp(26px,2.6vw,43px)/1.1 var(--display)
+}
+.noel-voyage-escale .noel-voyage-a-tamponner span{
+  font:700 clamp(18px,1.6vw,30px)/1.2 var(--texte);color:var(--polaire-pin)
+}
+.noel-voyage-escale .noel-voyage-a-tamponner b{
+  align-self:start;border-radius:14px;background:var(--polaire-baie);font:800 clamp(16px,1.5vw,27px)/1.18 var(--display);
+  padding:.65em 1em;box-shadow:0 4px 0 #73192e
+}
+.noel-voyage-escale .noel-voyage-a-tamponner:hover{transform:translateY(-3px)}
+.noel-voyage-escale .noel-voyage-a-tamponner:active{transform:translateY(4px)}
+.noel-voyage-escale .noel-voyage-animal-decouvert{
+  display:grid;grid-template-columns:42% 1fr;align-items:center;text-align:left;
+  width:min(94%,940px);max-width:none;gap:.45em 4%;margin:var(--polaire-ecart) auto
+}
+.noel-voyage-escale .noel-voyage-animal-decouvert .noel-voyage-animal{
+  grid-area:1/1/3/2;position:relative;max-width:none;height:clamp(180px,41vh,390px);
+  background:none;
+  animation:noel-souvenir .52s cubic-bezier(.15,.83,.3,1.25) both
+}
+@keyframes noel-souvenir{from{transform:translateY(10%) scale(.78);opacity:.2}to{transform:none;opacity:1}}
+.noel-voyage-escale .noel-voyage-animal-decouvert h3{
+  align-self:end;color:var(--polaire-or);font:800 clamp(25px,min(2.6vw,4.2vh),42px)/1.15 var(--display);
+  margin:0;text-wrap:pretty
+}
+.noel-voyage-escale .noel-voyage-animal-decouvert p{align-self:start;margin:0}
+.noel-voyage-ecran .noel-voyage-retour{width:min(97%,820px);max-width:none}
+.noel-voyage-ecran .noel-voyage-retour>img{width:min(25vw,250px);height:min(32vh,250px)}
+.noel-voyage-ecran .noel-voyage-retour p{color:white;font-size:clamp(18px,1.7vw,32px);line-height:1.35}
+#c-corps .noel-voyage-souvenirs{
+  padding:clamp(16px,2.4vw,34px);border:0;border-radius:22px;
+  background:linear-gradient(120deg,#082750ec,#0a516adb),url(illustrations/noel/baie.webp) center/cover,#0a2b56
+}
+#c-corps .noel-voyage-souvenirs h3{margin:0;color:var(--polaire-or);font-size:clamp(23px,2.4vw,38px)}
+#c-corps .noel-voyage-souvenirs :is(article,figure){
+  background:#e9f9ff;border:0;border-radius:15px;color:var(--polaire-encre);padding:16px;
+  font-size:clamp(16px,1.3vw,24px);gap:.28em
+}
+#c-corps .noel-voyage-souvenirs strong{font:800 1.2em/1.18 var(--display)}
+#c-corps .noel-voyage-souvenirs .noel-voyage-tampon{
+  outline:1.5px dashed #297a92;outline-offset:-8px
+}
+#c-corps .noel-voyage-tampon.acquis{outline-color:#a47b28;background:var(--polaire-jour)}
+#c-corps .noel-voyage-tampon:before{content:"";width:85%;height:105px;background:var(--polaire-ville) center/contain no-repeat}
+#c-corps .noel-voyage-tampon img{position:absolute;top:3%;right:5%;width:26%}
+#c-corps .noel-voyage-souvenirs :is(figcaption span,small,time){font-size:.98em;color:var(--polaire-pin);font-weight:700}
+#c-corps .noel-voyage-mystere{font-size:5em;color:#3e748e}
+#c-corps .noel-voyage-animaux .noel-voyage-animal{height:clamp(155px,17vw,260px)}
+/* Garder la sortie et l'action principale dans la zone de projection. */
+@media(min-width:851px) and (max-height:820px){
+  #stage #layer>.noel-voyage-ecran:has(.noel-voyage-atlas){--polaire-ecart:clamp(7px,1.3vh,12px);width:min(100%,146vh)}
+  .noel-voyage-carte .noel-voyage-itineraire li{padding-block:.42em}
+  .noel-voyage-carte .noel-voyage-itineraire{gap:3px;padding:8px}
+}
+@media(min-width:851px) and (max-height:650px){
+  #stage #layer>.noel-voyage-ecran{--polaire-ecart:9px}
+  .noel-voyage-carte .noel-voyage-atlas{grid-template-columns:1.08fr 1fr}
+  #stage #layer>.noel-voyage-ecran:has(.noel-voyage-atlas){--polaire-ecart:6px}
+  .noel-voyage-carte .noel-voyage-itineraire li{font-size:14px;padding-block:.3em}
+  .noel-voyage-carte .noel-voyage-itineraire :is(small,em){margin-top:0}
+  .noel-voyage-carte .noel-voyage-itineraire strong{font-size:1.2em}
+  #layer .noel-voyage-ecran .noel-actions .btn{font-size:16px;min-height:43px}
+  .noel-voyage-fiche .noel-voyage-culture>section{padding:9px}
+  .noel-voyage-fiche .noel-voyage-culture h3{font-size:18px}
+  .noel-voyage-fiche .noel-voyage-culture p{font-size:16px}
+}
+@media(max-width:850px){
+  .noel-voyage-carte .noel-voyage-atlas{grid-template-columns:minmax(0,1fr)}
+  .noel-voyage-carte .noel-voyage-atlas>svg{height:auto;max-height:37vh}
+  .noel-voyage-carte .noel-voyage-itineraire{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,1fr)}
+  .noel-voyage-carte .noel-voyage-itineraire li{font-size:14px}
+  .noel-voyage-carte .noel-voyage-itineraire strong{font-size:1.26em}
+  .noel-voyage-carte header{display:block}
+  .noel-voyage-carte header .noel-voyage-cap{text-align:left;max-width:none;margin-top:3px}
+  .noel-voyage-fiche .noel-voyage-culture{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .noel-voyage-fiche .noel-voyage-culture .noel-voyage-faune{grid-area:1/1/2/-1;grid-template-columns:30% 1fr}
+  .noel-voyage-fiche .noel-voyage-culture>section:nth-child(3){border-left:1px solid #e6d9bb}
+  .noel-voyage-fiche .noel-voyage-faune .noel-voyage-animal{height:142px}
+  #c-corps .noel-voyage-souvenirs :is(article,figure){padding:12px}
+  #c-corps .noel-voyage-souvenirs .noel-voyage-tampons,#c-corps .noel-voyage-souvenirs .noel-voyage-album{gap:8px}
+}
+@media(max-width:620px){
+  #stage #layer>.noel-voyage-ecran,.v2-projection .panneau>.noel-voyage-panneau{
+    --polaire-ecart:12px;padding:13px 10px!important;max-width:100%!important
+  }
+  .v2-projection .panneau .noel-voyage-panneau .fermer{font-size:15px;min-height:40px;padding:.55em .62em}
+  .noel-voyage-carte header .noel-voyage-cap{font-size:18px}
+  .noel-voyage-panneau .noel-voyage-carte header{padding-right:0}
+  .noel-voyage-panneau .noel-voyage-carte header h2{padding-right:86px}
+  .noel-ui .noel-voyage-carte header .noel-surtitre,
+  .noel-ui .noel-voyage-escale header .noel-surtitre{font-size:13px;letter-spacing:.045em}
+  .noel-voyage-ecran h2,.noel-voyage-carte header h2{font-size:26px}
+  .noel-voyage-carte .noel-voyage-atlas{border-radius:14px}
+  .noel-voyage-carte .noel-voyage-itineraire{grid-template-columns:1fr;grid-template-rows:repeat(4,auto);gap:2px;padding:5px}
+  .noel-voyage-carte .noel-voyage-itineraire li{padding:.32em 19% .32em .45em}
+  .noel-voyage-itineraire li:after{left:82%}
+  .noel-voyage-carte .noel-voyage-itineraire :is(small,em){margin-top:1px}
+  .noel-voyage-carte .noel-voyage-itineraire li>span{width:1.85em;height:1.85em}
+  .noel-ui .noel-voyage-carte .noel-voyage-avance{font-size:16px;gap:7px}
+  .noel-voyage-carte .noel-voyage-avance progress{height:9px;width:86%}
+  #layer .noel-voyage-ecran .noel-actions{display:flex;flex-wrap:nowrap;gap:8px;margin-bottom:3px}
+  #layer .noel-voyage-ecran .noel-actions .btn{font-size:16px;padding:.48em .5em;line-height:1.13}
+  #layer .noel-voyage-ecran .noel-actions .prim:after{display:none}
+  .noel-voyage-ecran .noel-voyage-fiche{column-gap:13px;grid-template-columns:38% minmax(0,1fr)}
+  .noel-voyage-fiche:has(.noel-voyage-illustration) header{align-self:center}
+  .noel-voyage-fiche .noel-voyage-illustration{grid-area:1/1}
+  .noel-voyage-fiche .noel-voyage-decouverte>p{grid-area:2/1/3/-1;font-size:17px;margin-top:10px}
+  .noel-voyage-fiche .noel-voyage-culture .noel-voyage-faune{grid-template-columns:minmax(102px,34%) 1fr;gap:9px}
+  .noel-voyage-fiche .noel-voyage-faune .noel-voyage-animal{height:126px}
+  .noel-voyage-fiche .noel-voyage-culture>section{padding:11px 8px;gap:.26em}
+  .noel-voyage-fiche .noel-voyage-culture h3{font-size:18px}
+  .noel-voyage-fiche .noel-voyage-culture p{font-size:16px;line-height:1.2}
+  #layer .noel-voyage-ecran .noel-voyage-culture .noel-voyage-ecoute{font-size:15px;padding:.45em .55em}
+  .noel-voyage-escale .noel-voyage-a-tamponner{
+    display:flex;text-align:center;padding:24px;margin:17px auto;min-height:0;gap:5px
+  }
+  .noel-voyage-escale .noel-voyage-a-tamponner:before{height:118px}
+  .noel-voyage-escale .noel-voyage-a-tamponner :is(strong,b){align-self:center}
+  .noel-voyage-escale .noel-voyage-a-tamponner b{margin-top:7px}
+  .noel-voyage-escale .noel-voyage-animal-decouvert{display:flex;flex-direction:column;gap:10px;text-align:center}
+  .noel-voyage-escale .noel-voyage-animal-decouvert .noel-voyage-animal{height:min(33vh,270px)}
+  .noel-voyage-escale .noel-voyage-animal-decouvert :is(h3,p){align-self:center}
+  .noel-voyage-escale .noel-voyage-animal-decouvert h3{font-size:23px}
+  #c-corps .noel-voyage-souvenirs{padding:13px}
+}
+@media(max-width:359px){
+  .noel-voyage-fiche .noel-voyage-culture{grid-template-columns:1fr}
+  .noel-voyage-fiche .noel-voyage-culture .noel-voyage-faune{grid-template-columns:1fr;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+  .noel-voyage-carte .noel-voyage-navire .battement,
+  .noel-voyage-escale .noel-voyage-animal-decouvert .noel-voyage-animal{animation:none}
+  .noel-voyage-escale .noel-voyage-a-tamponner{transition:none}
+}
+
+/* Courrier du pôle Nord. Les mêmes scènes sont lisibles dans le rituel et
+   dans la fenêtre du calendrier. La télécommande garde toutes ses commandes. */
+.noel-ui{
+  --p-nuit:#082750;--p-or:#ffda70;--p-sapin:#006451;--p-rouge:#a21c37;--p-ivoire:#fffaf0;
+  --p-ombre:0 12px 36px #001c4780;--p-texte:0 3px 4px #001c47
+}
+body :is(#layer,.panneau):has(.noel-prologue,.noel-lettre,.noel-coffre,.noel-coffre-ouvert,.noel-indices-coffre){
+  background:linear-gradient(180deg,#06163ba6,#041d4599 55%,#05143dde),url("img/noel-fond-calendrier.webp") center / cover no-repeat,#082750;
+  padding:clamp(12px,2vh,28px) clamp(14px,2.4vw,36px);
+  scroll-padding:12px
+}
+body #layer:has(.noel-prologue,.noel-lettre,.noel-coffre,.noel-coffre-ouvert,.noel-indices-coffre){
+  justify-content:safe center
+}
+body :is(#layer,.panneau)>.carte:is(.noel-rituel,.noel-panneau):has(.noel-prologue,.noel-lettre,.noel-coffre,.noel-coffre-ouvert,.noel-indices-coffre){
+  position:relative;width:100%;max-width:1630px!important;background:none!important;
+  border:none;box-shadow:none;padding:0!important;min-width:0;color:white
+}
+body :is(#layer,.panneau)>.carte.noel-panneau:has(.noel-prologue,.noel-lettre,.noel-coffre,.noel-coffre-ouvert,.noel-indices-coffre){
+  display:grid;align-content:center;min-height:calc(100svh - 48px);
+  padding-top:66px!important
+}
+body .panneau .noel-panneau:has(.noel-prologue,.noel-lettre,.noel-coffre,.noel-coffre-ouvert,.noel-indices-coffre)>.panneau-entete{
+  position:absolute;right:16px;top:12px;padding:0;margin:0;background:none;box-shadow:none;
+  border:0;width:auto;z-index:5
+}
+body .panneau .noel-panneau:has(.noel-prologue,.noel-lettre,.noel-coffre,.noel-coffre-ouvert,.noel-indices-coffre)>.panneau-entete .fermer{
+  font-size:1rem;color:#fff;background:#022553d9;box-shadow:none;border:1px solid #afdbff80;
+  padding:.6em 1em;border-radius:99px;min-height:44px
+}
+body .noel-ui :is(.noel-prologue,.noel-lettre,.noel-coffre,.noel-coffre-ouvert,.noel-indices-coffre) h2{
+  color:white;text-shadow:var(--p-texte);font:800 clamp(1.75rem,3.8vw,4.4rem)/1.04 var(--display);
+  letter-spacing:-.02em;margin:0;text-wrap:balance;overflow-wrap:anywhere
+}
+body :is(#layer,.panneau) .noel-ui :is(.noel-prologue,.noel-lettre,.noel-coffre,.noel-coffre-ouvert,.noel-indices-coffre) .btn{
+  background:#082750dc;border:1.5px solid #b1dbff80;color:#fff;border-radius:15px;
+  min-height:46px;font:800 clamp(1rem,1.48vw,1.68rem)/1.12 var(--display);padding:.6em 1.1em;
+  text-shadow:none;text-decoration:none;box-shadow:0 3px 0 #03173688
+}
+body :is(#layer,.panneau) .noel-ui :is(.noel-prologue,.noel-lettre,.noel-coffre,.noel-coffre-ouvert,.noel-indices-coffre) .btn.prim,
+body .noel-ui .noel-prologue .noel-bouteille>span:last-child{
+  color:var(--p-nuit);background:linear-gradient(#ffeb92,#ffcf39);border:2px solid #fff4b1;
+  box-shadow:0 4px 0 #d38919,0 8px 18px #011b4429;
+  font:800 clamp(1.2rem,1.72vw,1.95rem)/1.12 var(--display);padding:.55em 1.3em;border-radius:16px
+}
+body :is(#layer,.panneau) .noel-ui :is(.noel-prologue,.noel-lettre,.noel-coffre,.noel-coffre-ouvert,.noel-indices-coffre) .btn:enabled:active{box-shadow:none;transform:translateY(3px)}
+body :is(#layer,.panneau) .noel-ui :is(.noel-prologue,.noel-lettre,.noel-coffre,.noel-indices-coffre) button:focus-visible{
+  outline:3px solid white;outline-offset:3px
+}
+
+/* Arrivée de la bouteille et du pli cacheté. */
+.noel-ui .noel-prologue{padding:10px 0;color:white;text-align:center}
+body .noel-ui .noel-prologue h2{max-width:28ch;margin:0 auto}
+.noel-ui .noel-prologue .noel-bouteille{
+  isolation:isolate;position:relative;padding:0;border:none;box-shadow:none;background:none;
+  max-width:min(100%,520px);margin:clamp(14px,3vh,36px) auto;gap:clamp(12px,2vh,30px)
+}
+.noel-ui .noel-prologue .noel-bouteille>img,.noel-ui .noel-prologue .noel-bouteille>svg{
+  width:92%;height:clamp(140px,40vh,470px);object-fit:contain;filter:drop-shadow(0 10px 14px #00143799)
+}
+.noel-ui .noel-prologue .noel-enveloppe{--pli-du-pole:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 400 270'><defs><linearGradient id='papier' x2='0.3' y2='1'><stop stop-color='%23fff5cb'/><stop offset='1' stop-color='%23d49b50'/></linearGradient><linearGradient id='volet' x2='0' y2='1'><stop stop-color='%23fffef0'/><stop offset='.6' stop-color='%23fff2cb'/><stop offset='1' stop-color='%23f8d38b'/></linearGradient><radialGradient id='sceau' cx='.35' cy='.2' r='.87'><stop stop-color='%23ff7453'/><stop offset='.35' stop-color='%23ed3530'/><stop offset='.8' stop-color='%23a20730'/><stop offset='1' stop-color='%23560722'/></radialGradient><linearGradient id='or' x2='.6' y2='1'><stop stop-color='%23ffbb34'/><stop offset='.5' stop-color='%23fff8b6'/><stop offset='1' stop-color='%23dfa138'/></linearGradient><rect id='base' x='21' y='24' width='358' height='226' rx='14'/><path id='flocon' d='M0 0V-24M-7 -18 0 -12 7 -18' fill='none' stroke='url(%23or)' stroke-width='4' stroke-linecap='round'/></defs><use xlink:href='%23base' y='5' fill='%2394602d'/><use xlink:href='%23base' fill='url(%23papier)' stroke='%23ffc476' stroke-width='4'/><path d='M24 243 177 105 Q200 87 223 105 L376 243 Q376 249 365 250H36Q25 249 24 243' fill='url(%23volet)' stroke='%23ca8434' stroke-width='2'/><path d='M22 39 176 174 Q200 191 224 174 L378 39Z' fill='%238b47274d'/><path d='M22 39 173 159 Q200 179 227 159 L378 39 Q378 24 361 24H36Q22 24 22 39Z' fill='url(%23volet)' stroke='%2399622f' stroke-width='2'/><path d='M34 40 185 155 Q200 167 215 155 L366 40M44 237H356' fill='none' stroke='%23d49747' stroke-width='2'/><path d='M41 37H359 M41 236H359' stroke='%23bf1a37' stroke-width='6' stroke-dasharray='14 22'/><path d='M59 37H359 M59 236H359' stroke='%23077366' stroke-width='6' stroke-dasharray='14 22'/><circle cx='200' cy='145' r='44' fill='%2365351760'/><circle cx='200' cy='140' r='42' fill='url(%23sceau)' stroke='url(%23or)' stroke-width='3'/><circle cx='200' cy='140' r='33' fill='url(%23sceau)' stroke='%23fc966a' stroke-width='2'/><g transform='translate(200 140)'><use xlink:href='%23flocon' transform='rotate(0)'/><use xlink:href='%23flocon' transform='rotate(60)'/><use xlink:href='%23flocon' transform='rotate(120)'/><use xlink:href='%23flocon' transform='rotate(180)'/><use xlink:href='%23flocon' transform='rotate(240)'/><use xlink:href='%23flocon' transform='rotate(300)'/><circle r='5' fill='url(%23or)'/></g></svg>")}
+.noel-ui .noel-prologue .noel-enveloppe>svg>*{display:none}
+.noel-ui .noel-prologue .noel-enveloppe>svg{
+  transform:rotate(-4deg);background:var(--pli-du-pole) center / contain no-repeat
+}
+.noel-ui .noel-prologue .noel-bouteille:hover>span:last-child{filter:brightness(1.05)}
+
+/* La carte illustrée et le papier partagent la largeur du tableau. */
+.noel-ui .noel-lettre{
+  display:grid;grid-template-columns:minmax(0,29fr) minmax(0,71fr);align-items:center;
+  gap:clamp(12px,2vh,28px) clamp(20px,3vw,54px);max-width:1600px;margin:auto
+}
+.noel-ui .noel-lettre .noel-courrier-entete{
+  display:flex;flex-direction:column-reverse;max-width:none;gap:clamp(18px,3vh,42px);
+  background:none;border:none;overflow:visible;grid-row:1/3;min-width:0
+}
+.noel-ui .noel-courrier-entete>div{padding:0}
+.noel-ui .noel-lettre .noel-courrier-entete h2{font-size:clamp(1.55rem,3.3vw,3.8rem)}
+.noel-ui .noel-courrier-image{
+  width:100%;max-width:500px;aspect-ratio:1.5;object-fit:cover;
+  border-radius:14px;border:clamp(5px,.6vw,11px) solid #fff9e6;transform:rotate(-2deg);box-shadow:var(--p-ombre)
+}
+.noel-ui .noel-lettre .noel-parchemin,.noel-ui .noel-coffre-ouvert .noel-cachette{
+  background:linear-gradient(#fffdf6,#fff8e6) padding-box,
+    repeating-linear-gradient(123deg,#b32541 0 14px,#fffdf6 14px 28px,#117967 28px 42px,#fffdf6 42px 56px) border-box;
+  width:100%;max-width:none;margin:0;box-shadow:var(--p-ombre);
+  padding:clamp(14px,2.8vh,40px) clamp(20px,2.5vw,45px);border:4px solid transparent;border-radius:20px;
+  font-size:clamp(1.07rem,min(1.64vw,2.87vh),1.85rem);text-align:left;color:var(--p-nuit)
+}
+.noel-ui .noel-lettre .noel-parchemin p{
+  color:var(--p-nuit);font:400 1em/1.32 var(--texte);margin:0 0 .45em;text-wrap:pretty
+}
+.noel-ui .noel-lettre .noel-parchemin p:first-child{
+  font:800 1.25em/1.1 var(--display);color:var(--p-sapin);margin:0 0 .5em
+}
+.noel-ui .noel-lettre:not(:has([data-noel-action="cadenas"])) .noel-parchemin p:nth-last-child(2),
+.noel-ui .noel-lettre:has([data-noel-action="cadenas"]) .noel-parchemin p:last-child{
+  font:800 1.25em/1.05 var(--display);text-align:right;color:var(--p-rouge);margin-bottom:0;border:0;padding:0
+}
+.noel-ui .noel-lettre:has([data-noel-action="cadenas"]) .noel-parchemin p:nth-last-child(2){
+  color:var(--p-sapin);font:700 1em/1.3 var(--texte);text-align:left
+}
+.noel-ui .noel-lettre:not(:has([data-noel-action="cadenas"])) .noel-parchemin p:last-child{
+  font:italic .9em/1.28 var(--texte);border-top:1px solid #ddcfa9;padding:.6em 0 0;
+  margin:.6em 0 0;color:#415866
+}
+.noel-ui .noel-lettre .noel-actions{
+  margin:0 0 5px;align-items:center;justify-content:center;gap:12px
+}
+
+/* Serrure en laiton et émail, chiffres larges pour les élèves du dernier rang. */
+.noel-ui .noel-coffre,.noel-ui .noel-coffre-ouvert{
+  grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);column-gap:5%;max-width:1340px;
+  padding:0 clamp(6px,3vw,56px);color:white
+}
+.noel-ui .noel-coffre header{align-self:end}
+.noel-ui .noel-coffre header h2{font-size:clamp(1.8rem,min(3.9vw,6.1vh),4rem)}
+.noel-ui .noel-coffre header p{
+  color:#e4f9ff;text-shadow:var(--p-texte);font:400 clamp(1.15rem,min(2.1vw,3.6vh),2rem)/1.23 var(--texte);
+  margin:.65em 0 .5em;text-wrap:balance
+}
+.noel-ui .noel-coffre header img,.noel-ui .noel-coffre-ouvert img{
+  height:clamp(140px,36vh,490px);filter:drop-shadow(0 12px 10px #00112f8c)
+}
+.noel-ui .noel-coffre .noel-actions{gap:12px;margin:12px 0}
+.noel-ui .noel-coffre .noel-erreur:not(:empty){
+  background:#fff0eb;color:#99223b;border-radius:15px;max-width:29em;padding:.5em .9em;
+  font:700 clamp(1rem,1.6vw,1.55rem)/1.25 var(--texte);margin:.35em auto
+}
+.noel-ui .noel-serrure{
+  width:min(100%,480px);margin:clamp(42px,8.5vh,96px) 0 13px;padding:clamp(14px,2.6vh,28px);
+  border:5px solid transparent;border-radius:clamp(25px,3vw,40px);
+  background:linear-gradient(150deg,#007469,#054348);border-color:#ffda70;
+  box-shadow:inset 0 0 0 3px #0033335e,0 5px 0 #97530b,0 18px 34px #001637b3
+}
+.noel-ui .noel-serrure:before{
+  bottom:calc(100% + 5px);height:clamp(36px,8vh,90px);width:54%;left:23%;
+  border-width:clamp(12px,1.8vw,23px);border-bottom-width:0;border-color:#ffc752;
+  box-shadow:inset 0 5px 0 #ae640d,0 -2px 0 #b57114,inset 0 -2px 0 4px #ffe599
+}
+.noel-ui .noel-combinaison{
+  gap:4%;padding:clamp(6px,1vh,12px);background:#031d36;
+  box-shadow:inset 0 4px 6px #001426,0 2px 0 #36a395
+}
+.noel-ui .noel-combinaison span{
+  height:clamp(50px,9vh,95px);border-radius:8px;
+  background:linear-gradient(#e7daba,#fffdf4 23%,#fffdf4 78%,#e7daba);
+  color:var(--p-nuit);font-size:clamp(2rem,min(4.5vw,7.6vh),4.8rem)
+}
+.noel-ui .noel-combinaison span:empty{background:#0d3654}
+.noel-ui .noel-combinaison span:empty:after{width:26%;background:#c2dfe5}
+.noel-ui .noel-combinaison span:empty:first-child,.noel-ui .noel-combinaison span:not(:empty)+span:empty{
+  box-shadow:inset 0 0 0 3px var(--p-or)
+}
+.noel-ui .noel-clavier{gap:clamp(9px,1.45vh,16px) clamp(7px,1vw,17px);margin:clamp(12px,2.2vh,20px) 0 5px}
+body :is(#layer,.panneau) .noel-ui .noel-coffre .noel-clavier .btn{
+  min-height:clamp(46px,7.6vh,86px);font-size:clamp(1.5rem,min(3.1vw,5.2vh),3rem);
+  border:2px solid #f9fffd;color:var(--p-nuit);background:linear-gradient(#fff,#e3f2f4);
+  padding:2px 0;border-radius:13px;box-shadow:0 4px 0 #a0becd,0 6px 6px #02263355
+}
+body :is(#layer,.panneau) .noel-ui .noel-coffre .noel-clavier .btn:not([data-noel-action=chiffre]){
+  background:#b0213e;color:white;font-size:clamp(.93rem,1.55vw,1.65rem);border-color:#e5798c;box-shadow:0 4px 0 #711230
+}
+body :is(#layer,.panneau) .noel-ui .noel-coffre .noel-clavier .btn.prim:enabled{
+  background:linear-gradient(#ffed93,#ffcf3a);color:var(--p-nuit);border-color:#fff1b7;box-shadow:0 4px 0 #c88b22
+}
+body :is(#layer,.panneau) .noel-ui .noel-coffre .noel-clavier .btn:is([data-noel-action=effacer],[data-noel-action=valider]):disabled{
+  opacity:1;background:#14535a;border-color:#488180;color:#b1d3d4;box-shadow:none
+}
+.noel-ui .noel-coffre-ouvert{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:3%}
+.noel-ui .noel-coffre-ouvert img{height:clamp(220px,46vh,570px)}
+.noel-ui .noel-coffre-ouvert .noel-cachette{
+  text-align:center;padding:clamp(20px,3vw,52px);background-color:var(--p-ivoire)
+}
+body .noel-ui .noel-coffre-ouvert .noel-cachette h2{
+  font-size:clamp(1.55rem,3.1vw,3.4rem);text-shadow:none;color:var(--p-sapin)
+}
+.noel-ui .noel-cachette p{color:var(--p-nuit);font-size:1.05em;line-height:1.36;margin:1em auto}
+.noel-ui .noel-cachette strong{color:var(--p-rouge);font-size:1.1em}
+
+/* Chaque indice garde le numéro de sa case, dans le carnet comme au coffre. */
+.noel-indices.noel-ui .noel-entete{margin:auto;text-align:center;padding:0}
+.noel-indices.noel-ui .noel-surtitre{color:var(--p-rouge)}
+.noel-indices.noel-ui .noel-entete h3{margin:.25em 0;color:var(--p-nuit)}
+.noel-ui .noel-indices-coffre{max-width:1450px;margin:auto}
+.noel-ui .noel-indices-coffre header{
+  top:0;background:#082750eb;z-index:1;gap:12px;padding:12px 18px;
+  border-radius:18px;border:1px solid #e8faff4a
+}
+body .noel-ui .noel-indices-coffre header h2{font-size:clamp(1.55rem,min(3.2vw,5.2vh),3.7rem)}
+body .panneau .noel-ui .noel-indices-coffre header{top:0}
+body .noel-indices ol{
+  gap:clamp(7px,1.3vh,16px) clamp(10px,1.2vw,24px);margin:clamp(10px,1.8vh,18px) 0 0
+}
+body .noel-indices li,body .noel-indices li.revele{
+  color:var(--p-nuit);background:var(--p-ivoire);border:1px solid #ffe6aa;
+  box-shadow:0 3px 0 #12366942;border-radius:15px;align-items:center;
+  padding:clamp(8px,1.25vh,14px) clamp(10px,1.1vw,20px);gap:.65em
+}
+body .noel-indices.noel-ui li{background:#e8f6f7;border-color:#bcdfdd;box-shadow:none}
+body .noel-indices ol li .noel-indice-numero{
+  display:grid;place-items:center;flex:none;width:2em;height:2em;
+  font:800 clamp(1.08rem,1.4vw,1.7rem)/1 var(--display);
+  border-radius:50%;background:var(--p-sapin);color:white
+}
+body .noel-indices li small{color:var(--p-sapin);font-weight:700;font-size:.95rem}
+body .noel-indices li.vide{background:#e9eef5;border-color:#d6e0ea}
+body .noel-indices ol li.vide .noel-indice-numero{background:#cad9e4;color:#23486d}
+body .noel-indices ol li.vide :is(p,small){color:#44617a}
+body .noel-indices.noel-indices-coffre li p{
+  margin:0;font:400 clamp(1.04rem,min(1.55vw,2.65vh),1.7rem)/1.24 var(--texte);text-wrap:pretty
+}
+body .noel-indices.noel-ui>[data-noel-action="voir-calendrier"]{display:block;margin:20px auto 0}
+
+/* Réglages, échanges de journées et aperçu sur le téléphone. */
+body .panneau .noel-ui.noel-reglages{color:var(--p-nuit);line-height:1.32}
+body .panneau .noel-reglages h3{color:var(--p-sapin)}
+body .panneau .noel-reglages>h3{margin:0 0 .25em;color:var(--p-nuit)}
+body .panneau .noel-reglages p{line-height:1.4;margin:0 0 .65em}
+body .panneau .noel-reglages .noel-essayer-reglages{
+  display:flex;align-items:center;gap:1em;flex-wrap:wrap;
+  background:var(--p-nuit);
+  padding:clamp(14px,1.6vw,24px);border:0;border-radius:18px;margin-block:1em;color:white
+}
+body .panneau .noel-reglages .noel-essayer-reglages p{
+  flex:1 1 11em;max-width:36ch;margin:0;font:700 clamp(1rem,1.32vw,1.3rem)/1.24 var(--texte);color:white
+}
+body .panneau .noel-reglages .noel-essayer-reglages .btn{
+  flex:none;width:auto;margin-left:auto;padding:.65em 1.15em;color:var(--p-nuit);
+  font-size:clamp(1rem,1.35vw,1.5rem);border-radius:14px;background:var(--p-or);box-shadow:0 3px 0 #d7951c
+}
+body .panneau .noel-reglages fieldset{
+  min-width:0;margin:16px 0 8px;padding:0;border:0
+}
+body .panneau .noel-reglages legend{
+  padding:0;margin:0 0 .45em;color:var(--p-sapin);font:800 1.25rem/1.1 var(--display)
+}
+body .panneau .noel-reglages .noel-choix{display:flex;flex-wrap:wrap;gap:6px}
+body .panneau .noel-reglages .noel-choix label{
+  flex:1 1 auto;padding:7px 10px;border-radius:12px;min-height:44px;background:white;
+  border:1.5px solid #c5d6e3;justify-content:center;gap:6px;color:var(--p-nuit)
+}
+body .panneau .noel-reglages .noel-choix input{accent-color:var(--p-sapin);margin:0}
+body .panneau .noel-reglages .noel-choix label:has(:checked){background:#dcf6ec;color:var(--p-sapin);border-color:#14866f}
+body .panneau .noel-reglages .noel-actions{margin:16px 0 22px;gap:10px;justify-content:flex-start}
+body .panneau .noel-reglages .btn.mer,body .panneau .noel-indices.noel-ui .btn.mer{
+  color:white;border:none;background:var(--p-sapin);box-shadow:0 3px 0 #063d38
+}
+body .panneau .noel-reglages .noel-binomes ol{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));
+  gap:7px 11px;margin:12px 0
+}
+body .panneau .noel-reglages .noel-binomes li{
+  padding:9px 10px;display:grid;grid-template-columns:4.7em minmax(0,1fr);
+  border-radius:11px;gap:6px;background:#e6f0f9;text-align:left;color:var(--p-nuit)
+}
+body .panneau .noel-reglages .noel-binomes li>span{font-size:.92em;color:#366183;font-weight:700}
+body .panneau .noel-reglages .noel-binomes li>strong{font-size:clamp(1rem,1.22vw,1.27rem);overflow-wrap:anywhere}
+body .panneau .noel-reglages .noel-echange{gap:12px}
+body .panneau .noel-reglages .noel-echange label{font-weight:700}
+body .panneau .noel-reglages :is(.noel-date-demo input,.noel-echange select){box-sizing:border-box;width:100%;font-size:1rem}
+body .panneau .noel-reglages .noel-date-demo{color:var(--p-nuit);background:#edf4fd;padding:14px;border:none;border-radius:14px}
+
+body.v2-tel #scr-tel .aa-tele:has([data-go^=noel-chiffre]){
+  background:linear-gradient(160deg,#087464,#063a4a);box-shadow:0 3px 0 #be842c;
+  border:2px solid #f8d281
+}
+body.v2-tel #t-tele .aa-tele-b:has([data-go^=noel-chiffre]) .btn{min-height:48px;padding:.42em .15em}
+body.v2-tel #t-tele .aa-tele-b [data-go^=noel-chiffre]{font:800 1.5rem/1 var(--display);background:#fffaf0;color:#082750;border:0}
+body.v2-tel #t-tele .aa-tele-b [data-go=noel-effacer]{color:white;background:#ad1f3a;border:0}
+body.v2-tel #t-tele .aa-tele-b [data-go=noel-valider]{color:#082750;background:#ffda70;border:0}
+
+@media(min-width:901px) and (max-height:680px){
+  .noel-ui .noel-lettre .noel-parchemin{padding:11px 20px}
+  .noel-ui .noel-lettre .noel-parchemin p{line-height:1.24;margin-bottom:.3em}
+  body .noel-indices.noel-indices-coffre li{padding-block:5px}
+  .noel-ui .noel-indices-coffre header{padding-block:7px}
+}
+@media(max-width:900px){
+  .noel-ui .noel-lettre{grid-template-columns:minmax(0,1fr);gap:16px}
+  .noel-ui .noel-lettre .noel-courrier-entete{
+    display:grid;grid-template-columns:1fr minmax(140px,30%);grid-row:auto;
+    padding-inline:10px;gap:15px;align-items:center
+  }
+  .noel-ui .noel-lettre .noel-courrier-entete h2{text-align:left}
+  .noel-ui .noel-courrier-image{max-height:140px;border-width:3px;transform:none}
+  .noel-ui .noel-lettre .noel-parchemin{padding:18px;font-size:clamp(1.04rem,2.2vw,1.28rem)}
+  .noel-ui .noel-coffre,.noel-ui .noel-coffre-ouvert{padding:0;gap:3%}
+  .noel-ui .noel-coffre .noel-actions{gap:8px}
+}
+@media(max-width:740px){
+  .noel-ui .noel-coffre,.noel-ui .noel-coffre-ouvert{grid-template-columns:minmax(0,1fr);gap:8px}
+  .noel-ui .noel-coffre header{grid-template-columns:1fr minmax(60px,23%);gap:6px 9px;align-items:center}
+  .noel-ui .noel-coffre header h2{font-size:clamp(1.35rem,5.5vw,2rem);text-wrap:pretty}
+  .noel-ui .noel-coffre header p{font-size:1rem;line-height:1.25;margin:0;text-wrap:pretty}
+  .noel-ui .noel-coffre header img{height:94px}
+  .noel-ui .noel-serrure{
+    max-width:365px;justify-self:center;grid-column:auto;grid-row:auto;
+    margin:40px 0 0;padding:12px;border-radius:21px;border-width:4px
+  }
+  .noel-ui .noel-serrure:before{bottom:calc(100% + 4px);height:34px}
+  .noel-ui .noel-combinaison span{height:48px;font-size:2rem}
+  .noel-ui .noel-clavier{gap:10px 7px;margin:12px 0 5px}
+  body :is(#layer,.panneau) .noel-ui .noel-coffre .noel-clavier .btn{min-height:44px;border-radius:11px}
+  .noel-ui .noel-coffre-ouvert img{height:min(25vh,205px)}
+  .noel-ui .noel-coffre .noel-actions{flex-wrap:nowrap}
+  body :is(#layer,.panneau) .noel-ui .noel-coffre footer .btn{width:auto;padding:.45em .7em}
+  .noel-ui .noel-indices-coffre header{justify-content:center;padding:10px}
+  .noel-ui .noel-indices-coffre header h2{text-align:center}
+}
+@media(max-width:560px){
+  body .panneau .noel-panneau:has(.noel-lettre,.noel-prologue) .noel-essai-barre{left:0;max-width:49%}
+  body .panneau .noel-panneau:has(.noel-lettre,.noel-prologue)>.panneau-entete{right:0}
+  body .panneau .noel-panneau:has(.noel-lettre,.noel-prologue) .noel-essai-barre .btn,
+  body .panneau .noel-panneau:has(.noel-lettre,.noel-prologue)>.panneau-entete .fermer{
+    font-size:clamp(14px,4vw,16px);padding:.5em .6em
+  }
+  .noel-ui .noel-lettre .noel-courrier-entete{grid-template-columns:1fr minmax(100px,32%);gap:8px;padding:0}
+  .noel-ui .noel-lettre .noel-courrier-entete h2{font-size:clamp(1.35rem,5.6vw,1.6rem)}
+  .noel-ui .noel-lettre .noel-parchemin{border-width:5px;padding:16px 14px;font-size:1rem}
+  .noel-ui .noel-lettre .noel-parchemin p{line-height:1.4;margin-bottom:.6em}
+  .noel-ui .noel-lettre .noel-actions{gap:10px}
+  body .noel-ui .noel-prologue h2{font-size:clamp(1.75rem,8vw,2.5rem)}
+  .noel-ui .noel-prologue .noel-bouteille>img,.noel-ui .noel-prologue .noel-bouteille>svg{height:min(250px,33vh)}
+  body.v2-tel .panneau:has(.noel-reglages) .panneau-entete{box-shadow:0 -7px var(--papier)}
+  body.v2-tel .panneau:has(.tel-rubriques) .noel-reglages>h3{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  body .panneau .noel-reglages :is(.noel-essayer-reglages,.noel-binomes,.noel-echange) .btn{width:100%;margin-left:0}
+  body .panneau .noel-reglages .noel-choix label{padding:7px 6px;font-size:.93rem}
+  body .panneau .noel-reglages .noel-choix input{width:16px;height:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes reveillon-flotte{0%,100%{transform:translateY(-3%) rotate(-3deg)}50%{transform:translateY(2%) rotate(2deg)}}
+  @keyframes reveillon-plie{from{transform:translateY(6%) scale(.97);opacity:0}to{transform:none;opacity:1}}
+  @keyframes reveillon-refus{25%,75%{transform:translateX(-4px) scale(.97)}50%{transform:translateX(4px) scale(.97)}}
+  .noel-ui .noel-prologue .noel-bouteille>img{animation:reveillon-flotte 4s ease-in-out infinite}
+  .noel-ui .noel-lettre .noel-parchemin{animation:reveillon-plie .35s ease-out both}
+  .noel-ui .noel-coffre:has(.noel-erreur:not(:empty)) .noel-serrure{animation:reveillon-refus .35s ease-out}
+}
+
+/* Projection en classe. Le décor et les couleurs des illustrations suivent la saison. */
+body.v2-projection{
+  --tb-bleu:#103461;--tb-or:#ffda4e;--tb-papier:#fffaf0;--tb-gris:#415e7c;
+  --tb-ocean:linear-gradient(145deg,#084775,#07274f);
+  --tb-ombre:0 12px 32px #051e4c40,0 3px 0 #0627523d
+}
+.v2-projection :is(.panneau,.aut-voile,#pv-ecran,#layer:not(:has(.menu-voyage,.accueil,.home-cta)),dialog){
+  --nuit:#103461;--mer:#005b98;--encre:#103461;--soleil:#ffda4e;--papier:#fffaf0;--gris:#415e7c;
+  --ecume:#e4f6ff;--theme-warm:#fff2cb;--theme-soft:#ecf6ff;--theme-muted:#c6dcec;
+  --theme-border:#b4cde1;--theme-card-shadow:#a7bfd3
+}
+.v2-projection :is(.panneau,.aut-voile,#pv-ecran,#layer:not(:has(.menu-voyage,.accueil,.home-cta)),dialog) .btn{
+  border-radius:15px;border-width:2px;box-shadow:0 3px 0 var(--theme-card-shadow)
+}
+.v2-projection :is(.panneau,.aut-voile,#pv-ecran,#layer:not(:has(.menu-voyage,.accueil,.home-cta)),dialog) .btn.prim{
+  background:linear-gradient(#ffe97c,#ffce30);color:#082d59;border-color:#fff1a0;box-shadow:0 4px 0 #d89213;text-shadow:none
+}
+.v2-projection :is(#layer,#pv-ecran,.panneau,.aut-voile,dialog) .btn:enabled:active{transform:translateY(2px);box-shadow:none}
+.v2-projection :is(.panneau,dialog,#pv-ecran,#scr-tbi) :focus-visible{outline:3px solid #0062a4;outline-offset:3px;box-shadow:0 0 0 3px white}
+.v2-projection #scr-tbi:not(:has(.menu-voyage,.accueil,.home-cta)) .bar{
+  background:linear-gradient(110deg,#042548,#064478);padding:7px clamp(8px,1.3vw,24px);gap:8px clamp(8px,1.2vw,24px)
+}
+.v2-projection #scr-tbi:not(:has(.menu-voyage,.accueil,.home-cta)) .bar #b-demo:disabled{display:none}
+.v2-projection #scr-tbi:not(:has(.menu-voyage,.accueil,.home-cta)) .bar #b-nom{color:var(--tb-or);font-size:clamp(20px,2vw,34px)}
+.v2-projection #scr-tbi:not(:has(.menu-voyage,.accueil,.home-cta)) .bar #b-chrono{background:#ffffff24;font-variant-numeric:tabular-nums;min-width:4em;text-align:center}
+.v2-projection #scr-tbi:not(:has(.menu-voyage,.accueil,.home-cta)) .bar #b-tel.appel{color:#0a355d;background:var(--tb-or)}
+.v2-projection #scr-tbi:not(:has(.menu-voyage,.accueil,.home-cta)) .bar .route .lbl{font-size:clamp(14px,1.16vw,20px)}
+.v2-projection #scr-tbi:not(:has(.menu-voyage,.accueil,.home-cta)) .bar .jauge{background:#ffffff35}
+.v2-projection #scr-tbi:not(:has(.menu-voyage,.accueil,.home-cta)) .bar #b-jauge{background:linear-gradient(90deg,#ffb720,#ffe774)}
+.v2-projection #scr-tbi:not(:has(.menu-voyage,.accueil,.home-cta)) .bar .btn.ghost{color:#fff;background:#ffffff14;border-color:#ffffff75;border-radius:12px}
+.v2-projection #scr-tbi:not(:has(.menu-voyage,.accueil,.home-cta)) .bar #b-menu[data-sur]{background:#a72629;color:#fff;border-color:#ffd8ce;box-shadow:none}
+@media(min-width:890px) and (max-width:980px){
+  body.rituel-en-cours.v2-projection #scr-tbi .bar .route{order:0;flex:1}
+  body.rituel-en-cours.v2-projection #scr-tbi .bar #b-nom{flex:0 1 auto;max-width:16vw}
+}
+@media(min-width:981px) and (max-width:1380px){
+  body.v2-projection:not(.rituel-en-cours) #scr-tbi:not(:has(.menu-voyage,.accueil,.home-cta)) .bar{flex-wrap:wrap}
+  body.v2-projection:not(.rituel-en-cours) #scr-tbi .bar:has(#b-menu:not([hidden])) .route{order:8;flex-basis:100%}
+  body.v2-projection:not(.rituel-en-cours) #scr-tbi .bar:has(#b-menu:not([hidden])) #b-nom{flex:1}
+}
+.v2-projection #layer .carte:is(.avec-perro,.fenetre-tableau,.be-bilan,.eq-presentation){
+  color:var(--tb-bleu);background:var(--tb-papier);border:3px solid #fff;box-shadow:var(--tb-ombre)
+}
+.v2-projection #layer .kraken-regle{background:#dbf2ff;color:var(--tb-bleu);border-color:#0386b6;border-radius:14px}
+.v2-projection #layer .kraken-direct{background:var(--tb-ocean);border-color:#8ad9f0}
+
+/* Réunir les deux jauges laisse de la place au navire sous l'énoncé.
+   Le moteur reste maître des tailles de texte via --qf et --tf. */
+.v2-projection #stage #layer .carte.qc{
+  background:var(--tb-ocean);color:#fff;border:2px solid #ffffff80;border-radius:22px;box-shadow:var(--tb-ombre);
+  padding:clamp(8px,1.3vh,17px) clamp(12px,1.4vw,25px)
+}
+@media(min-width:870px){
+  .v2-projection #stage #layer .qc:has(>.kraken-jauge+.coffre-compact){
+    display:grid;grid-template-columns:minmax(0,1.52fr) minmax(295px,1fr);column-gap:12px;align-items:center
+  }
+  .v2-projection #stage #layer .qc>:is(.q-bas,.q-enonce){grid-column:1/-1;min-width:0}
+}
+.v2-projection #stage .qc .kraken-jauge,.v2-projection #stage .qc .coffre-compact{
+  background:#00234580;border:1px solid #b1dbff59;color:#f5fcff;box-shadow:none;border-radius:12px;
+  min-height:44px;padding:2px 12px;gap:6px;margin:0 0 7px;box-sizing:border-box
+}
+.v2-projection #stage .qc .kraken-jauge-danger{background:#742b35;border-color:#ffa881}
+.v2-projection #stage .qc .kraken-jauge :is(.kraken-jauge-titre,.kraken-coque-nombre,.kraken-seuil){color:inherit}
+.v2-projection #stage .qc .kraken-seuil b{color:#082d59;background:var(--tb-or);padding:.16em .5em;border-radius:8px}
+.v2-projection #stage .qc .coffre-compact{width:100%;padding-block:0}
+.v2-projection #stage .qc .coffre-compact:hover{background:#095892}
+.v2-projection #stage .qc .coffre-compact :is(strong,.coffre-compteur,.coffre-compact-suite){color:#fff6c4}
+.v2-projection #stage .qc .coffre-compact .coffre-dessin{width:39px;height:39px}
+.v2-projection #stage .qc .coffre-jauge{background:#6688a8;height:6px}
+.v2-projection #stage .qc .coffre-jauge i{background:var(--tb-or)}
+.v2-projection #stage .kraken-jauge .kraken-segment{
+  border:none;background:transparent;font-size:0;color:#ff706c;width:24px;height:25px
+}
+.v2-projection #stage .kraken-jauge .kraken-segment:before{content:"♥";font:700 26px/1 Arial,sans-serif}
+.v2-projection #stage .kraken-jauge .kraken-segment.vide:before{content:"♡";color:currentColor}
+.v2-projection #stage .qc .kraken-segment.vide{color:#c3d6e5}
+.v2-projection #stage .qc .q-head{gap:4px 10px}
+.v2-projection #stage .qc .q-head .chip{background:transparent!important;color:#a6eafa;padding:0;line-height:1.2}
+.v2-projection #stage .qc .q-head .q-num{color:#ffdc58;display:flex;align-items:center;gap:.65em}
+.v2-projection #stage .qc .q-num[style*="--avance-quiz"]:before{
+  content:"";width:clamp(40px,7vw,125px);height:7px;border-radius:7px;background:linear-gradient(to right,#ffdc58 var(--avance-quiz),#ffffff36 var(--avance-quiz))
+}
+.v2-projection #stage .qc .q-txt{color:#fff;text-align:center;font-weight:800;margin:.2em 0 .36em}
+.v2-projection #stage .qc .choixq{gap:clamp(7px,1vh,14px)}
+@media(min-width:900px){
+  .v2-projection #stage .qc .choixq:has(>.opt:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.v2-projection #stage #layer .qc .opt{
+  --lettre:#0064ac;background:#edf7ff;color:#092e58;gap:.45em;padding:.2em .5em .2em .25em;
+  border:2px solid transparent;border-radius:15px;min-width:0;overflow-wrap:anywhere
+}
+.v2-projection #stage #layer .qc .opt:nth-child(2){--lettre:#7234a0;background:#f6eeff}
+.v2-projection #stage #layer .qc .opt:nth-child(3){--lettre:#b44508;background:#fff0d9}
+.v2-projection #stage #layer .qc .opt:nth-child(4){--lettre:#007467;background:#dffbf4}
+.v2-projection #stage #layer .qc .opt .l{background:var(--lettre);color:white!important;border-radius:50%;text-shadow:none;position:relative}
+.v2-projection #stage #layer .qc .opt.bon{--lettre:#076345;background:#c8ffdf;color:#073e2c;border-color:#36d890;outline:none}
+.v2-projection #stage #layer .qc .opt.bon:after{content:"✓";font-weight:800;color:#075b42;margin-left:auto}
+.v2-projection #stage #layer .qc .opt.faux{--lettre:#526987;background:#dbe5ed;color:#36516d;opacity:.86}
+.v2-projection #stage .qc .opt .bar-r{background:#114b7d24}
+.v2-projection #stage .qc .opt.bon .bar-r{background:#00b67138}
+.v2-projection #stage .qc .opt .cpt{color:inherit}
+.v2-projection #stage .qc .q-bas{margin-top:clamp(8px,1.15vh,14px);gap:8px 14px}
+.v2-projection #stage .qc .truc{background:#fff5d0;color:#173353;border-color:#ffd654}
+.v2-projection #stage .qc :is(.q-pied,.manuel) :is(.lab,.note,.lus,.lus b){color:#e1f3ff}
+.v2-projection #stage .qc .gain{color:#ffdf77!important}
+.v2-projection #stage .qc .eq-consigne{font-size:clamp(1rem,1.36vw,1.55rem)}
+.v2-projection #stage .qc .q-pied>.btn.big{font-size:clamp(1.2rem,1.8vw,2rem);padding:.44em 1.15em}
+.v2-projection #stage .qc .manuel .lab{font-size:clamp(1rem,1.5vw,1.55rem)}
+.v2-projection #stage .qc .manuel .btn{min-height:40px}
+.v2-projection #layer .orage-jauge{background:var(--tb-papier);color:var(--tb-bleu);border:2px solid #fff;box-shadow:var(--tb-ombre)}
+
+/* Cérémonie, équipages et classement. Les colonnes restent gérées par le jeu
+   pour les ex æquo et les effectifs réduits. */
+.v2-projection #layer :is(.eq-fete,.eq-presentation,.be-palmares){
+  padding:clamp(16px,2.4vh,30px) clamp(18px,2.1vw,36px)!important;
+  background:radial-gradient(ellipse at 50% 5%,#fff5cd,transparent 58%),var(--tb-papier);
+  box-shadow:var(--tb-ombre);border:3px solid #fff;color:var(--tb-bleu)
+}
+.v2-projection #layer :is(.eq-fete,.eq-presentation) .centre{margin-top:16px}
+.v2-projection #layer .eq-etapes{gap:4px;margin-bottom:12px}
+.v2-projection #layer .eq-etapes span{background:#deecf8;color:#255072}
+.v2-projection #layer .eq-etapes [aria-current]{background:var(--tb-bleu);color:white}
+.v2-projection #layer .eq-surtitre{color:#075b85}
+.v2-projection #layer .eq-carte{
+  background:linear-gradient(color-mix(in srgb,var(--eq) 14%,white),#fff);border:2px solid color-mix(in srgb,var(--eq) 52%,white);
+  box-shadow:0 4px 0 color-mix(in srgb,var(--eq) 24%,white)
+}
+.v2-projection #layer .eq-carte .eq-membres li{background:transparent}
+.v2-projection #layer .eq-num{margin:5px 0 8px}
+.v2-projection #layer .eq-fete h2{color:#083469;font-size:clamp(1.8rem,3.8vw,3.5rem);margin-block:10px 6px}
+.v2-projection #layer .eq-fete .be-podium-legende{margin-block:0 12px;font-size:clamp(1rem,1.35vw,1.35rem)}
+.v2-projection #layer .eq-fete .be-podium{margin-top:10px}
+.v2-projection :is(#layer,#pv-ecran) .be-place{--clair:#ffe97a;--bas:#ffb123;--bord:#de8f00}
+.v2-projection :is(#layer,#pv-ecran) .be-place-2{--clair:#d8f6ff;--bas:#8dc2e8;--bord:#5086b3}
+.v2-projection :is(#layer,#pv-ecran) .be-place-3{--clair:#ffd8ac;--bas:#f59563;--bord:#be5c35}
+.v2-projection :is(#layer,#pv-ecran) .be-place .be-marche{
+  background:linear-gradient(112deg,transparent 12%,#ffffff45 12% 21%,transparent 21% 24%,#ffffff38 24% 26%,transparent 26%),linear-gradient(var(--clair),var(--bas));
+  border:2px solid var(--bord);border-radius:18px 18px 8px 8px;box-shadow:inset 0 4px 0 #ffffff80,0 4px var(--bord)
+}
+.v2-projection :is(#layer,#pv-ecran) .be-place .be-marche span{color:var(--tb-bleu);background:#fffaf0;border-color:var(--bord);text-shadow:none}
+.v2-projection :is(#layer,#pv-ecran) .be-place-1 .be-marche span:before,.v2-projection :is(#layer,#pv-ecran) .be-place-1 .be-marche span:after{content:"★";font-size:.72em;color:#c77d00;margin-inline:.25em}
+.v2-projection :is(#layer,#pv-ecran) .be-exaequo>div>span:not(.eq-pavillon,.eq-medaille){font:800 clamp(1.1rem,1.7vw,1.75rem)/1.1 var(--display);color:#084979}
+.v2-projection :is(#layer,#pv-ecran) .eq-fete .be-place-1 .be-marche{height:clamp(74px,15vh,156px)!important}
+.v2-projection :is(#layer,#pv-ecran) .eq-fete .be-place-2 .be-marche{height:clamp(61px,11vh,115px)!important}
+.v2-projection :is(#layer,#pv-ecran) .eq-fete .be-place-3 .be-marche{height:clamp(56px,8vh,85px)!important}
+.v2-projection :is(#layer,#pv-ecran) .eq-fete .be-marche span{padding:.18em .5em}
+@media(min-width:850px) and (max-height:840px){
+  .v2-projection #layer .eq-presentation>.eq-carte .matelot{height:clamp(62px,9vh,86px)}
+  .v2-projection #layer .eq-flotte .matelot{height:clamp(54px,8.5vh,72px)}
+  .v2-projection #layer .eq-fete .be-exaequo>div:has(>.eq-galerie){
+    display:grid;grid-template-columns:1fr auto 1fr;gap:3px 12px;margin:2px 0
+  }
+  .v2-projection #layer .eq-fete .be-exaequo .eq-pavillon{grid-row:1/3;justify-self:end}
+  .v2-projection #layer .eq-fete .be-exaequo>div:has(>.eq-galerie)>:is(b,span:not(.eq-pavillon)){grid-column:2}
+  .v2-projection #layer .eq-fete .eq-galerie{grid-column:1/-1;margin-top:3px}
+  .v2-projection #layer .eq-fete .eq-galerie .matelot{height:clamp(40px,6.8vh,56px)}
+}
+.v2-projection #layer .be-perfs{padding:14px;border-radius:16px;background:#dff4ff}
+
+/* Panneaux de l'enseignant et de la classe. */
+.v2-projection .panneau,.v2-projection .aut-voile{
+  background:#031f46b8;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  color:var(--tb-bleu);overscroll-behavior:contain;scroll-padding-block:84px
+}
+.v2-projection .panneau>.carte{
+  background:var(--tb-papier);color:var(--tb-bleu);border:3px solid #fff;border-radius:24px;
+  padding:clamp(14px,2.1vw,30px);box-shadow:var(--tb-ombre);min-width:0
+}
+.v2-projection .panneau .panneau-entete{
+  display:flex;align-items:center;top:0;padding:8px 0 13px;margin:0 0 14px;
+  background:var(--tb-papier);box-shadow:0 -16px var(--tb-papier);border-bottom:2px solid #c5d8e5
+}
+.v2-projection .panneau .panneau-entete h2{font-size:clamp(1.6rem,2.5vw,2.4rem);line-height:1.05;color:var(--tb-bleu)}
+.v2-projection .panneau .btn.fermer{background:#e2f1fc;border-color:#bad3e8;color:var(--tb-bleu);min-height:44px}
+.v2-projection .panneau .btn.fermer:before{content:"×";font:700 1.15em/1 var(--texte);margin-right:.42em}
+.v2-projection .panneau h3{color:#005d96;line-height:1.16;font-size:clamp(1.2rem,1.66vw,1.6rem)}
+.v2-projection .panneau :is(.note,.aut-note){color:var(--tb-gris);line-height:1.38}
+.v2-projection .panneau :is(select,textarea,input[type=number],input[type=date],input[type=text],input[type=search]){
+  border:2px solid #aac3d7;border-radius:11px;color:var(--tb-bleu);background:white;min-height:44px
+}
+.v2-projection .panneau :is(input,textarea,select):focus{border-color:#0069ad;outline:3px solid #2892e429}
+.v2-projection .panneau :is(input,select){accent-color:#0367a3}
+.v2-projection .panneau :is(.tabs,.hi-onglets) button{font:800 1.06rem/1.14 var(--display);background:#e6f3ff;color:var(--tb-bleu);min-height:43px}
+.v2-projection .panneau :is(.tabs,.hi-onglets) button:is(.act,[aria-pressed=true]){background:var(--tb-bleu);color:#fff}
+.v2-projection .panneau :is(.tabs,.hi-onglets) button:hover:not(.act,[aria-pressed=true]){background:#c9e6ff}
+@media(min-width:900px){
+  .v2-projection .panneau>.carte:has(>#r-tabs){
+    display:grid;grid-template-columns:clamp(210px,18vw,235px) minmax(0,1fr);
+    gap:0 20px;align-content:start;min-height:min(655px,95vh)
+  }
+  .v2-projection .panneau>.carte:has(>#r-tabs) .panneau-entete{grid-column:1/-1}
+  .v2-projection #r-tabs{
+    position:sticky;top:78px;display:grid;align-self:start;gap:4px;padding-right:14px;
+    max-height:calc(100vh - 116px);overflow-y:auto;border-right:2px solid #c5d8e5
+  }
+  .v2-projection #r-tabs button{font-size:1.07rem;padding:10px 12px;text-align:left;background:transparent}
+  .v2-projection #r-tabs button.act{background:var(--tb-bleu);color:#fff;box-shadow:inset 5px 0 var(--tb-or)}
+  .v2-projection #r-tabs button:focus-visible{outline-offset:-4px;box-shadow:none}
+  .v2-projection #r-corps{min-width:0}
+}
+.v2-projection .panneau :is(.prep-champs,.prep-remplacement,.banque-filtres,.form-q,.son-ed,.hi-chiffre){background:#e8f4ff;border-radius:16px;padding:14px}
+.v2-projection .panneau .prep-info{background:#d9f6ec;color:#095647;border-left:5px solid #1b967e}
+.v2-projection .panneau :is(.prep-mode,.notion,.banque-matiere,.theme-option,.prep-question,.hi-liste){background:#fff;border:2px solid #c3d9eb;border-radius:16px}
+.v2-projection .panneau :is(.prep-question,.theme-option):hover{background:#e4f2ff;border-color:#2b7cba}
+.v2-projection .panneau .theme-option:has(input:checked){background:#e7f5ff;border-color:#0263a1}
+.v2-projection .panneau .prep-liste>li{margin:10px 0;background:#fff;border:2px solid #c3d9eb;border-radius:16px;padding:14px}
+.v2-projection .panneau .prep-liste>li::marker{font:800 1.2rem var(--display);color:#0065a3}
+.v2-projection .panneau #prep-message+.ligne{position:sticky;bottom:0;z-index:2;padding:12px 0;background:var(--tb-papier);border-top:2px solid #c5d8e5;box-shadow:0 20px var(--tb-papier)}
+.v2-projection .panneau :is(.journal li,.qliste li,.hi-table tr){border-color:#c5d8e5}
+.v2-projection .panneau .hi-table tr:nth-child(even){background:#edf6ff}
+.v2-projection .panneau .lier-qr{background:#fff;border-radius:20px;display:grid;place-items:center;max-width:100%;margin-inline:auto}
+
+/* Escales, carnet de voyage et expéditions. */
+.v2-projection :is(#layer,.panneau) :is(.carte-monde,.postale-carte,.ecriture-carte){
+  background:var(--tb-papier);border:3px solid white;color:var(--tb-bleu);box-shadow:var(--tb-ombre);padding:clamp(12px,1.6vw,24px)
+}
+.v2-projection .panneau .carte-monde>.monde{margin-inline:0;box-sizing:border-box}
+.v2-projection :is(#layer,.panneau) .monde{background:linear-gradient(#c2e9fa,#8fd7f4);border:2px solid #80bdde}
+.v2-projection :is(#layer,.panneau) .monde .terre{fill:#fff0bd;stroke:#b08a47}
+.v2-projection :is(#layer,.panneau) .monde .route{stroke:#0b538a}
+.v2-projection :is(#layer,.panneau) .monde .faite{stroke:#c23d20}
+.v2-projection :is(#layer,.panneau) .monde .esc.ok{fill:#c23d20}
+.v2-projection :is(#layer,.panneau) :is(.geo-infos span,.passeport .case,.album .vignette){background:#eaf5ff;border-color:#7ab0d4;color:var(--tb-bleu)}
+.v2-projection :is(#layer,.panneau) .postale :is(h1,h2,dt,b){color:#005d96}
+.v2-projection #layer .ile-tresor{border-color:#fff;box-shadow:var(--tb-ombre)}
+.v2-projection #layer :is(.ile-entete,.ile-intro-bas,.ile-pied){background:var(--tb-papier);color:var(--tb-bleu)}
+.v2-projection #layer :is(.ile-consigne,.ile-conseil){color:#114766}
+.v2-projection .panneau :is(.noel-essai-barre,.noel-consigne){background:#e7f3ff;color:var(--tb-bleu)}
+.v2-projection .panneau .noel-case{border-radius:18px;box-shadow:0 4px 0 #112c5133}
+.v2-projection .panneau .noel-calendrier-entete{color:#0a4f5b}
+
+/* Coffre, accessoires et portraits. */
+.v2-projection .panneau .coffre-reserve{padding:15px;margin-top:8px;border-radius:20px;background:#e2f3ff}
+.v2-projection .panneau .coffre-reserve :is(h3,.coffre-grand-compteur,.coffre-surtitre){color:#093d73}
+.v2-projection .panneau .coffre-jauge{background:#b3cde4}
+.v2-projection .panneau .coffre-jauge i{background:linear-gradient(90deg,#ffb62e,#ffdb3d)}
+.v2-projection .panneau .coffre-categorie{border:2px solid #c6dbec;background:#fff;border-radius:16px}
+.v2-projection .panneau .coffre-categorie[open]>summary{background:#e4f3ff}
+.v2-projection .panneau .coffre-objet{background:#fff;border-color:#bad1e4}
+.v2-projection .panneau .coffre-objet.est-secret{background:#f2f7fb}
+.v2-projection .panneau .coffre-objet :is(h4,p){color:#23496c}
+.v2-projection .panneau .coffre-surprise{background:radial-gradient(ellipse,#ffe38a 5%,#fff3ce 52%,transparent 70%)}
+.v2-projection .coffre-grand[open]{background:linear-gradient(#0036702e,#0029545c),#02528b var(--theme-ciel) center/cover}
+.v2-projection .coffre-grand h2{background:var(--tb-ocean);color:#fff;box-shadow:var(--tb-ombre)}
+
+/* Hissez les pavillons. Les phases rapides et le duel partagent les mêmes repères. */
+.v2-projection #pv-ecran{background:linear-gradient(#0027549c,#064a7c40 65%,#032a5866),#005797 var(--theme-ciel) center/cover}
+.v2-projection #pv-ecran .pv-haut{background:#04264ed1}
+.v2-projection #pv-ecran .pv-haut .pastille.appel{color:#082e5c;background:var(--tb-or)}
+.v2-projection #pv-ecran :is(.pv-modes,.pv-resume,.pv-info,.pv-fin-carte,.pv-regle){
+  color:var(--tb-bleu);background:var(--tb-papier);border:2px solid white;box-shadow:var(--tb-ombre)
+}
+.v2-projection #pv-ecran .pv-modes button[aria-pressed=true]{background:var(--tb-bleu);color:white}
+.v2-projection #pv-ecran .pv-regle:nth-child(2){background:#e0fff3}
+.v2-projection #pv-ecran .pv-regle:nth-child(3){background:#ffeadf}
+.v2-projection #pv-ecran .pv-mini{background:#fff0bc;border-color:#ffcd56;box-shadow:none}
+.v2-projection #pv-ecran :is(.pv-salon,.pv-verif) h1{color:#fff;text-shadow:0 4px #03305f,0 8px 25px #02173680}
+.v2-projection #pv-ecran .pv-info{color:#fff;background:#052d59e8;border:none}
+.v2-projection #pv-ecran .pv-pancarte{
+  background:linear-gradient(#fffdf6,#fff4d8);border:clamp(4px,.55vw,10px) solid #ffdc65;
+  border-radius:clamp(24px,3vw,64px);padding-top:0;box-shadow:0 7px 0 #c18727,var(--tb-ombre)
+}
+.v2-projection #pv-ecran .pv-calc{color:#0a3564}
+.v2-projection #pv-ecran .pv-score b{color:#904900}
+.v2-projection #pv-ecran .pv-temps{background:#ffffff40}
+.v2-projection #pv-ecran .pv-temps i{background:linear-gradient(90deg,#ffb323,#ffe564)}
+.v2-projection #pv-ecran .pv-battle-equipe{background:#052d59e6}
+.v2-projection #pv-ecran .pv-battle-equipe.en-tete{box-shadow:0 0 0 3px var(--tb-or),0 0 24px #ffd75980}
+
+@media(min-width:850px){
+  .v2-projection #pv-ecran:not([data-battle="true"]){--pan:min(46vh,38vw)}
+  .v2-projection #pv-ecran[data-phase="salon"]:not([data-battle="true"]) .pv-salon{gap:clamp(8px,1.52vh,19px)}
+}
+@media(min-width:850px) and (max-height:680px){
+  .v2-projection #layer .eq-fete .be-place-1 .be-marche{height:68px!important}
+  .v2-projection #layer .eq-fete .be-place-2 .be-marche{height:54px!important}
+  .v2-projection #pv-ecran[data-phase="salon"]:not([data-battle="true"]) .pv-centre{bottom:4vh}
+  .v2-projection #pv-ecran[data-phase="salon"] .pv-regle{gap:3px;padding-block:6px}
+  .v2-projection #pv-ecran[data-phase="salon"] .pv-regle .ill{height:42px}
+  .v2-projection #pv-ecran[data-phase="salon"] .pv-info{padding-block:5px}
+}
+
+/* Télécommande. La règle body.v2-tel exclut le tableau quelle que soit sa largeur. */
+body.v2-tel {
+  --nuit:#073565; --mer:#005c9d; --ecume:#e6f4fb; --encre:#12375d; --gris:#476380;
+  --soleil:#ffda50; --papier:#fffdf5; --theme-border:#c2dbe9; --theme-muted:#d8eaf3;
+  --tel-fond:linear-gradient(180deg,#07498f,#083563 85%);
+  --tel-ombre:0 3px 0 #002e5440,0 8px 18px #00264a12;
+  --tel-or:linear-gradient(#ffe676,#ffcd37);
+  background:var(--nuit)!important;
+  color:var(--encre);
+}
+.v2-tel :is(.aa-page,#scr-tel) {padding-bottom:18px}
+.v2-tel :is(.btn,.aa-retour,.aa-puces button,.aa-lien) {
+  min-height:44px; border:1px solid var(--theme-border); border-radius:14px; color:var(--nuit);
+  box-shadow:0 2px 0 #0c42761a; background:white;
+}
+.v2-tel :is(.btn.prim,.btn.jaune) {background:var(--tel-or);color:#082e56;border-color:#ffc43d;box-shadow:0 3px #d38c22;text-shadow:none}
+.v2-tel .btn.mer,.v2-tel .aa-puces button[aria-pressed=true] {background:var(--mer);border-color:transparent;color:white;box-shadow:0 3px #063969}
+.v2-tel .btn:disabled {background:#e5e9ef;color:#536579;opacity:.72;box-shadow:none;border-color:transparent}
+.v2-tel :is(.btn,.aa-act,.aa-liste button,.tel-rapide button):enabled:active {transform:translateY(2px);box-shadow:none}
+.v2-tel :is(.aa-page, #scr-tel, .panneau) :is(input:not([type=checkbox],[type=radio]),select,textarea) {font-size: max(1rem,16px);min-height:44px;box-sizing:border-box}
+.v2-tel :is(.aa-page,#scr-tel,.panneau,.aut-voile) :focus-visible {outline:3px solid #0096cc;outline-offset:1px}
+.v2-tel :is(.aa-barre,#scr-tel header) {padding:10px 12px;border:0;background:#073565;color:#fff;gap:12px}
+.v2-tel :is(.aa-barre,#scr-tel header) h1 {font:800 1.28rem/1.1 var(--display);color:#fff;text-shadow:none}
+.v2-tel :is(.aa-carte,.aa-bloc,.aa-liste,.cam,.tel-res,.tel-q,.aut-carte,.aa-tele) {
+  box-sizing:border-box;box-shadow:var(--tel-ombre);border-radius:19px;
+}
+.v2-tel .aa-bloc h3 {flex-wrap:wrap}
+.v2-tel .aa-bloc>p {margin:0;line-height:1.35}
+.v2-tel .aa-bloc,.v2-tel .cl-liste li,.v2-tel .cl-ajout {min-width:0}
+.v2-tel .cl-liste input {width:100%}
+.v2-tel .cl-moins {height:44px;width:44px}
+.v2-tel .aa-appel button {overflow-wrap:anywhere;min-width:0}
+.v2-tel .aa-appel button[aria-pressed=true] {background:#fce5d8;color:#84380f;border-color:#e1ac90}
+.v2-tel .aa-appel button[aria-pressed=true] small {color:inherit}
+.v2-tel .aa-pied {color:var(--gris)}
+
+/* Navigation au pouce, sans superposition sur les contenus. */
+.v2-tel #aa-app {
+  display:flex;flex-direction:column;height:100%;padding:0;container:telephone / size;
+  background:var(--tel-fond);color:white;
+}
+.v2-tel .tel-volets {
+  min-height:0;flex:1;display:flex;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;
+}
+.v2-tel .tel-volets::-webkit-scrollbar {display:none}
+.v2-tel .tel-volet {
+  --gouttiere:max(15px, calc((100% - 560px) / 2));
+  flex:0 0 100%;min-width:0;box-sizing:border-box;
+  overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;
+  padding:0 var(--gouttiere) 20px;overscroll-behavior-y:contain;
+}
+.v2-tel .tel-nav {
+  flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  padding:4px max(4px, calc((100% - 560px) / 2)) 0;
+  background:#062f5c;border-top:1px solid #bbe7ff40;
+}
+.v2-tel .tel-nav button {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  min-height:65px;background:none;color:#d9ecfa;font:700 .88rem/1 var(--texte);
+}
+.v2-tel .tel-nav .ic {width:26px;height:26px}
+.v2-tel .tel-nav [aria-current] {color:var(--soleil)}
+.v2-tel .tel-nav button:focus-visible {outline-offset:-3px}
+.v2-tel .tel-volet .aa-liste + .aa-liste {margin-top:16px}
+.v2-tel .tel-titre {margin:28px 4px 20px;font:800 clamp(1.7rem,7.5vw,2.2rem)/1.07 var(--display);letter-spacing:-.025em}
+.v2-tel .aa-liste {padding:4px 12px}
+.v2-tel .aa-liste button {min-width:0;padding:16px 3px;font:800 1.12rem/1.16 var(--display);gap:10px}
+.v2-tel .aa-liste small {font:400 .94rem/1.15 var(--texte)}
+.v2-tel .tel-objet {display:block;width:52px;aspect-ratio:1;background:url(illustrations/objets.webp) no-repeat 0 / 300% 100%}
+.v2-tel .tel-objet.tempete {background-position:50%}
+.v2-tel .tel-objet.tresor {background-position:100%}
+.v2-tel .tel-modes button {padding:11px 1px}
+.v2-tel .tel-modes button span {color:var(--nuit);font-size:1.24rem}
+
+/* Accueil illustré. Les encarts urgents (question ouverte, pavillons) ont la priorité. */
+.v2-tel #tel-volet-0 {padding:0 0 22px}
+.v2-tel .aa-tete {
+  box-sizing:border-box;min-height:clamp(182px,33svh,310px);
+  padding:24px var(--gouttiere) 56px;display:flex;flex-direction:column;justify-content:center;
+  background:linear-gradient(90deg, #003a84cd, #04387885 33%, transparent 64%),
+    linear-gradient(0deg,#074079,transparent 33%),url(illustrations/mer.webp) 56% 50% / cover;
+}
+.v2-tel .aa-tete :is(.bat,.vagues) {display:none}
+.v2-tel .aa-tete .aa-salut {
+  color:var(--soleil);text-transform:uppercase;font:700 .83rem var(--texte);
+  letter-spacing:.09em;text-shadow:0 2px 4px #06274a;
+}
+.v2-tel .aa-classe {max-width:62%;font-size:clamp(2rem,8vw,2.55rem);text-shadow:0 3px #04336e,0 2px 15px #052d69;overflow-wrap:anywhere;letter-spacing:-.025em}
+.v2-tel .aa-sous {max-width:66%;font-size:.96rem;line-height:1.25;color:white;text-shadow:0 1px 2px #002254,0 2px 5px #002254}
+.v2-tel .aa-corps {
+  display:grid;gap:16px;padding:0 var(--gouttiere);margin-top:-38px;
+  grid-template-columns:minmax(0,1fr);
+}
+.v2-tel #aa-ecran-etat {
+  padding:0;background:none;box-shadow:none;justify-items:stretch;gap:0;align-items:center;
+}
+.v2-tel #aa-ecran-etat .aut-etat:not(.ok) {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.v2-tel #aa-relier {
+  display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.25rem;
+  padding:13px 15px;border:0;border-radius:17px;color:#0b325e;background:var(--tel-or);box-shadow:0 4px #d08b1e,0 8px 18px #002e5440;
+}
+.v2-tel #aa-relier .ic:last-child {width:20px;margin-left:auto}
+.v2-tel #aa-ecran-etat .ok {background:#006c5f;color:#fff;border:1px solid #63d2b9;border-radius:17px;padding:14px}
+.v2-tel #aa-ecran-etat .ok:before {background:#83ffcc}
+.v2-tel .aa-corps:has(.aa-bandeau:not([hidden])) #aa-ecran-etat:has(.ok) {display:none}
+.v2-tel .aa-bandeau {background:#053565;border:1px solid #66b9e4;font-size:.95rem;flex-wrap:wrap}
+.v2-tel .aa-bandeau span {flex:1 1 124px}
+.v2-tel .aa-bandeau .btn {padding:8px 10px}
+.v2-tel .tel-activites {
+  display:grid;padding:3px 12px;border-radius:22px;background:var(--papier);
+  box-shadow:0 4px #e8dcc0,0 10px 20px #002e5452;
+}
+.v2-tel .aa-act {
+  background:transparent;padding:16px 0;grid-template-columns:clamp(56px,16vw,72px) 1fr 18px;
+  grid-template-areas:"img titre go" "img bas go";border-radius:0;gap:3px 10px;box-shadow:none;
+}
+.v2-tel .aa-act+.aa-act {border-top:1px solid #ced8d9}
+.v2-tel .aa-act .bas {display:contents}
+.v2-tel .aa-act b {grid-area:titre;font-size:1.24rem;align-self:end}
+.v2-tel .aa-act em {grid-area:bas;font-size:.91rem;color:var(--gris);line-height:1.18;align-self:start}
+.v2-tel .aa-act img {height:60px;width:100%;animation:none}
+.v2-tel .aa-act .go {
+  grid-area:go;justify-self:end;padding:0;background:none;color:var(--gris);font-size:0;
+  width:9px;height:9px;border:solid currentColor;border-width:2.5px 2.5px 0 0;transform:rotate(45deg);border-radius:0;box-shadow:none;margin-right:5px
+}
+.v2-tel .tel-rapide {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.v2-tel .tel-rapide button {
+  display:flex;align-items:center;justify-content:center;gap:6px;color:white;
+  font:700 1rem/1.1 var(--texte);min-height:52px;background:#063262a1;border:1px solid #a6dcff80;border-radius:15px;
+}
+.v2-tel .coffre-compact {border-radius:16px;min-height:60px;box-shadow:var(--tel-ombre);padding-inline:12px}
+.v2-tel #aa-coffre .coffre-compact {background:#093264bf;color:white;border:1px solid #a6dcff59}
+.v2-tel #aa-coffre .coffre-compact :is(strong,.coffre-compteur,.coffre-compact-suite) {color:white}
+.v2-tel #aa-coffre .coffre-compact.coffre-a-ouvrir {border-color:var(--soleil)}
+.v2-tel #aa-coffre .coffre-a-ouvrir .coffre-compact-suite {color:var(--soleil)}
+@container telephone (max-height:700px) {
+  .v2-tel .aa-corps {gap:12px}
+  .v2-tel .aa-act {padding-block:11px}
+  .v2-tel .tel-nav button {min-height:56px}
+  .v2-tel .aa-tete {min-height:190px}
+}
+@media(min-width:700px) {
+  .v2-tel .aa-tete {background-position:center}
+  .v2-tel .aa-classe {max-width:55%}
+}
+@container telephone (min-height:780px) {
+  .v2-tel .aa-corps {gap:19px}
+  .v2-tel .aa-tete {min-height:clamp(280px,36svh,360px)}
+  .v2-tel .aa-act {padding-block:19px}
+  .v2-tel .aa-act img {height:68px}
+}
+@media (orientation:landscape) and (max-height:520px) {
+  .v2-tel .tel-nav button {flex-direction:row;gap:6px;min-height:44px}
+  .v2-tel .tel-nav .ic {width:21px;height:21px}
+  .v2-tel .aa-tete {min-height:0;padding-block:12px 50px}
+  .v2-tel .aa-classe {font-size:1.65rem}
+  .v2-tel .aa-sous {max-width:100%}
+}
+
+/* Liaison, cartes et réglages. Les dialogues conservent leurs zones sûres iOS. */
+.v2-tel .tel-volet:not(:first-child) {
+  background:linear-gradient(180deg,#064993 0%,#073968ef 60%,#063565bb),
+    url(illustrations/mer.webp) 62% bottom / auto 55% no-repeat;
+}
+.v2-tel .tel-volet .aa-pied {color:#dcf4ff;margin-top:22px}
+.v2-tel :is(#aa-classe,#aa-bienvenue,#scr-tel,#pv-tel) {background:linear-gradient(#d7effb,#f3f8fc 440px)}
+.v2-tel #aa-classe .aa-barre,.v2-tel #pv-tel .aa-barre {
+  margin-bottom:14px;box-shadow:none;background:#073565;
+}
+.v2-tel :is(.aa-barre,#scr-tel header) .aa-retour {
+  padding:.42rem .72rem .42rem .42rem;
+  color:#fff;background:#ffffff0d;box-shadow:none;border:1px solid #ffffff6b;border-radius:22px;
+}
+.v2-tel #aa-rel,.v2-tel #t-auto {min-width:0}
+.v2-tel .aut-voie {min-width:0;gap:12px;padding:0;background:none}
+.v2-tel .aut-voie h3 {color:#326080;font:700 .88rem/1.1 var(--texte);letter-spacing:.045em;text-transform:uppercase}
+.v2-tel .aut-voie h3 i {display:none}
+.v2-tel .aut-carte {grid-template-columns:minmax(0,1fr);gap:14px;padding:18px}
+.v2-tel .aut-carte h2 {font-size:1.55rem;letter-spacing:-.02em}
+.v2-tel .aut-carte .aut-note {font-size:.92rem;color:var(--gris)}
+.v2-tel .aut-adresse {padding:12px;font:700 1rem/1.25 var(--texte);border:1px solid #c1e0f0;background:#e8f4fa}
+.v2-tel .aut-boutons {gap:12px;min-width:0}
+.v2-tel .aut-code {border-top:1px solid #d6e0e5;padding-top:5px}
+.v2-tel .aut-code summary {padding-block:14px;line-height:1.2}
+.v2-tel .aut-code .ligne {flex-wrap:wrap;gap:8px}
+.v2-tel .aut-code .lier-saisie {width:100%;flex:1 0 170px;letter-spacing:.05em}
+.v2-tel .aut-code .ligne button {flex-grow:1;padding-inline:.65rem}
+.v2-tel #t-code-msg {padding-top:10px}
+.v2-tel .aut-scan {grid-template-rows:minmax(0,1fr) auto}
+.v2-tel .aut-scan .viseur {width:min(65vw,40svh);top:calc(50% - 65px);border-color:#ffdf62}
+.v2-tel .aut-scan .bas {padding-inline:max(16px,env(safe-area-inset-left),env(safe-area-inset-right))}
+.v2-tel .aut-voile,.v2-tel .panneau {background:rgba(2,31,66,.84)}
+.v2-tel .panneau>.carte {
+  background:var(--papier);border:0;border-radius:22px;min-width:0;padding:16px;
+  max-width:min(100%,720px)!important;
+}
+.v2-tel .panneau .panneau-entete {
+  flex-wrap:wrap;align-items:center;gap:9px;top:0;padding:8px 0;margin-top:-8px;
+  border-bottom:1px solid #d1e0eb;
+}
+.v2-tel .panneau .panneau-entete h2 {font-size:1.38rem;line-height:1.08;overflow-wrap:anywhere;letter-spacing:-.02em}
+.v2-tel .panneau .panneau-entete .fermer {min-height:44px;background:#dcedf6;border:0;padding:8px 12px;color:#0c487a;box-shadow:none}
+.v2-tel .panneau .tabs button {min-height:44px}
+.v2-tel .panneau .tel-rubriques {margin:12px 0;width:100%;font-weight:700;border-width:1px;color:var(--mer)}
+.v2-tel .panneau :is(.son-liste,.son-ed) {grid-template-columns:minmax(0,1fr)}
+.v2-tel .panneau .son-nom {min-width:0;flex-basis:100%}
+.v2-tel .panneau .son-ed :is(input,select) {max-width:100%}
+.v2-tel #r-corps .aa-bloc {padding:8px 0;margin:0;box-shadow:none}
+.v2-tel :is(.panneau,.aa-page,.cam-bar) select {
+  appearance:none;padding:9px 24px 9px 8px;min-height:44px;
+  background-color:white;background-size:5px 5px;background-repeat:no-repeat;
+  background-image:linear-gradient(45deg,transparent 50%,#245882 50%),linear-gradient(135deg,#245882 50%,transparent 50%);
+  background-position:right 13px center,right 8px center;
+}
+.v2-tel .tel-prep {flex-basis:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.v2-tel .tel-prep button {color:white;background:#075591;border-radius:12px;min-height:44px;font:700 .93rem var(--texte);padding:3px}
+.v2-tel .tel-prep button:active {background:#0b396c}
+.v2-tel .preparation:has(#prep-corps[hidden]) .tel-prep {display:none}
+.v2-tel .preparation :is(.prep-champs,#prep-filtres,.prep-liste) {scroll-margin-top:135px}
+.v2-tel .prep-champs label {min-width:0}
+.v2-tel .prep-liste {padding-left:22px}
+.v2-tel .prep-liste li {padding-inline:3px}
+.v2-tel .prep-liste li::marker {font:800 1rem var(--display);color:var(--mer)}
+.v2-tel .prep-liste li>b {line-height:1.3}
+.v2-tel .prep-actions .btn {padding:8px 12px;min-width:44px}
+.v2-tel .prep-actions [data-prep=remplacer] {flex:1}
+.v2-tel .prep-filtres {gap:10px}
+.v2-tel .prep-remplacement {padding:11px}
+.v2-tel .preparation .ligne>.btn {flex-grow:1}
+.v2-tel .preparation #prep-corps>.ligne:last-child {position:sticky;bottom:0;background:var(--papier);padding:8px 0;box-shadow:0 12px var(--papier)}
+.v2-tel .preparation #prep-message:not(:empty) {position:sticky;bottom:70px;padding:8px;background:#ffe5d4;color:#78290a;border-radius:10px}
+.v2-tel .preparation .note {font-size:.95rem;line-height:1.33}
+@media (max-width:560px) {
+  .v2-tel .panneau .panneau-entete {box-shadow:0 -12px var(--papier)}
+  .v2-tel .prep-champs {grid-template-columns:1.28fr 1fr}
+  .v2-tel .prep-filtres {grid-template-columns:minmax(0,1fr)}
+}
+@media (max-height:520px) {
+  .v2-tel .tel-prep {display:none}
+  .v2-tel .preparation #prep-corps>.ligne:last-child {position:static}
+}
+
+/* Lecture en direct. Préserver le ratio de l'image et le canevas de détection. */
+.v2-tel #scr-tel {gap:12px;padding:0 12px 18px;font-family:var(--texte)}
+.v2-tel #scr-tel header {margin-inline:-12px;gap:7px;min-height:44px}
+.v2-tel #scr-tel header h1 {font-size:1.17rem;text-align:center}
+.v2-tel #t-lien {font:700 .83rem/1.1 var(--texte);min-height:40px;padding:0 10px;display:inline-flex;align-items:center;text-align:center;box-sizing:border-box}
+.v2-tel #scr-tel :is(#t-auto,#t-rappel,#t-pied,#t-coffre,#t-etat):empty {display:none}
+.v2-tel #scr-tel #t-coffre {order:8}
+.v2-tel #scr-tel #t-podium {order:7}
+.v2-tel #scr-tel .aa-tele {gap:11px;background:var(--nuit);padding:14px}
+/* Les mêmes commandes sont déjà visibles sous la caméra pendant la correction. */
+.v2-tel #scr-tel:has(#t-next:enabled) #t-tele:has(.aa-tele-b>:is([data-go=next],[data-go=reveal]):only-child) {display:none}
+.v2-tel .aa-tele-t {font:700 .98rem/1.2 var(--texte);letter-spacing:0;color:#e3f7ff}
+.v2-tel .aa-tele-t:before {background:#69ebb1}
+.v2-tel .aa-tele-b {gap:9px}
+.v2-tel .aa-tele-b .btn {min-width:0;overflow-wrap:anywhere;box-shadow:none}
+.v2-tel .aa-tele-b .btn:has(.tel-objet) {
+  order:-1;grid-column:1/-1;display:flex;align-items:center;justify-content:flex-start;
+  font:800 1.21rem/1.08 var(--display);text-align:left;gap:12px;padding:7px 12px;
+}
+.v2-tel .aa-tele-b .tel-objet {width:43px;flex:none}
+.v2-tel .aa-tele-b [data-go="reprendre"] {order:-2;grid-column:1/-1}
+.v2-tel .aa-tele-b :is([data-go=voir-bateau],[data-go=voir-kiko]) {order:1;background:#ffffff16;color:white;border:1px solid #ffffff50}
+.v2-tel .aa-tele-b:has([data-go=voir-bateau],[data-go=voir-kiko]) [data-go=noel]:nth-last-child(2) {grid-column:1/-1}
+.v2-tel .cam {padding:12px;grid-template-columns:minmax(0,1fr)}
+.v2-tel .cam-bar {gap:8px}
+.v2-tel .cam-bar .cam-go {flex:auto}
+.v2-tel .cam .cam-etat {margin:0;line-height:1.25}
+.v2-tel #t-manque {max-height:5.2em;overflow:auto;line-height:1.3}
+.v2-tel .cam:has(.cam-vue:not([hidden])) .cam-go {color:var(--nuit);background:#ddecf4;box-shadow:none;border:0}
+.v2-tel .tel-q .k {color:var(--mer);font:700 .84rem/1.1 var(--texte);letter-spacing:.02em}
+.v2-tel .tel-q .t {overflow-wrap:anywhere}
+.v2-tel #scr-tel .tel-actions {grid-template-columns:minmax(0,1fr);min-width:0}
+.v2-tel #scr-tel .tel-actions .btn {padding:12px 10px;min-height:48px}
+.v2-tel #scr-tel .tel-actions .btn:disabled,.v2-tel #scr-tel .tel-actions:not(:has(.btn:enabled)) {display:none}
+.v2-tel #scr-tel .tel-grid {grid-auto-rows:max-content}
+.v2-tel #scr-tel .tel-grid button {border-radius:11px;overflow-wrap:anywhere;min-width:0}
+.v2-tel #scr-tel .tel-grid button.v {border-color:#77c7dc}
+.v2-tel #scr-tel .tel-grid button small {margin-top:2px}
+.v2-tel #scr-tel .tel-res {min-width:0;gap:8px;padding:12px}
+.v2-tel #t-eff {font-size:.95rem;padding:6px 12px}
+.v2-tel #t-pied {gap:10px;padding-block:12px;justify-items:stretch}
+.v2-tel #t-pied .note {text-align:center}
+.v2-tel #t-afficher,.v2-tel #t-oublie:not(.prim) {color:var(--mer);background:transparent;box-shadow:none}
+.v2-tel .pv-t .pv-t-cam .cam {box-shadow:none}
+.v2-tel #pv-tel #pv-coffre {padding:0 12px;order:1}
+.v2-tel #pv-tel :is(#pv-lien,#pv-jeu,#pv-coffre):empty {display:none}
+.v2-tel #pv-tel .pv-t-cote {align-content:start}
+.v2-tel #pv-tel .pv-t {align-items:start}
+.v2-tel #pv-jeu {display:grid;gap:12px}
+.v2-tel #pv-tel .pv-t-lien:has(#pv-relier) .btn {background:var(--tel-or);color:var(--nuit);border:0;box-shadow:0 3px #d38c22}
+@media (orientation:portrait), (min-height:561px) {
+  .v2-tel #scr-tel .tel-actions {position:sticky;top:calc(env(safe-area-inset-top,0px) + 4px);z-index:3}
+  .v2-tel #scr-tel .tel-grid {scroll-margin-top:66px}
+  .v2-tel #scr-tel .tel-grid button {scroll-margin-top:65px}
+  .v2-tel #pv-tel .pv-t:has(#pv-relier) .pv-t-cote {order:-1}
+}
+@media (orientation:landscape) and (max-height:560px) {
+  .v2-tel #scr-tel {gap:8px;align-content:start}
+  .v2-tel #scr-tel #t-coffre,.v2-tel #scr-tel #t-podium {grid-column:1/-1}
+  .v2-tel #scr-tel .tel-actions {order:6}
+  .v2-tel #scr-tel .tel-res {order:7;padding:8px}
+  .v2-tel #t-manque {max-height:3.9em}
+  .v2-tel #scr-tel .tel-grid {grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}
+  .v2-tel #scr-tel .tel-grid button {min-height:60px;font-size:.81rem;padding:4px 2px}
+}
+@media(max-width:360px) {
+  .v2-tel #scr-tel header h1 {font-size:1rem}
+  .v2-tel .aa-act {gap:3px 6px}
+  .v2-tel .aa-act b {font-size:1.13rem}
+  .v2-tel .tel-rapide button {font-size:.88rem}
+  .v2-tel .aa-liste button {gap:7px}
+}
+
+/* Accueil du tableau. La même scène passe derrière la barre et les activités. */
+#scr-tbi:has(#gl-pont) {
+  position:relative;
+  --gl-creme:#fffbef;
+  --gl-or:#ffdc55;
+  --gl-encre:#0c355f;
+  --gl-marge:4.7%;
+  --gl-nav:clamp(16px,min(1.53vw,2.65vh),31px);
+}
+#scr-tbi:has(#gl-pont)>.bar {
+  position:absolute; inset:3.3% var(--gl-marge) auto; z-index:3; display:flex;
+  align-items:center; flex-wrap:nowrap; padding:0; gap:.3em; font-size:var(--gl-nav);
+  background:none; color:white; box-shadow:none; border:none;
+}
+#scr-tbi:has(#gl-pont)>.bar .outils {display:contents}
+#scr-tbi:has(#gl-pont)>.bar :is(#b-nom,.route), #scr-tbi:has(#gl-pont)>footer>* {display:none}
+#scr-tbi:has(#gl-pont)>footer {position:absolute; bottom:0; padding:0; height:0; overflow:hidden}
+@media (min-aspect-ratio:86/100) and (min-height:476px) {
+  #scr-tbi:has(#gl-pont)>#b-grade {
+    inset:auto 0 0; align-items:center; height:5.8%; background:none;
+  }
+  #scr-tbi:has(#gl-pont)>#b-grade .grade-pill {
+    display:block; font-size:clamp(13px,min(1.2vw,2.1vh),24px); padding:0;
+    color:white; background:none; border:0; text-shadow:0 1px 5px #002b58;
+  }
+  #scr-tbi:has(#gl-equipage:not([hidden]))>#b-grade {visibility:hidden}
+}
+#scr-tbi:has(#gl-pont)>.bar :is(.outils .btn,#b-tel,#gl-marque){
+  display:inline-flex; align-items:center; justify-content:center; flex:none; gap:.41em; min-width:2.38em;
+  min-height:max(40px,2.58em); width:auto; padding:.45em .67em; margin:0;
+  color:#fff; font:800 var(--gl-nav)/1 var(--display); text-align:center; text-shadow:none;
+  box-shadow:none; border:0; border-radius:1.55em; white-space:nowrap; cursor:pointer; background:none;
+}
+#scr-tbi:has(#gl-pont)>.bar .outils .btn[hidden] {display:none}
+#scr-tbi .gl-icone {width:1.21em; height:1.21em; flex:none}
+#scr-tbi:has(#gl-pont)>.bar #gl-marque {
+  padding:0; font-size:1.48em; min-height:0; gap:.26em; margin-right:auto; letter-spacing:-.03em;
+}
+#gl-marque, #scr-tbi:not(:has(#gl-pont))>.bar .gl-icone {display:none}
+#gl-marque .gl-roue {width:1.89em; height:1.89em; flex:none}
+#gl-marque .gl-icone {width:.8em; height:.8em; opacity:.87; margin-left:.13em}
+#gl-marque {position:relative}
+#scr-tbi:has(#gl-pont .coffre-a-ouvrir) #gl-marque:after {
+  content:""; position:absolute; left:1.43em; top:0; border-radius:50%;
+  width:.45em; height:.45em; border:2px solid #fff; background:#ff524c;
+}
+#scr-tbi:has(#gl-pont)>.bar #b-tel {
+  order:4; font-size:0; gap:0; min-height:max(40px,calc(var(--gl-nav)*2.65));
+  padding:0 var(--gl-nav); background:#062f6c26; border:1px solid #ffffff85; border-radius:99px;
+}
+#scr-tbi:has(#gl-pont)>.bar #b-tel:before {
+  content:""; width:.81em; height:1.15em; font-size:var(--gl-nav); margin-right:.6em;
+  box-sizing:border-box; border:.108em solid; border-radius:.19em;
+  background:radial-gradient(circle at 50% 80%,currentColor 0 .075em,transparent .09em);
+}
+#scr-tbi:has(#gl-pont)>.bar #b-tel:after {content:"Relier";font-size:var(--gl-nav)}
+#scr-tbi:has(#gl-pont)>.bar #b-tel.on {color:#dcfff2; background:#044f67b0; border-color:#6bfbc7}
+#scr-tbi:has(#gl-pont)>.bar #b-tel.on:after {content:"Relié"}
+#scr-tbi:has(#gl-pont)>.bar .outils :is(#b-reglages,#b-journal,#b-demo,.aa-maison) {
+  font-size:0; width:max(39px,calc(var(--gl-nav)*2.5)); min-height:max(40px,calc(var(--gl-nav)*2.5));
+  border-radius:50%;
+}
+#scr-tbi:has(#gl-pont)>.bar .outils :is(#b-reglages,#b-journal,.aa-maison) svg {font-size:var(--gl-nav);width:1.22em;height:1.22em}
+#scr-tbi:has(#gl-pont)>.bar #b-reglages {order:5}
+#scr-tbi:has(#gl-pont)>.bar #b-demo:before {
+  content:""; width:1.11em; height:1.11em; position:static; font-size:var(--gl-nav);
+  border:.1em solid; border-radius:50%;
+}
+#scr-tbi:has(#gl-pont)>.bar #b-demo:after {
+  content:""; position:absolute; margin-left:.15em; font-size:var(--gl-nav);
+  border:.29em solid transparent; border-left:.43em solid; border-right:0;
+}
+#scr-tbi:has(#gl-pont)>.bar :is(.outils .btn,#b-tel):hover {background:#fff2}
+#scr-tbi:has(#gl-pont)>.bar #gl-marque:hover {color:var(--gl-or)}
+#scr-tbi #layer:has(>#gl-pont) {
+  display:grid; overflow:hidden; padding:0; gap:0; zoom:1; background:none;
+  grid-template-columns:100%; grid-template-rows:100%;
+}
+#scr-tbi #layer #gl-pont {
+  display:block; position:absolute; inset:0; width:100%; padding:0; margin:0; overflow:hidden;
+  color:#fff; font:800 var(--gl-nav)/1.1 var(--display); pointer-events:none; text-align:left;
+}
+#gl-pont :is(button,[role=button]) {cursor:pointer; pointer-events:auto}
+#gl-pont.gl-hiver {background:linear-gradient(90deg,#08285d90,transparent 58%),linear-gradient(180deg,#08235066,transparent 23%)}
+#scr-tbi #layer:has(>#gl-pont)>.vue-bateau {
+  position:absolute; inset:15% 9% 27% 43%; width:auto; height:auto; padding:0; z-index:0;
+  background:transparent; color:white; cursor:zoom-in;
+}
+#scr-tbi #layer:has(>#gl-pont)>.vue-bateau span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;border:0}
+#scr-tbi #layer:has(>#gl-pont)>.vue-bateau:focus-visible {border-radius:1.5em}
+#gl-pont .gl-cap {
+  position:absolute; left:6.8%; top:43.2%; transform:translateY(-50%); width:33.7%;
+  color:#fff; font:800 min(5.32vw,9vh)/.96 var(--display);
+}
+#gl-pont .gl-etape {
+  display:flex; align-items:center; gap:.5em; color:var(--gl-or); text-transform:uppercase;
+  letter-spacing:.11em; font:800 clamp(13px,1.19vw,24px)/1.18 var(--display);
+}
+#gl-pont .gl-cap h1 {
+  font:inherit; margin:.19em 0 .34em -.025em; color:#fff; letter-spacing:-.036em;
+  padding:0; text-align:left; text-shadow:none;
+}
+#gl-pont .gl-cap h1 strong {display:block; font-size:1.5em; font-weight:800; letter-spacing:-.048em; color:var(--gl-or); white-space:nowrap}
+#gl-pont .gl-trajet {width:96%; font:800 clamp(15px,1.36vw,30px)/1.15 var(--display)}
+#gl-pont .gl-ligne {display:flex; align-items:center; justify-content:space-between; color:white}
+#gl-pont .gl-coeurs {display:flex; gap:.25em}
+#gl-pont .gl-coeurs svg {width:1.25em; height:1.25em}
+#gl-pont .gl-jauge {position:relative; border-radius:99px; height:.39em; margin-top:.56em; background:#092d63aa}
+#gl-pont .gl-jauge i {display:block; height:100%; border-radius:99px; background:var(--gl-or)}
+#gl-pont .gl-jauge svg {position:absolute; top:50%; transform:translate(-50%,-50%); width:1.75em; height:1.75em; filter:drop-shadow(0 2px 2px #092d63)}
+#gl-pont .gl-suite {
+  position:absolute; top:64%; left:6.8%; width:34%; display:flex; flex-wrap:wrap; gap:.4em;
+  font:800 clamp(14px,min(1.41vw,2.56vh),28px)/1.15 var(--display); z-index:1;
+}
+#scr-tbi #layer #gl-pont .gl-suite .btn {
+  font:inherit; text-shadow:none; padding:.5em .9em; border-radius:1.75em;
+  background:#073464cb; color:white; border:1px solid #ffffff8a; box-shadow:0 2px 6px #002e5f38;
+}
+#scr-tbi #layer #gl-pont .gl-suite .btn:hover {background:#fff4cd; color:#083457}
+#scr-tbi #layer #gl-pont .home-cta {
+  display:grid; position:absolute; bottom:5.8%; left:var(--gl-marge); right:var(--gl-marge);
+  width:auto; gap:0; padding:.5em; margin:0; grid-auto-flow:column; grid-auto-columns:1fr;
+  grid-template-columns:none; border-radius:1.08em; color:var(--gl-encre); background:var(--gl-creme);
+  font:800 min(1.84vw,3.8vh)/1.06 var(--display); box-shadow:0 6px 15px #08234e30;
+}
+#scr-tbi #layer #gl-pont .home-cta .btn.big {
+  position:relative; display:grid; grid-column:auto; width:auto; height:auto; min-width:0; min-height:12.9vh;
+  grid-template-columns:auto minmax(0,1fr) auto; align-items:center; justify-content:stretch;
+  gap:.66em; padding:.38em .88em; margin:0; text-align:left; text-wrap:balance;
+  font:inherit; letter-spacing:-.02em; text-shadow:none; box-shadow:none;
+  color:inherit; border:0; background:none; border-radius:.78em; overflow:visible;
+}
+#scr-tbi #layer #gl-pont .home-cta .btn.big:after {content:none}
+#scr-tbi #layer #gl-pont .home-cta .btn.big:before {display:none}
+#scr-tbi #layer #gl-pont .home-cta .btn.big+.btn.big:before {
+  content:""; position:absolute; left:0; top:12%; display:block; width:1px; height:76%;
+  border:0; background:#193d6133;
+}
+#scr-tbi #layer #gl-pont .home-cta .btn.big:hover {background:#ffefb9}
+#gl-pont .home-cta .dessin-mode {display:block; flex:none; width:min(5.3vw,9.3vh); aspect-ratio:1}
+#gl-pont .home-cta .gl-icone {color:#496d8c; width:.99em; height:.99em}
+#scr-tbi #layer #gl-pont .home-cta .btn.big small {
+  display:block; white-space:normal; letter-spacing:0; color:#506e8a;
+  font:800 0/1.1 var(--display);
+}
+#scr-tbi #layer #gl-pont .home-cta .btn.big small:after {
+  content:attr(data-court); display:block; margin-top:.36em; font-size:clamp(12px,min(1.28vw,2.45vh),26px);
+}
+
+
+/* La barre à roue donne accès à l'équipage sans empiéter sur le voyage. */
+#gl-pont .gl-fond {position:absolute;inset:0;pointer-events:auto;background:#001d41a6;z-index:4}
+#gl-equipage {
+  position:absolute; top:3%; left:3%; z-index:5; width:min(440px,93%); max-height:94%; padding:1.04em;
+  font:800 clamp(16px,1.42vw,24px)/1.13 var(--display); border-radius:1.4em; box-sizing:border-box;
+  overflow:auto; background:var(--gl-creme); color:var(--gl-encre); pointer-events:auto;
+  box-shadow:0 12px 42px #05224461;
+}
+#gl-equipage header {display:flex; align-items:center; justify-content:space-between; margin-bottom:.86em}
+#gl-equipage header h2 {margin:0; font:800 1.4em/1.1 var(--display); overflow-wrap:anywhere; color:inherit}
+#gl-equipage header p {margin:.3em 0 0; color:#396489}
+#gl-equipage button:not(.coffre-compact) {
+  display:flex; align-items:center; justify-content:center; padding:.63em; min-height:2.7em;
+  gap:.25em; font:inherit; border:0; border-radius:.71em; text-shadow:none;
+  box-shadow:none; background:#deeff6; color:inherit;
+}
+#gl-equipage .gl-liens, #gl-equipage .gl-trio {display:grid; grid-template-columns:repeat(2,1fr); gap:.5em}
+#gl-equipage .gl-trio {margin-bottom:.55em}
+#gl-equipage .gl-trio .gl-navire {flex-direction:column}
+#gl-equipage .gl-navire svg {height:2.5em; width:2.5em; color:#146b9f}
+#scr-tbi #layer #gl-pont #gl-equipage .vue-kiko {display:flex;flex-direction:column; width:100%; padding:.3em; background:#ffedc3}
+#scr-tbi #layer #gl-pont #gl-equipage .vue-kiko .perro {height:4.5em; width:auto; max-width:100%; object-fit:contain}
+#scr-tbi #layer #gl-pont #gl-equipage .coffre-compact {
+  width:100%; margin:.5em 0 1em; background:#ffe5a0; border:0; font-size:1em; padding:.5em;
+}
+#gl-equipage .gl-liens button {font-size:.92em; text-align:center}
+#gl-equipage .gl-liens button[data-go] {grid-column:1/-1}
+#gl-equipage .gl-podium {padding-bottom:.8em}
+#gl-equipage .gl-podium h3 {font:inherit;margin:0 0 .36em}
+#gl-equipage .gl-podium p {margin:.23em 0; color:#345672; font-size:.94em}
+#gl-equipage .note {color:#315479; font-size:.92em; padding-top:.7em}
+#scr-tbi #layer #gl-pont #gl-equipage button:hover {background:#ffe488}
+#scr-tbi:has(#gl-pont #gl-equipage:not([hidden]))>.bar {z-index:0;visibility:hidden}
+
+@media (max-width:925px) {
+  #scr-tbi:has(#gl-pont)>.bar {gap:0;left:3%;right:3%}
+  #scr-tbi:has(#gl-pont)>.bar #gl-marque {font-size:clamp(17px,2.4vw,25px)}
+  #scr-tbi:has(#gl-pont)>.bar .outils :is(#b-carte,#b-carnet) {font-size:0;width:40px}
+  #scr-tbi:has(#gl-pont)>.bar .outils :is(#b-carte,#b-carnet) svg {font-size:var(--gl-nav)}
+  #scr-tbi #layer #gl-pont .home-cta .btn.big {padding:.38em .64em;gap:.45em}
+}
+@media (max-aspect-ratio: 86/100) {
+  #scr-tbi:has(#gl-pont) {--gl-marge:3.4%}
+  #scr-tbi:has(#gl-pont)>.bar {top:1.4%;left:var(--gl-marge);right:var(--gl-marge)}
+  #scr-tbi:has(#gl-pont)>.bar #gl-marque {font-size:clamp(17px,4.85vw,33px)}
+  #scr-tbi #layer:has(>#gl-pont)>.vue-bateau {inset:23% 4% 49% 13%}
+  #gl-pont .gl-cap {width:auto;top:8.6%;left:4%;right:4%;transform:none;font-size:min(8.35vw,4.2svh)}
+  #gl-pont .gl-etape {font-size:clamp(12px,1.7svh,21px)}
+  #gl-pont .gl-cap h1 {margin:.26em 0}
+  #gl-pont .gl-cap h1 strong {font-size:1.31em}
+  #gl-pont .gl-trajet {position:absolute;top:45.4svh;left:1%;width:98%;font-size:clamp(15px,1.9svh,25px)}
+  #gl-pont .gl-suite {top:60%;left:4.7%;width:91%;gap:5px;font-size:clamp(13px,1.75vh,20px)}
+  #scr-tbi #layer #gl-pont .gl-suite .btn {padding:.35em .76em}
+  #scr-tbi #layer #gl-pont .home-cta {grid-auto-flow:row;bottom:8.4%;padding:.28em;font-size:clamp(17px,2.25svh,29px)}
+  #scr-tbi #layer #gl-pont .home-cta .btn.big {gap:.8em;min-height:8.1svh;padding:.16em .75em}
+  #gl-pont .home-cta .dessin-mode {width:min(14vw,6.6svh)}
+  #scr-tbi #layer #gl-pont .home-cta .btn.big small:after {margin-top:.22em;font-size:clamp(12px,1.66svh,21px)}
+  #scr-tbi #layer #gl-pont .home-cta .btn.big+.btn.big:before {top:0;left:3%;width:94%;height:1px}
+}
+@media (max-width:650px) and (orientation:portrait) {
+  #scr-tbi:has(#gl-pont)>.bar .outils {display:flex;position:fixed;inset:auto 0 0;justify-content:space-evenly;align-items:center;min-height:6.7svh;background:#052a58;width:100%;gap:0;padding:0}
+  #scr-tbi:has(#gl-pont)>.bar .outils .btn {flex:0 0 auto;min-height:6.5svh}
+  #scr-tbi:has(#gl-pont)>.bar #b-tel {min-height:36px;padding:0 .72rem}
+}
+@media (max-height:715px) and (orientation:portrait) {
+  #gl-pont .gl-cap {top:9%}
+  #gl-pont .gl-cap h1 {font-size:min(7vw,4.35svh)}
+  #gl-pont .gl-cap h1 strong {display:inline-block;font-size:inherit}
+  #gl-pont .gl-trajet {top:43.7svh}
+  #scr-tbi #layer #gl-pont .gl-suite .btn {padding:.23em .6em}
+  #scr-tbi #layer #gl-pont .home-cta .btn.big {min-height:7.8svh;font-size:.92em}
+}
+@media (max-height:475px) and (orientation:landscape) {
+  #scr-tbi:has(#gl-pont) {--gl-nav:14px;--gl-marge:3.5%}
+  #scr-tbi:has(#gl-pont)>.bar {top:1.2%}
+  #scr-tbi:has(#gl-pont)>.bar #gl-marque {font-size:16px}
+  #scr-tbi:has(#gl-pont)>.bar #b-tel {padding:0 8px;min-height:32px}
+  #scr-tbi:has(#gl-pont)>.bar .outils .btn {font-size:0;min-width:30px;width:32px;min-height:33px}
+  #gl-pont .gl-cap {font-size:8vh;top:39%;left:5%}
+  #gl-pont .gl-cap h1 {margin:.11em 0 .25em}
+  #gl-pont .gl-etape,#gl-pont .gl-trajet {font-size:12px}
+  #gl-pont .gl-suite {top:59%;left:5%;font-size:12px;width:37%}
+  #scr-tbi #layer #gl-pont .gl-suite .btn {padding:.32em .66em}
+  #scr-tbi #layer #gl-pont .home-cta {font-size:clamp(13px,2.2vw,17px);bottom:3.9%}
+  #scr-tbi #layer #gl-pont .home-cta .btn.big {gap:.4em;padding:.15em .42em;min-height:14.5vh}
+  #scr-tbi #layer #gl-pont .home-cta .btn.big small:after {font-size:11px}
+  #gl-pont .home-cta .gl-icone {display:none}
+}
+@media(max-width:530px) and (orientation:landscape) {
+  #scr-tbi:has(#gl-pont)>.bar #gl-marque span {display:none}
+}
+
+/* Fiche de création et de modification, sur le tableau comme sur le téléphone. */
+.fq-entete{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0}
+.banque-questions .fq-entete h3{margin:0}
+.fq-editeur{
+  --fq-encre:#103c65;--fq-bord:#bfd6e7;--fq-ok:#086452;
+  width:min(940px,calc(100vw - 28px));max-width:100%;
+  max-height:94vh;max-height:calc(100dvh - 26px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  box-sizing:border-box;padding:0;border:0;border-radius:22px;overscroll-behavior:contain;
+  font:500 16px/1.35 var(--texte);color:var(--fq-encre);text-align:left;
+  background:#fff;box-shadow:0 12px 48px #06274655
+}
+.fq-editeur::backdrop{background:#071d3bbb}
+.fq-editeur *{box-sizing:border-box;min-width:0}
+.fq-editeur header{background:#103c65;padding:16px 24px;color:white}
+.fq-editeur #fq-titre{margin:0;color:white;font:800 1.55rem/1.12 var(--display)}
+.fq-editeur header p{margin:4px 0 0;color:#d4eefc;overflow-wrap:anywhere}
+.fq-contenu{display:grid;grid-template-columns:1.12fr 1fr;align-items:start;gap:20px;padding:18px 24px}
+.fq-editeur .fq-contenu .fq-saisie{display:grid;gap:5px;padding:0;background:none;margin:0}
+.fq-saisie>label,.fq-saisie legend{font-weight:800}
+.fq-saisie>label:not(:first-child),.fq-saisie fieldset{margin-top:8px}
+.fq-saisie small{font-weight:500;color:#466481;margin-left:4px}
+.fq-saisie fieldset,.fq-saisie legend{padding:0;border:0;margin-inline:0}
+.fq-saisie fieldset p{font-size:.92em;margin:0 0 6px;color:#425d76}
+.fq-saisie :is(select,textarea,input:not([type=radio])){
+  font:inherit;font-size:16px;color:inherit;width:100%;border:1.5px solid var(--fq-bord);
+  min-height:42px;border-radius:10px;padding:8px 10px;background:white
+}
+.fq-saisie textarea{resize:vertical}
+.fq-editeur .fq-saisie .opts{grid-template-columns:minmax(0,1fr);gap:6px}
+.fq-option{display:grid;grid-template-columns:max-content 1fr;align-items:center;border-radius:11px;background:#eef5fb}
+.fq-option label{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 11px;cursor:pointer}
+.fq-option input[type=radio]{width:20px;height:20px;margin:0;cursor:pointer;accent-color:var(--fq-ok)}
+.fq-option:has(:checked){background:#d6f5eb;color:var(--fq-ok)}
+.fq-editeur .fq-option:has(:checked) input[type=text]{border-color:#128169}
+.fq-editeur .fq-apercu{
+  position:sticky;top:14px;max-height:69vh;overflow:auto;background:#edf6fd;
+  padding:18px;border-radius:16px;margin:0;overflow-wrap:anywhere
+}
+.fq-editeur .fq-apercu summary{font-size:.95em;color:#21577d}
+.fq-editeur .fq-enonce{font:800 1.38em/1.26 var(--display);margin:18px 0 14px}
+.fq-editeur .fq-rendu ul{display:grid;gap:7px;list-style:none;padding:0;margin:0}
+.fq-editeur .fq-rendu li{display:grid;grid-template-columns:26px 1fr;align-items:center;gap:2px 6px;margin:0;padding:10px;background:white;border-radius:11px;border:1px solid #d5e4ef}
+.fq-editeur .fq-rendu .fq-juste{background:#ddf8ef;color:var(--fq-ok);border-color:#329478}
+.fq-juste small{grid-column:2;font-weight:800}
+.fq-editeur .fq-astuce{background:#fff5d5;border-radius:11px;padding:12px;margin:12px 0}
+.fq-astuce b{display:block}
+.fq-editeur .fq-aide{font-size:.9em;color:#425d76;margin:14px 0 0}
+.fq-editeur footer{position:sticky;bottom:0;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px;background:white;border-top:1px solid var(--fq-bord);padding:12px 24px 16px}
+.fq-editeur .fq-erreur{margin:0 auto 0 0;color:#a52a23;font-weight:700}
+.fq-editeur .fq-erreur:empty{display:none}
+@media(min-width:721px) and (max-height:820px){
+  .fq-editeur header{padding-block:11px}
+  .fq-contenu{padding-block:12px}
+  .fq-saisie>label:not(:first-child),.fq-saisie fieldset{margin-top:3px}
+  .fq-editeur .fq-saisie .opts{gap:4px}
+  .fq-editeur footer{padding-block:10px 12px}
+}
+@media(max-width:720px){
+  .fq-editeur{width:calc(100vw - 16px);border-radius:16px}
+  .fq-editeur header{padding:15px}
+  .fq-contenu{grid-template-columns:minmax(0,1fr);padding:14px;gap:16px}
+  .fq-editeur .fq-apercu{position:static;max-height:none;padding:13px}
+  .fq-editeur footer{padding:10px 12px 14px;gap:8px}
+  .fq-editeur footer .btn{flex:1;padding-inline:5px;font-size:1rem}
+  .fq-editeur .fq-erreur{flex-basis:100%}
+  .fq-entete .btn{width:100%}
+}
+
+/* En mode paysage, garder les 44 px des commandes tactiles. La question et
+   les réponses longues défilent indépendamment de la caméra et de sa mire. */
+@media (orientation:landscape) and (max-height:560px) {
+  .v2-tel #scr-tel header {padding-block:3px}
+  .v2-tel #scr-tel .tel-q {padding:7px 12px;max-height:70px;overflow:auto;overscroll-behavior-y:contain}
+  .v2-tel #scr-tel .tel-q .k {text-transform:none;letter-spacing:normal}
+  .v2-tel #scr-tel .tel-q .t {font-size:1rem;line-height:1.15}
+  .v2-tel #scr-tel .tel-res {gap:4px}
+  .v2-tel #scr-tel .tel-res > div:first-child > div {display:flex;align-items:center;gap:8px;align-self:center;flex-wrap:wrap}
+  .v2-tel #scr-tel .cam {padding:8px;gap:6px}
+  .v2-tel #scr-tel #t-manque {max-height:2.6em;font-size:.95rem;overscroll-behavior-y:contain}
+  /* La grille se termine sous 50 px d’en-tête, 70 de question, 48 de
+     commande, 44 de compteur, 24 d’intervalles et 20 de marges. */
+  .v2-tel #t-grid {max-height:max(66px,calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 260px))}
+}
+
+#aa-ecran>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#aa-ecran>.mer,#aa-ecran>.mer2,#aa-ecran:has(canvas):before,#aa-ecran:has(canvas):after{display:none}
+#aa-ecran #qr-v2 .btn{position:static;height:auto;background:var(--mer);color:white}
+#aa-ecran .ec-haut{flex-wrap:wrap}
+#aa-ecran .ec-haut>.btn:last-child{font-size:.92em;color:white;background:#09396677;box-shadow:none;border:1px solid #ffffff60}
+#aa-ecran .ec-milieu h1{text-shadow:none}
+#aa-ecran .ec-milieu{position:relative}
+@media (max-aspect-ratio:4/5){
+ #aa-ecran .ec-haut .ec-date{display:none}
+ #aa-ecran .ec-milieu{align-content:space-between}
+ #aa-ecran .ec-milieu h1{font-size:min(7svh,11vw)}
+ #aa-ecran .ec-tuile[data-act=bateau]{gap:12px}
+ #aa-ecran .ec-tuile em{max-width:90vw}
+}
+
+/* Les boutons du calendrier gardent leur contraste au survol, même sur le tableau. */
+.noel-ui .noel-calendrier .noel-actions .btn:not(.prim):enabled:hover {
+  color: white;
+  background: #103c6d;
+}
+/* L'escale et la carte se lisent sur la baie, y compris au vidéoprojecteur. */
+:is(#layer .noel-voyage-ecran,.v2-projection .noel-voyage-panneau) h2 {
+  color: #fff;
+  margin: 0;
+  text-shadow: 0 2px 6px #041e4c;
+}
+@media (min-width:851px) {
+  #stage #layer>.noel-voyage-ecran:has(.noel-voyage-carte) {
+    --polaire-ecart: min(1.15vh,12px);
+    padding-block: 4px !important;
+  }
+  #layer .noel-voyage-ecran .noel-voyage-itineraire li {
+    font-size: clamp(14px,min(1.3vw,2.1vh),23px);
+    padding-block: .32em;
+  }
+  #layer .noel-voyage-carte .noel-voyage-atlas {
+    grid-template-columns: 1.36fr minmax(330px,1fr);
+  }
+}
+
+/* Préparation au tableau et sur le téléphone. */
+body .panneau>.preparation:has(.gl-atelier) {
+  --encre:#092f52;--accent:#006c82;--bleu:#005eac;--filet:#c4dbe9;
+  width:min(1220px,97vw);max-width:1220px!important;background:#f2f8fc;
+  padding:0!important;color:var(--encre);border:0;box-shadow:0 12px 50px #00224744;
+  text-align:left;
+}
+body .panneau>.preparation:has(.gl-atelier)>.panneau-entete {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  padding:12px 22px;margin:0;gap:8px;top:0;z-index:5;
+  background:#093d73;color:white;border:0;
+}
+body .preparation:has(.gl-atelier)>.panneau-entete h2 {
+  color:white;font:800 clamp(22px,2.1vw,32px)/1.1 var(--display);
+  padding:0;margin:0;text-align:left;letter-spacing:-.02em;
+}
+body .preparation:has(.gl-atelier)>.panneau-entete [data-x] {
+  flex:none;position:static;color:white;background:#ffffff14;border:1px solid #ffffff70;
+  padding:9px 14px;min-height:44px;border-radius:12px;box-shadow:none;
+}
+.preparation:has(.gl-atelier) .chapitres-corps {padding:16px}
+#prep-corps .gl-atelier {
+  font:500 16px/1.35 var(--texte);display:grid;grid-template-columns:minmax(330px, .86fr) minmax(0,1.44fr);
+  grid-template-areas:'regles selection' 'valider valider';color:var(--encre);text-align:left;
+}
+.gl-atelier .gl-regles {grid-area:regles;padding:20px 24px;background:white;border-right:1px solid #ddeaf3}
+.gl-atelier .gl-selection {grid-area:selection;min-width:0;padding:20px 24px}
+.gl-atelier .gl-section {display:flex;align-items:center;gap:6px;min-height:38px;justify-content:space-between}
+#prep-corps .gl-atelier h3 {font:800 22px/1.15 var(--display);color:var(--encre);text-align:left;margin:0}
+.gl-atelier .gl-origine {font-weight:750;color:#006550;background:#def6ec;border-radius:24px;padding:4px 10px;font-size:14px}
+#prep-corps .gl-atelier :is(.prep-filtres,.prep-champs) {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;
+  margin:10px 0 12px;align-items:end;text-align:left;padding:0;
+}
+#prep-corps .gl-atelier :is(.prep-filtres,.prep-champs) label {
+  display:grid;min-width:0;gap:4px;color:#34546c;font:750 14px/1.25 var(--texte);margin:0;
+}
+#prep-corps .gl-atelier :is(.prep-filtres,.prep-champs) :is(select,input) {
+  width:100%;margin:0;box-sizing:border-box;min-width:0;max-width:100%;
+  font:600 16px/1.2 var(--texte);height:44px;background-color:white;color:var(--encre);
+  border:1.5px solid var(--filet);border-radius:11px;padding-block:6px;padding-left:9px;
+  text-align:left;overflow:hidden;text-overflow:ellipsis;
+}
+.gl-atelier .prep-champs label:last-child,.gl-atelier .prep-filtres label:nth-child(n+3){grid-column:1/-1}
+.gl-atelier #prep-vendredi {margin:8px 0;padding:10px 12px;font-size:15px;line-height:1.28}
+.gl-atelier .gl-affine {border-top:1px solid #dfebf1;padding-top:10px;margin-top:16px}
+#prep-corps .gl-atelier button {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  font:750 15px/1.15 var(--texte);min-height:44px;padding:8px 12px;
+  background:#ebf4fc;color:#005696;border:0;box-shadow:none;border-radius:11px;
+  white-space:normal;cursor:pointer;transform:none;
+}
+#prep-corps .gl-atelier button[hidden] {display:none}
+#prep-corps .gl-atelier button:disabled {opacity:.42;cursor:default}
+#prep-corps .gl-atelier button:enabled:hover {background:#d7eafe}
+#prep-corps .gl-atelier :focus-visible {outline:3px solid #0986cc;outline-offset:2px}
+.gl-atelier svg {width:19px;height:19px;flex-shrink:0}
+#prep-corps .gl-atelier :is([data-prep="filtres-effacer"],[data-prep="effacer"],.gl-undo) {background:transparent;padding-inline:5px}
+#prep-corps .gl-atelier :is(.gl-protegees,#prep-disponibles) {
+  color:#41647c;font:600 15px/1.3 var(--texte);margin:2px 0 12px;overflow-wrap:anywhere;
+}
+#prep-corps .gl-atelier #prep-disponibles {color:var(--accent)}
+#prep-corps .gl-atelier .prep-liste {padding:0;margin:0;counter-reset:ordre;list-style:none;display:grid;gap:12px}
+#prep-corps .gl-atelier .prep-liste>li {
+  display:grid;position:relative;grid-template-columns:minmax(0,1fr);gap:7px;
+  padding:14px 18px 12px 62px;background:white;min-width:0;overflow-wrap:anywhere;
+  border:1px solid #d5e5ee;border-radius:17px;box-shadow:0 3px 6px #0f467307;
+  counter-increment:ordre;
+}
+.gl-atelier .prep-liste>li:before {
+  content:counter(ordre);position:absolute;top:15px;left:14px;
+  width:34px;height:34px;display:grid;place-items:center;
+  background:#e4f3fc;color:#005eab;font:800 20px/1 var(--display);border-radius:50%;
+}
+#prep-corps .gl-atelier .prep-liste>li>.note {
+  font:700 14px/1.3 var(--texte);color:#006984;margin:0;padding:3px 34px 0 0
+}
+#prep-corps .gl-atelier .prep-liste>li>b {margin:0;font:750 19px/1.35 var(--texte);color:var(--encre);padding-right:22px}
+#prep-corps .gl-atelier .gl-bonne {color:#006348;font-weight:650;font-size:16px;margin:0}
+.gl-atelier .gl-bonne svg {vertical-align:middle;margin-right:5px}
+#prep-corps .gl-atelier .gl-epingle {position:absolute;top:5px;right:6px;background:none;color:#466981;width:44px;min-height:44px;padding:0}
+#prep-corps .gl-atelier .gl-epingle[aria-pressed=true] {color:#783d00;background:#ffe8a6}
+#prep-corps .gl-atelier li:has(>.gl-epingle[aria-pressed=true]) {border-color:#e8b946}
+#prep-corps .gl-atelier .prep-actions {display:flex;justify-content:flex-start;gap:6px;margin:3px 0 0}
+#prep-corps .gl-atelier .prep-actions button {min-width:44px;padding:7px 12px}
+#prep-corps .gl-atelier .prep-actions button:not([data-prep="remplacer"]) {font-size:20px}
+#prep-corps .gl-atelier .prep-remplacement {min-width:0;margin:4px 0 0 -43px;border:1px solid var(--filet);box-sizing:border-box}
+#prep-corps .gl-atelier .prep-choix button {
+  display:grid;text-align:left;justify-content:stretch;white-space:normal;
+  background:white;font-weight:500;gap:5px;color:var(--encre);padding:12px;
+}
+#prep-corps .gl-atelier .prep-choix b {font-weight:750}
+.gl-valider {
+  grid-area:valider;display:flex;align-items:center;gap:12px;justify-content:flex-end;
+  position:sticky;bottom:0;padding:12px 22px;background:#fff;z-index:3;
+  box-shadow:0 -4px 18px #0238590d;border-top:1px solid #d6e5f0
+}
+.gl-statut {margin-right:auto;max-width:42ch;font-size:14px;color:#3b5d77}
+.gl-valider #prep-message {margin:0;color:#932027;font-weight:700}
+.gl-valider #prep-message:empty {display:none}
+#prep-corps .gl-valider button:is([data-prep=tirer],[data-prep=sauver]) {min-height:48px;padding-inline:21px;font-size:16px}
+#prep-corps .gl-valider [data-prep=tirer] {background:#e4f2fd;color:#04518e}
+#prep-corps .gl-valider [data-prep=sauver] {background:#ffcf42;color:#11324c}
+#prep-corps .gl-valider [data-prep=sauver]:enabled:hover {background:#ffbf25}
+@media(min-width:901px){
+  .gl-atelier :is(.gl-regles,.gl-selection){max-height:calc(100dvh - 211px);min-height:280px;overflow-y:auto;overscroll-behavior:contain}
+}
+@media(max-width:900px){
+  body .panneau>.preparation:has(.gl-atelier) {width:100%;max-width:100%!important}
+  body .panneau>.preparation:has(.gl-atelier)>.panneau-entete {padding:9px 13px;gap:6px}
+  #prep-corps .gl-atelier {display:flex;flex-direction:column;min-width:0}
+  .gl-atelier :is(.gl-regles,.gl-selection) {padding:12px 14px}
+  #prep-corps .gl-atelier .prep-liste>li {padding:14px}
+  #prep-corps .gl-atelier .prep-liste>li>b {font-size:17px;padding-right:0}
+  #prep-corps .gl-atelier .prep-liste>li>.note {padding:2px 33px 2px 42px;min-height:32px;display:flex;align-items:center}
+  .gl-atelier .prep-liste>li:before {top:11px;width:32px;height:32px}
+  #prep-corps .gl-atelier .prep-remplacement {margin:5px -5px 0;padding:10px}
+  #prep-corps .gl-atelier h3 {font-size:20px}
+  #prep-corps .gl-atelier .gl-undo {font-size:14px}
+  .gl-valider {display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:10px 12px max(10px,env(safe-area-inset-bottom))}
+  .gl-valider #prep-message,.gl-statut {grid-column:1/-1;max-width:none}
+  .gl-statut {font-size:13px}
+  #prep-corps .gl-valider button:is([data-prep=tirer],[data-prep=sauver]) {padding:8px 4px;gap:4px;font-size:15px}
+  .gl-atelier :is(.gl-selection,.prep-actions,.prep-champs,.prep-liste,.prep-filtres,.prep-choix) {scroll-margin-block:145px 120px}
+}
+@media(max-width:380px){
+  body .preparation:has(.gl-atelier)>.panneau-entete h2 {font-size:19px}
+  .gl-valider button svg {display:none}
+}
+@media(max-height:500px){
+  .gl-valider .gl-statut:not(:has(button)) {display:none}
+  .gl-valider {position:static}
+}
+
+/* Bilan du rituel. Les rangs sont lus dans l'ordre du classement du jeu. */
+#layer .be-bilan.gl-victoire {
+  --gl-or:#ffdd5a;
+  --gl-encre:#0b355f;
+  --gl-esp:clamp(12px,min(1.25vw,1.9vh),26px);
+  width:min(100%,1820px);
+  grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);
+  gap:var(--gl-esp);
+}
+#layer .gl-victoire > .carte {
+  border:0;
+  background:var(--tb-papier);
+  padding:clamp(16px,1.65vw,32px);
+  box-shadow:var(--tb-ombre);
+}
+#layer .gl-victoire .carte.be-palmares {
+  grid-area:1/1;
+  padding:var(--gl-esp)!important;
+}
+#layer .gl-victoire .be-palmares h2 {
+  padding:0 0 .45em;
+  text-align:center;
+  font-size:clamp(22px,min(2.15vw,3.8vh),40px);
+  letter-spacing:-.02em;
+}
+#layer .gl-victoire .be-podium {
+  grid-template-columns:minmax(0,1fr);
+  gap:var(--gl-esp);
+  max-width:none;
+}
+#layer .gl-victoire .be-place {
+  --gl-texte:var(--gl-encre);
+  --gl-titre:var(--gl-encre);
+  --gl-ecusson:clamp(72px,min(6.7vw,10.6vh),115px);
+  grid-area:auto;
+  position:relative;
+  padding:var(--gl-esp);
+  background:#e2f2fb;
+  color:var(--gl-texte);
+  border-radius:18px;
+  gap:0;
+}
+#layer .gl-victoire .be-place-1 {
+  --gl-texte:#fff;
+  --gl-titre:var(--gl-or);
+  --gl-ecusson:clamp(92px,min(9.3vw,14.7vh),164px);
+  background:radial-gradient(ellipse at 12% 20%,#1475be,transparent 58%),linear-gradient(125deg,#065397,#082a5b);
+}
+#layer .gl-victoire .be-podium-legende {
+  color:white;
+  position:absolute;
+  top:calc(var(--gl-esp) + .32em);
+  left:calc(2 * var(--gl-esp) + var(--gl-ecusson));
+  margin:0;
+  font:800 clamp(14px,1.18vw,22px)/1.15 var(--display);
+  text-transform:uppercase;
+  letter-spacing:.09em;
+  text-align:left;
+}
+#layer .gl-victoire .be-exaequo {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  min-width:0;
+  gap:var(--gl-esp);
+}
+#layer .gl-victoire .be-exaequo > div {
+  min-width:0;
+  display:grid;
+  grid-template-columns:var(--gl-ecusson) minmax(0,1fr);
+  column-gap:var(--gl-esp);
+  row-gap:0;
+  margin:0;
+  text-align:left;
+}
+#layer .gl-victoire .be-exaequo > div + div {
+  border-top:1px solid #78bcdf88;
+  padding-top:var(--gl-esp);
+}
+#layer .gl-victoire .eq-pavillon {
+  grid-area:1/1/3;
+  width:100%;
+  height:var(--gl-ecusson);
+  filter:drop-shadow(0 4px 4px #001c4830);
+}
+#layer .gl-victoire .be-exaequo > div > b {
+  align-self:end;
+  line-height:1.04;
+  letter-spacing:-.025em;
+  color:var(--gl-titre);
+  font-size:clamp(25px,min(2.4vw,4.2vh),45px);
+  padding-right:2.5em;
+}
+#layer .gl-victoire .be-place-1 .be-exaequo > div > b {
+  font-size:clamp(31px,min(3.35vw,5.9vh),63px);
+  padding-right:1.7em;
+}
+#layer .gl-victoire .be-place-1 .be-exaequo > div:first-child > b {padding-top:clamp(22px,1.95vw,38px)}
+#layer .gl-victoire .be-exaequo > div > span:not(.eq-pavillon) {
+  align-self:start;
+  display:flex;
+  flex-wrap:wrap;
+  gap:.25em .65em;
+  padding-top:.35em;
+  color:var(--gl-texte);
+  font:700 clamp(15px,1.37vw,25px)/1.15 var(--texte);
+}
+#layer .gl-victoire .be-exaequo small {
+  padding-left:.65em;
+  border-left:1px solid;
+  font:800 1.03em/1.1 var(--display);
+  margin:0;
+  color:inherit;
+}
+#layer .gl-victoire .be-place .be-marche {
+  display:grid;
+  position:absolute;
+  inset:var(--gl-esp) var(--gl-esp) auto auto;
+  padding:0!important;
+  min-height:0;
+  border:0;
+  background:none;
+  box-shadow:none;
+}
+#layer .gl-victoire .be-place .be-marche span {
+  position:relative;
+  box-sizing:border-box;
+  min-width:2.22em;
+  text-align:center;
+  background:var(--clair);
+  border:2px solid var(--bas);
+  box-shadow:0 3px 0 var(--bas);
+  padding:.42em .4em;
+  border-radius:999px;
+  font:800 clamp(18px,1.66vw,28px)/1 var(--display);
+}
+#layer .gl-victoire .be-place .be-marche::before {
+  content:"";
+  inset:52% 12% -40%;
+  position:absolute;
+  background:var(--bas);
+  clip-path:polygon(10% 0,90% 0,100% 100%,50% 77%,0 100%);
+}
+#layer .gl-victoire .be-place-1 .be-marche span {background:var(--gl-or)}
+#layer .gl-victoire .be-place-1 .be-marche span::before,
+#layer .gl-victoire .be-place-1 .be-marche span::after {content:none}
+#layer .gl-victoire .be-place-1:has(.be-exaequo > div + div) .be-marche {display:none}
+#layer .gl-victoire .eq-galerie {
+  grid-column:1/-1;
+  margin-top:.48em;
+  row-gap:8px;
+}
+#layer .gl-victoire .eq-galerie li {
+  width:clamp(39px,calc((100% - 30px) / 11),112px);
+  text-align:center;
+  gap:2px;
+}
+@media (min-width:611px) {
+  #layer .gl-victoire .eq-galerie:has(li:nth-child(12)) li {width:calc((100% - 21px) / 8)}
+}
+#layer .gl-victoire .eq-galerie li > span {
+  color:var(--gl-texte);
+  font-size:clamp(12px,.99vw,18px);
+}
+#layer .gl-victoire .eq-galerie .matelot {width:100%;height:clamp(42px,6.6vh,75px)}
+#layer .gl-victoire .be-perfs {margin-top:var(--gl-esp);padding:0;background:none}
+#layer .gl-victoire .be-perfs h3 {font-size:clamp(20px,1.7vw,32px)}
+#layer .gl-victoire .be-perf {background:#fff0c1;border:0}
+#layer .gl-victoire .be-perf > b {color:#774709}
+#layer .gl-victoire .be-perf-noms {gap:6px}
+#layer .gl-victoire .be-perf-noms li {padding:2px 9px 2px 4px;gap:4px}
+#layer .gl-victoire .be-perf-noms .matelot {width:25px;height:34px}
+#layer .gl-victoire .be-perf-noms span {font-size:clamp(15px,1.15vw,23px)}
+#layer .gl-victoire .msg-big {font-size:clamp(27px,min(2.45vw,4.65vh),48px);text-wrap:balance}
+#layer .gl-victoire .coffre-bilan {margin:var(--gl-esp) 0;gap:12px;padding:13px;border:0;background:#ffefbd}
+#layer .gl-victoire .coffre-bilan .coffre-dessin {width:clamp(75px,8.35vw,152px)}
+#layer .gl-victoire #j-txt {min-width:0}
+#layer .gl-victoire .centre .btn {padding:.57em 1em;text-wrap:balance}
+
+@media (max-width:970px) {
+  #layer .be-bilan.gl-victoire {grid-template-columns:minmax(0,1fr);max-width:815px}
+}
+@media (max-width:610px) {
+  #layer .gl-victoire .be-place {--gl-ecusson:65px}
+  #layer .gl-victoire .be-podium-legende {font-size:11px;letter-spacing:.04em}
+  #layer .gl-victoire .be-place .be-exaequo > div > b {font-size:clamp(18px,5.4vw,26px);padding-right:0}
+  #layer .gl-victoire .be-place-1 .be-exaequo > div:first-child > b {padding-top:27px}
+  #layer .gl-victoire .be-place .be-marche span {font-size:14px;padding:.2em .34em}
+  #layer .gl-victoire .be-place:not(.be-place-1) .be-exaequo > div:first-child > b {padding-right:34px}
+  #layer .gl-victoire .be-exaequo > div > span:not(.eq-pavillon) {grid-column:1/-1;align-items:center;justify-content:center;text-align:center}
+  #layer .gl-victoire .be-exaequo small {padding-left:0;border:0;color:var(--gl-titre)}
+  #layer .gl-victoire .eq-pavillon {grid-row:1}
+  #layer .gl-victoire .eq-galerie {margin-top:12px}
+  #layer .gl-victoire .eq-galerie li {width:calc((100% - 15px) / 6)}
+}
+@media (max-width:365px) {
+  #layer .gl-victoire .be-place {--gl-ecusson:48px}
+  #layer .gl-victoire .be-podium-legende {font-size:10px;letter-spacing:0}
+  #layer .gl-victoire .be-place:not(.be-place-1) .be-exaequo > div:first-child > b {padding-right:0;padding-top:27px}
+  #layer .gl-victoire .eq-galerie li {width:calc((100% - 9px) / 4)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #layer .gl-victoire .be-place-1 .eq-pavillon {animation:gl-pavillon .62s cubic-bezier(.15,.83,.3,1.26)}
+}
+@keyframes gl-pavillon {
+  from {transform:translateY(.58em) scale(.8) rotate(-8deg)}
+  to {transform:none}
+}
