@@ -1,20 +1,3 @@
-/* Même traitement dans l’album, la carte postale et les rappels. On ne
-   sélectionne que les illustrations du jeu, jamais les photos documentaires. */
-html[data-version=v3] img:is(
-  [src^="img/escale0"][src$=".webp"],
-  [src^="img/escale1"][src$=".webp"],
-  [src^="img/escale2"][src$=".webp"],
-  [src^="img/noel-case-"],
-  [src="img/noel-courrier.webp"],
-  [src="img/noel-islande.webp"],
-  [src="img/noel-laponie.webp"],
-  [src="img/noel-pole-nord.webp"],
-  [src^="img/noel-animal-"]
-) {filter:url("#v3-carnet")}
-
-html[data-version=v3] svg.matelot {
-  filter:url("#v3-figurine") drop-shadow(0 2px 0 #12366440);
-}
 html[data-version=v3] .album .vignette.ok {position:relative}
 html[data-version=v3] .album .vignette.ok::before {
   content:"";
@@ -83,3 +66,15 @@ html[data-version=v3] .ile-tresor :is(img.ile-navire,.ile-noms-vote>img) {
 @media (max-width:600px) {
   html[data-version=v3] .theme-grille .theme-option:last-of-type .theme-icone {display:none}
 }
+
+/* Le carré dessiné doit tenir en entier, également dans les miniatures. */
+html[data-version=v3] .timbre-cadre {aspect-ratio:1;max-width:100%}
+html[data-version=v3] .timbre-cadre .photo {inset:9%;width:82%;height:82%;object-fit:contain}
+html[data-version=v3] .album .vignette.ok img {aspect-ratio:1;height:auto}
+html[data-version=v3] .L0 {background-image:url(illustrations/bouee1.svg)}
+html[data-version=v3] .L1 {background-image:url(illustrations/bouee2.svg)}
+html[data-version=v3] .L2 {background-image:url(illustrations/bouee3.svg)}
+html[data-version=v3] .L3 {background-image:url(illustrations/bouee4.svg)}
+html[data-version=v3] :is(#aa-intro,#aa-ecran,#pv-ecran) .mer {background-image:url(illustrations/vague-foncee.svg)}
+html[data-version=v3] :is(#aa-intro,#aa-ecran,#pv-ecran) .mer2,
+html[data-version=v3] .aa-tete .vagues {background-image:url(illustrations/vague-claire.svg)}

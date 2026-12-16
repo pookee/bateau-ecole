@@ -1,43 +1,7 @@
 /* Illustrations V3. Les sources, les textes alternatifs et les commandes des
    écrans restent ceux du jeu. Aucun dessin ne porte de donnée de classe. */
 (() => {
-  if (document.documentElement.dataset.version !== "v3" || document.getElementById("v3-aplats")) return;
-
-  // On réduit le grain, pose les tons francs, puis réencre seulement le bord
-  // sombre des contours d'origine. Le dernier masque garde les transparences.
-  function aplats(id, tons, grain) {
-    const [r, g, b] = tons.map(canal => canal.map(n => (n / 255).toFixed(3)).join(" "));
-    return `<filter id="${id}" color-interpolation-filters="sRGB">
-      ${grain ? `<feGaussianBlur stdDeviation="${grain}" edgeMode="duplicate"/>
-        <feComposite in2="SourceGraphic" operator="arithmetic" k2=".62" k3=".38"/>` : ""}
-      <feColorMatrix type="saturate" values="1.18"/>
-      <feComponentTransfer result="papier">
-        <feFuncR type="discrete" tableValues="${r}"/>
-        <feFuncG type="discrete" tableValues="${g}"/>
-        <feFuncB type="discrete" tableValues="${b}"/>
-      </feComponentTransfer>
-      <feConvolveMatrix in="SourceGraphic" order="3" kernelMatrix="0 1 0 1 -4 1 0 1 0" divisor="1.4" preserveAlpha="true"/>
-      <feColorMatrix values="0 0 0 0 .025  0 0 0 0 .10  0 0 0 0 .23  .21 .62 .07 0 0"/>
-      <feComposite in2="papier" operator="atop"/>
-    </filter>`;
-  }
-  const defs = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  defs.id = "v3-aplats";
-  defs.setAttribute("aria-hidden", "true");
-  defs.setAttribute("focusable", "false");
-  defs.style.cssText = "position:absolute;width:0;height:0;pointer-events:none";
-  defs.innerHTML = "<defs>" +
-    aplats("v3-carnet", [
-      [15, 52, 98, 148, 207, 250, 255],
-      [34, 62, 99, 145, 185, 224, 253],
-      [59, 86, 111, 135, 174, 207, 247]
-    ], 1.1) +
-    aplats("v3-figurine", [
-      [15, 58, 114, 173, 234, 255],
-      [28, 63, 107, 157, 213, 252],
-      [54, 82, 114, 150, 195, 247]
-    ], 0) + "</defs>";
-  document.body.append(defs);
+  if (document.documentElement.dataset.version !== "v3") return;
 
   // Chaque grade a son gréement. Les saisons changent la livrée et l'emblème.
   //                 coque   pavillon  toile   revers  ciel    lagon   large

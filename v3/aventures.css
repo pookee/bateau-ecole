@@ -9,7 +9,7 @@ html[data-version=v3] {
   --av-ligne: #d8d6bf;
   --av-relief: 0 4px 0 #d9caa4, 0 16px 42px #05285144;
   --av-ciel: linear-gradient(110deg,#042e67ed 4%,#064e8dcc 63%,#06539455),url(illustrations/accueil.webp) 50% 63%/cover;
-  --av-polaire: linear-gradient(115deg,#07294cdd,#104477aa),url(../img/noel-fond-calendrier.webp) center 55%/cover;
+  --av-polaire: linear-gradient(115deg,#07294cdd,#104477aa),url(illustrations/noel-fond-calendrier.svg) center 55%/cover;
   --av-gouttiere: clamp(14px,2.1vw,28px);
   --av-houle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 295 142'%3E%3Cpath fill='%231cbbdf' d='M9 29Q39 30 55 21C79 4 102 27 121 18Q102 32 79 25T9 29M123 94L169 81Q184 77 191 83Q209 94 231 81Q218 100 195 94T161 90ZM18 130Q39 115 79 121L113 110Q91 125 71 125T18 130'/%3E%3Cpath fill='%23b5f9ff' d='M6 31Q39 29 59 19C92 5 69 37 61 24Q63 17 74 21L66 23Q68 27 75 23Q76 16 62 21Q43 30 6 31M112 98L162 82Q185 74 197 86Q182 78 164 85ZM161 43L201 38L191 42ZM228 116L258 115L240 118Z'/%3E%3Cpath fill='%23fff' d='M104 49L105 55L112 57L105 58L104 65L103 58L97 57L103 56ZM251 26L252 30L257 31L252 32L251 36L250 32L246 31L250 30Z'/%3E%3C/svg%3E");
   --av-vent: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 350 70'%3E%3Cg fill='none' stroke='%23a1edff' stroke-linecap='round'%3E%3Cpath stroke-width='2' d='M5 53C81 45 93 9 153 9C211 9 225 55 293 55Q337 55 332 34C328 13 296 25 309 38Q317 43 320 35'/%3E%3Cpath d='M74 54C151-8 180 33 218 40M245 28Q270 45 291 42'/%3E%3C/g%3E%3C/svg%3E");
@@ -62,7 +62,7 @@ html[data-version=v3] .panneau :is(.carte-monde,.coffre-panneau,.noel-panneau,.t
 html[data-version=v3] .panneau .coffre-panneau>.panneau-entete h2::before {background-position: right center}
 html[data-version=v3] .panneau .carte-monde:has(#c-tabs)>.panneau-entete h2::before {background: url(illustrations/kiko.svg) center/contain no-repeat}
 html[data-version=v3] .panneau .theme-panneau>.panneau-entete h2::before {background: url(barre.svg) center/contain no-repeat}
-html[data-version=v3] .panneau .noel-panneau>.panneau-entete h2::before {background: url(../img/ile-noel-etoile.webp) center/contain no-repeat}
+html[data-version=v3] .panneau .noel-panneau>.panneau-entete h2::before {background: url(illustrations/ile-noel-etoile.svg) center/contain no-repeat}
 html[data-version=v3] .panneau>.carte.noel-voyage-panneau>.panneau-entete {
   justify-content: flex-end;
   width: fit-content;
@@ -253,7 +253,7 @@ html[data-version=v3] :is(.vignette .mystere,.noel-voyage-mystere) {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  aspect-ratio: 140/118;
+  aspect-ratio: 1;
   font-size: clamp(2.75rem,4.3vw,4.4rem);
   line-height: 1;
   font-weight: 800;
@@ -265,9 +265,6 @@ html[data-version=v3] :is(.vignette .mystere,.noel-voyage-mystere) {
 html[data-version=v3] .noel-voyage-mystere {width: 100%; aspect-ratio: auto}
 html[data-version=v3] :is(.mystere,.noel-voyage-mystere)>svg {position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1}
 html[data-version=v3] .vignette:nth-child(2n) .mystere>svg {transform: scaleX(-1)}
-html[data-version=v3] .vignette:nth-child(4n) .mystere>svg {filter: hue-rotate(19deg)}
-html[data-version=v3] .vignette:nth-child(4n+1) .mystere>svg {filter: hue-rotate(-14deg)}
-html[data-version=v3] .album .vignette.ok img {aspect-ratio: 140/118}
 html[data-version=v3] .vignette figcaption {padding: 9px; gap: 3px; text-align: center; color: var(--av-encre)}
 html[data-version=v3] .vignette figcaption b {font-weight: 800; font-size: 1rem}
 html[data-version=v3] .vignette figcaption span {color: #516e80; font-size: .91rem}
@@ -287,9 +284,11 @@ html[data-version=v3] .decouverte-entete>div>span {
   letter-spacing: .075em;
 }
 html[data-version=v3] .postale-carte .timbre-cadre {transform: rotate(-3deg); filter: drop-shadow(0 7px 7px #50351740)}
+html[data-version=v3] .postale-carte .timbre-cadre .tampon {width: 36%; left: -6%; bottom: -6%}
+html[data-version=v3] .postale-carte .timbre-cadre.cachet-droite :is(.tampon,.av-oblitere) {left: auto; right: -3%}
 html[data-version=v3] .postale-carte .av-oblitere {
   position: absolute;
-  width: 51%;
+  width: 39%;
   bottom: 1%;
   left: -3%;
   transform: rotate(-14deg);
@@ -400,7 +399,7 @@ html[data-version=v3] .ile-entete .ile-embleme {
   filter: drop-shadow(0 4px 3px #04224a55);
 }
 html[data-version=v3] .ile-noel .ile-entete {background: var(--av-polaire)}
-html[data-version=v3] .ile-noel .ile-embleme {background: url(../img/ile-noel-etoile.webp) center/contain no-repeat}
+html[data-version=v3] .ile-noel .ile-embleme {background: url(illustrations/ile-noel-etoile.svg) center/contain no-repeat}
 html[data-version=v3] .ile-intro:not(.ile-noel) .ile-intro-paysage>img {object-position: center 44%}
 html[data-version=v3] .ile-tresor:not(.ile-noel) .ile-carte-image {object-fit: fill}
 html[data-version=v3] .ile-tresor:not(.ile-noel) .ile-entete {

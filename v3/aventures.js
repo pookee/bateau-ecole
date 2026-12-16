@@ -450,7 +450,12 @@
     if (noeud.matches(".noel-voyage-ecran,.noel-rituel")) atlasPolaire(noeud);
     if (noeud.matches(".postale-carte")) {
       const timbre = noeud.querySelector(".timbre-cadre");
-      if (timbre && !timbre.querySelector(".tampon,.av-oblitere")) timbre.insertAdjacentHTML("beforeend",traitPostal);
+      if (timbre) {
+        // Les sujets alternent de bord d’une carte à l’autre. Oblitérer côté mer.
+        const numero = /escale(\d+)\.svg/.exec(timbre.querySelector(".photo")?.src || "");
+        timbre.classList.toggle("cachet-droite", !!numero && Number(numero[1]) % 2 === 1);
+        if (!timbre.querySelector(".tampon,.av-oblitere")) timbre.insertAdjacentHTML("beforeend",traitPostal);
+      }
     }
     if (noeud.matches(".arrivee-geo")) {
       for (const svg of noeud.querySelectorAll("svg.monde")) illustrerCarte(svg);

@@ -122,7 +122,7 @@
     }
     if (kiko) {
       kiko.className=""
-      kiko.innerHTML='<img src="v3/illustrations/kiko.svg" alt="">Voir Kiko'
+      kiko.innerHTML=`<img data-theme-image="perroquet-salut" src="${Themes.image("perroquet-salut")}" alt="">Voir Kiko`
       q(".jumelles").append(kiko)
     }
     if (bateau) {
@@ -189,7 +189,7 @@
   }
   new MutationObserver(pont).observe(page,{childList:true})
   new MutationObserver(connexion).observe(document.getElementById("b-tel"),{attributes:true,attributeFilter:["class"]})
-  new ResizeObserver(adapte).observe(page)
+  window.addEventListener("resize",adapte)
   document.fonts.ready.then(adapte)
   pont()
 })()

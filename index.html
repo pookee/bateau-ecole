@@ -8377,11 +8377,11 @@ const Ports = (() => {
     if(!vues.has(cle)){
       // Une même côte accompagne l'arrivée puis le départ suivant. Le cadrage
       // provisoire réserve sa place sans afficher l'île de sable en attendant.
-      const v={noel:true,repere:escale.nom,zone:[0,0,3,2],image:null};
+      const v={noel:true,repere:escale.nom,zone:window.VersionJeu?.active?[0,0,1200,570]:[0,0,3,2],image:null};
       const chemin=window.NoelImages?.src(escale.image);
       if(chemin){
         const im=new Image();im.decoding="async";
-        im.onload=()=>{v.zone=[0,0,im.naturalWidth,im.naturalHeight];};
+        im.onload=()=>{v.zone=[0,0,im.naturalWidth,im.naturalHeight*(window.VersionJeu?.active?285/400:1)];};
         im.onerror=()=>window.NoelImages?.indisponible(escale.image);
         v.image=im;im.src=chemin;
       }
@@ -8394,6 +8394,15 @@ const Ports = (() => {
     if(vues.has(ville)) return vues.get(ville);
     const p=PORTS[ville];
     if(!p) return null;
+    if(window.VersionJeu?.active){
+      const k=ESCALES.findIndex(e=>e.v===ville);
+      const image=new Image();
+      image.decoding="async";
+      image.src=dessinJeu("port-"+String(k).padStart(2,"0"));
+      const port={...p,image,zone:[0,0,600,360]};
+      vues.set(ville,port);
+      return port;
+    }
     if(!images.has(p.atlas)){
       const im=new Image(); im.decoding="async"; im.src=`img/ports-${p.atlas}.webp`;
       images.set(p.atlas,im);
@@ -8425,6 +8434,9 @@ const Matelots = (() => {
   const eleve = n => (window.Classe ? Classe.get()?.eleves : typeof S!=="undefined" ? S.eleves : [])?.find(e=>e.n===+n) || {n};
   function portrait(e){
     if(typeof e!=="object")e=eleve(e);
+    if(window.VersionJeu?.active){
+      return `<svg class="matelot" viewBox="0 0 180 260" aria-hidden="true" focusable="false"><image href="v3/illustrations/${identifiant(e)}.svg" width="180" height="260"/></svg>`;
+    }
     const zone=ZONES[+identifiant(e).slice(-2)-1];
     const [x,y,w,h]=zone;
     // Le SVG intérieur coupe aussi les voisins dans les marges de letterboxing.
@@ -8893,7 +8905,8 @@ window.NoelImages = (() => {
   function src(nom){
     const n=normalise(nom);if(!n||echecs.has(n))return null;
     const chemin="img/"+n+".webp";
-    return disponibles.has(chemin)||disponibles.has(n+".webp")||disponibles.has(n)?chemin:null;
+    if(!disponibles.has(chemin)&&!disponibles.has(n+".webp")&&!disponibles.has(n))return null;
+    return window.VersionJeu?.active?dessinJeu(n):chemin;
   }
   function neutre(alt,classes){
     return `<span class="noel-image-manquante ${echappe(classes)}" ${alt?`role="img" aria-label="${echappe(alt)}"`:'aria-hidden="true"'}><span aria-hidden="true"></span></span>`;
@@ -8919,6 +8932,10 @@ window.NoelImages = (() => {
   return {src,html,indisponible};
 })();
 
+/* Dessins des écrans communs. Les deux versions gardent leurs propres sources. */
+function dessinJeu(nom, format="webp"){
+  return window.VersionJeu?.active ? "v3/illustrations/"+nom+".svg" : "img/"+nom+"."+format;
+}
 /* ---------- habillage saisonnier, indépendant du voyage et des élèves ---------- */
 window.Themes = (() => {
   const CLE = "bateau-ecole-theme", DOC = "jeu/theme";
@@ -8967,8 +8984,12 @@ window.Themes = (() => {
   function image(nom,id){
     const affiche=id===undefined;
     if(window.VersionJeu?.active){
-      if(nom==="perroquet-salut") return "v3/illustrations/kiko.svg";
-      if(nom==="perroquet-tempete" || nom==="perroquet-bravo") return "v3/illustrations/"+nom.replace("perroquet","kiko")+".svg";
+      if(/^perroquet-(salut|bravo|tempete)$/.test(nom)){
+        const tenue=affiche&&(window.Noel?.actif?.()||window.IleTresor?.enNoel())?"noel":id||etat.id;
+        const suffixe=tenue==="noel"||tenue==="halloween"?"-"+tenue:"";
+        return dessinJeu("kiko"+suffixe+(nom==="perroquet-salut"?"":nom.replace("perroquet","")));
+      }
+      if(nom==="pancarte")return dessinJeu(nom);
       if(affiche && nom==="bateau") return "v3/illustrations/navire.webp";
       if(affiche && nom==="bateau-dessus") return "v3/illustrations/dessus.webp";
       if(affiche && nom==="ciel") return "v3/illustrations/large.webp";
@@ -9916,8 +9937,12 @@ async function useCap(name){
 }
 const IMG = {};
 ["ciel-orage","soleil","nuage1","nuage2","nuage3","bateau-calme","orage1","orage2","vague-claire","vague-foncee",
- "port","ile","rocher1","rocher2","rocher3","bouteille"].forEach(n=>{ const i=new Image(); i.decoding="async"; const objet=window.VersionJeu?.active && (n==="bouteille" || n.startsWith("rocher"));
-   i.src=objet?`v3/illustrations/${n.replace(/[123]$/,"")}.svg`:`img/${n}.webp`; IMG[n]=i; });
+ "port","ile","rocher1","rocher2","rocher3","bouteille"].forEach(n=>{
+   const i=new Image(), v3=window.VersionJeu?.active;
+   i.decoding="async";
+   i.src=v3 && n==="bateau-calme"?"v3/illustrations/navire.webp":dessinJeu(v3?n.replace(/^rocher[123]$/,"rocher"):n);
+   IMG[n]=i;
+ });
 function imagesTheme(){
   ["ciel","bateau","bateau-dessus"].forEach(n=>{ const i=new Image(); i.decoding="async"; i.onerror=()=>{if(i.getAttribute("src")===window.NoelImages?.src(n))NoelImages.indisponible(n);}; i.src=Themes.image(n); IMG[n]=i; });
 }
@@ -9940,7 +9965,20 @@ const Mer = (() => {
   let derniereNeige=0;
   function taille(){ const r=cv.getBoundingClientRect(); if(!r.width||!r.height)return; if(W!==r.width||H!==r.height)st.combatPlace=false; dpr=Math.min(2,window.devicePixelRatio||1); W=r.width; H=r.height; cv.width=Math.max(1,W*dpr); cv.height=Math.max(1,H*dpr); g.setTransform(dpr,0,0,dpr,0,0); }
   window.addEventListener("resize", taille);
-  if(typeof ResizeObserver!=="undefined")new ResizeObserver(()=>{taille();if(typeof ajusteMer==="function")ajusteMer();}).observe(cv);
+  // Dans WebKit, changer la taille du canevas pendant la mesure du pont
+  // réactive l'observateur. Appliquer la nouvelle taille au prochain dessin.
+  const recadre=()=>{taille();if(typeof ajusteMer==="function")ajusteMer();};
+  if(typeof ResizeObserver!=="undefined"){
+    if(window.VersionJeu?.active){
+      // L'écran du tableau est masqué pendant le choix du rôle. Sous WebKit,
+      // attendre sa première mise en page avant de mesurer le canevas.
+      const tailleVisible=new ResizeObserver(()=>requestAnimationFrame(recadre));
+      new IntersectionObserver(([vue])=>{
+        if(vue.isIntersecting)tailleVisible.observe(cv);
+        else tailleVisible.disconnect();
+      }).observe(cv);
+    }else new ResizeObserver(recadre).observe(cv);
+  }
   const mix=(a,b,k)=>a+(b-a)*k;
   function couvre(im,a,droite){ if(!pret(im)||a<=0.01) return; const k=Math.max(W/im.naturalWidth,H/im.naturalHeight); const w=im.naturalWidth*k,h=im.naturalHeight*k; g.globalAlpha=a; g.drawImage(im,droite?W-w:(W-w)/2,0,w,h); g.globalAlpha=1; }
   // Éclairage par thème, mis en cache par image ET par couleur.
@@ -10544,10 +10582,10 @@ function cartePostale(k, arrivee){
   const e = ESCALES[k], generation=GEN;
   const geo = GEOGRAPHIE[e.v];
   const fin = k===ESCALES.length-1;
-  const im = `img/escale${String(k===ESCALES.length-1?0:k).padStart(2,"0")}.webp`;
+  const im = imgEscale(k);
   layer.innerHTML = `<div class="carte postale-carte" style="max-width:1000px">
     <div class="postale">
-      <div class="timbre-cadre"><img class="cadre" src="img/timbre.webp" alt=""><img class="photo" src="${im}" alt="${esc(e.v)}">${arrivee?`<img class="tampon" src="img/tampon.webp" alt="">`:""}</div>
+      <div class="timbre-cadre"><img class="cadre" src="${dessinJeu("timbre")}" alt=""><img class="photo" src="${im}" alt="${esc(e.v)}">${arrivee?`<img class="tampon" src="${dessinJeu("tampon")}" alt="">`:""}</div>
       <div>
         <h2><small>${arrivee?(fin?"Retour au port !":"Terre en vue !"):"Souvenir d'escale"}</small>${esc(e.v)}, ${esc(e.p)}</h2>
         <dl>
@@ -10597,7 +10635,7 @@ async function pilote(k){
   const bonus = await MiniJeu[jeu]();
   const g = avanceBateau(Math.round(bonus*S.reglages.vitesse),`${S.seance?.id}:pilote:${k}`);
   sauve(); majBarre(); majMer(); Mer.rafale(.8); Son.vent();
-  layer.innerHTML = `<div class="carte avec-perro" style="max-width:760px"><img class="perro coin" src="${g>0?"img/tresor.webp":Themes.image("perroquet-tempete")}" alt=""><div><div class="msg-big">${g>0?`Bravo ! +${g} milles`:"Pas de bonus cette fois…"}</div>
+  layer.innerHTML = `<div class="carte avec-perro" style="max-width:760px">${g>0?`<img class="perro coin" src="${dessinJeu(window.VersionJeu?.active?"coffre-ouvert":"tresor")}" alt="">`:perro("tempete","coin")}<div><div class="msg-big">${g>0?`Bravo ! +${g} milles`:"Pas de bonus cette fois…"}</div>
     <p class="sous">${jeu==="rochers"?"Le bateau a passé les rochers.":"Les messages des bouteilles donnent un peu de vent."}</p>
     <div class="centre"><button class="btn prim big" data-go="ok">Continuer</button></div></div></div>`;
   await attendre();
@@ -11470,12 +11508,12 @@ function etoiles(g){ return `<span class="etoiles" aria-label="${g+1} étoile${g
 
 /* ---------- carnet de voyage : passeport + album ---------- */
 const dateCourte = d => { try { return new Date(d).toLocaleDateString("fr-FR",{day:"numeric",month:"short"}); } catch(e){ return ""; } };
-const imgEscale = k => `img/escale${String(k===ESCALES.length-1?0:k).padStart(2,"0")}.webp`;
+const imgEscale = k => dessinJeu("escale"+String(k===ESCALES.length-1?0:k).padStart(2,"0"));
 function htmlPasseport(aTamponner){
   S.tampons = S.tampons||{};
   return `<div class="passeport">${ESCALES.slice(1).map((e,i)=>{ const k=i+1; const fait=S.tampons[k]; const atteint=S.escalesVues.includes(k);
     const cl = fait?"fait":(k===aTamponner?"a-tamponner":(atteint?"atteint":""));
-    return `<div class="case ${cl}" data-case="${k}"><span class="n num">${k}</span><span class="v">${esc(e.v)}</span>${fait?`<img class="tp" src="img/tampon.webp" alt="" style="transform:rotate(${(k*37%40)-20}deg)"><span class="d">${dateCourte(fait)}</span>`:(k===aTamponner?`<span class="d">Touche pour tamponner</span>`:"")}</div>`; }).join("")}</div>`;
+    return `<div class="case ${cl}" data-case="${k}"><span class="n num">${k}</span><span class="v">${esc(e.v)}</span>${fait?`<img class="tp" src="${dessinJeu("tampon")}" alt="" style="transform:rotate(${(k*37%40)-20}deg)"><span class="d">${dateCourte(fait)}</span>`:(k===aTamponner?`<span class="d">Touche pour tamponner</span>`:"")}</div>`; }).join("")}</div>`;
 }
 function htmlAlbum(){
   return `<div class="album">${ESCALES.slice(1,-1).map((e,i)=>{ const k=i+1; const ok=S.escalesVues.includes(k);
@@ -11511,7 +11549,7 @@ async function tamponner(k){
   if(!S.tampons[k]) await new Promise(res=>{ const h=ev=>{ const c=ev.target.closest(".case.a-tamponner"); if(!c) return; layer.removeEventListener("click",h); enAttente.delete(stop); res(); }; const stop=()=>layer.removeEventListener("click",h); layer.addEventListener("click",h); enAttente.add(stop); });
   S.tampons[k] ||= new Date().toISOString(); S.carteAEcrire = k; sauve();
   Son.tampon(); const c=layer.querySelector(`[data-case="${k}"]`);
-  if (c){ c.classList.remove("a-tamponner"); c.classList.add("fait","vient"); c.innerHTML = `<span class="n num">${k}</span><span class="v">${esc(e.v)}</span><img class="tp" src="img/tampon.webp" alt="" style="transform:rotate(-12deg)"><span class="d">${dateCourte(S.tampons[k])}</span>`; }
+  if (c){ c.classList.remove("a-tamponner"); c.classList.add("fait","vient"); c.innerHTML = `<span class="n num">${k}</span><span class="v">${esc(e.v)}</span><img class="tp" src="${dessinJeu("tampon")}" alt="" style="transform:rotate(-12deg)"><span class="d">${dateCourte(S.tampons[k])}</span>`; }
   await sleep(900);
   if(generation!==GEN) return;
   const final = k===ESCALES.length-1;
@@ -11555,7 +11593,7 @@ async function ecrireCarte(k){
     const mots=e.v==="Lisbonne"?["sept collines","un ascenseur","un belvédère","le Tage","le pont Vasco-de-Gama","l’océan Atlantique","monter","traverser","admirer","une vue","immense","surprenant"]:["un paysage","une rue","un monument","un détail","observer","admirer","découvrir","imaginer","surprenant","coloré","calme","animé"];
     layer.innerHTML = `<div class="carte postale-carte ecriture-carte" style="max-width:1100px">
       <div class="postale">
-        <div class="timbre-cadre"><img class="cadre" src="img/timbre.webp" alt=""><img class="photo" src="${imgEscale(k)}" alt="${esc(e.v)}"></div>
+        <div class="timbre-cadre"><img class="cadre" src="${dessinJeu("timbre")}" alt=""><img class="photo" src="${imgEscale(k)}" alt="${esc(e.v)}"></div>
         <div>
           <h2><small>Le travail d’écriture du vendredi</small>Une carte postale ${esc(deLieu(e.v))}</h2>
           <ol class="consigne">
@@ -11631,7 +11669,7 @@ async function coffre(num, moy){
   ritExtra.push(`Coffre n°${num} : ${ouvert?`ouvert (+${g} milles)`:"resté fermé"} · ${Math.round(moy*100)} %`);
   if (ouvert){ sauve(); majBarre(); majMer(); Son.fanfare(); } else Son.tonnerre();
   checkpointRituel();
-  layer.innerHTML = `<div class="carte avec-perro" style="max-width:820px"><img class="perro coin" src="${ouvert?"img/tresor.webp":Themes.image("perroquet-tempete")}" alt=""><div>
+  layer.innerHTML = `<div class="carte avec-perro" style="max-width:820px">${ouvert?`<img class="perro coin" src="${dessinJeu(window.VersionJeu?.active?"coffre-ouvert":"tresor")}" alt="">`:perro("tempete","coin")}<div>
     <div class="sous" style="text-transform:uppercase;letter-spacing:.06em;font-weight:800;color:var(--corail)">Coffre n°${num} sur ${Math.min(3,S.seance?.qs.length||12)}</div>
     <div class="msg-big">${ouvert?`Coffre ouvert ! +${g} milles`:"La serrure résiste…"}</div>
     <p class="sous">${Math.round(moy*100)} % de bonnes réponses. ${ouvert?"Des pièces d'or pour l'équipage !":"Il fallait 60 % pour l'ouvrir. On se rattrape au prochain !"}</p>
@@ -12742,7 +12780,7 @@ window.NoelVoyageUI = (() => {
   function visibles(){return modele()&&(modele().actif()||Object.keys(etat().escales||{}).length);}
   function htmlPasseport(){
     if(!visibles())return "";
-    return `<section class="noel-ui noel-voyage-souvenirs noel-voyage-passeport"><h3>Les escales de Noël</h3><div class="noel-voyage-tampons">${escales().map(e=>{const le=acquis(e).tamponLe||acquis(e).termineeLe;return `<article class="noel-voyage-tampon ${le?"acquis":""}" data-noel-tampon="${ech(e.id)}"><strong>${ech(e.nom)}</strong><span>${ech(lieu(e))}</span>${le?`<img src="img/tampon.webp" alt="Escale tamponnée"><time datetime="${ech(String(le).slice(0,10))}">${ech(dateTexte(le))}</time>`:`<small>${ech(dateTexte(e.date))}</small>`}</article>`;}).join("")}</div></section>`;
+    return `<section class="noel-ui noel-voyage-souvenirs noel-voyage-passeport"><h3>Les escales de Noël</h3><div class="noel-voyage-tampons">${escales().map(e=>{const le=acquis(e).tamponLe||acquis(e).termineeLe;return `<article class="noel-voyage-tampon ${le?"acquis":""}" data-noel-tampon="${ech(e.id)}"><strong>${ech(e.nom)}</strong><span>${ech(lieu(e))}</span>${le?`<img src="${dessinJeu("tampon")}" alt="Escale tamponnée"><time datetime="${ech(String(le).slice(0,10))}">${ech(dateTexte(le))}</time>`:`<small>${ech(dateTexte(e.date))}</small>`}</article>`;}).join("")}</div></section>`;
   }
   function htmlAnimaux(){
     if(!visibles())return "";
@@ -12825,6 +12863,7 @@ window.NoelVoyageUI = (() => {
     });
   }
   function imageEscale(e){
+    if(window.VersionJeu?.active && window.NoelImages?.src(e.image))return dessinJeu("carte-"+e.image);
     const tradition=donnees().portes.find(p=>p.date===e.date);
     return window.NoelImages?.src(e.image)||window.NoelImages?.src(tradition?.image||"");
   }
@@ -12867,7 +12906,7 @@ window.NoelVoyageUI = (() => {
   }
   async function retour(cible=layer){
     if(!modele()?.retourDu())return true;
-    const generation=gen(),action=await attend(cible,`<section class="noel-voyage-retour"><img src="img/theme-noel-perroquet-salut.png" alt="Kiko"><h2>De retour à Buenos Aires</h2><p>${ech(donnees().retour.texte)}</p><footer class="noel-actions">${bouton("retour","Reprendre le voyage",true)}${bouton("annuler","Retour à l’accueil")}</footer></section>`);
+    const generation=gen(),action=await attend(cible,`<section class="noel-voyage-retour"><img src="${Themes.image("perroquet-salut","noel")}" alt="Kiko"><h2>De retour à Buenos Aires</h2><p>${ech(donnees().retour.texte)}</p><footer class="noel-actions">${bouton("retour","Reprendre le voyage",true)}${bouton("annuler","Retour à l’accueil")}</footer></section>`);
     if(action!=="retour"||gen()!==generation)return false;
     if(modele().confirmeRetour()===false)return false;
     if(typeof Kraken!=="undefined"&&Kraken.retourNoel(S))sauve();
@@ -12902,7 +12941,7 @@ window.NoelOuverture = (() => {
       <div class="noel-ouverture-scene" aria-hidden="true">
         <span class="noel-ouverture-halo"></span>
         <div class="noel-ouverture-decor">
-          <img class="noel-ouverture-interieur" src="img/noel-porte-ouverte.webp" alt="" decoding="async">
+          <img class="noel-ouverture-interieur" src="${dessinJeu("noel-porte-ouverte")}" alt="" decoding="async">
           <span class="noel-ouverture-lumiere"></span>
           <div class="noel-ouverture-parchemin">
             <div class="noel-ouverture-papier">
@@ -12912,8 +12951,8 @@ window.NoelOuverture = (() => {
             <span class="noel-ouverture-rouleau noel-ouverture-rouleau-haut"></span>
             <span class="noel-ouverture-rouleau noel-ouverture-rouleau-bas"><span class="noel-ouverture-sceau"></span></span>
           </div>
-          <img class="noel-ouverture-cadre" src="img/noel-porte-fermee.webp" alt="" decoding="async">
-          <div class="noel-ouverture-battant"><img src="img/noel-porte-fermee.webp" alt="" decoding="async"><b>${ech(porte.numero)}</b></div>
+          <img class="noel-ouverture-cadre" src="${dessinJeu("noel-porte-fermee")}" alt="" decoding="async">
+          <div class="noel-ouverture-battant"><img src="${dessinJeu("noel-porte-fermee")}" alt="" decoding="async"><b>${ech(porte.numero)}</b></div>
         </div>
         <div class="noel-ouverture-etoiles">${Array.from({length:6}, () => '<span class="noel-ouverture-etoile"></span>').join("")}</div>
       </div>
@@ -12946,7 +12985,7 @@ window.NoelUI = (() => {
   const duJour = () => portes().find(p => p.date === Noel.date());
   const restantes = () => portes().filter(p => p.date <= Noel.date() && !etat().portes[p.id]?.indiceLe);
   const image = (id, alt, cls="") => {
-    if(id==="noel-bouteille"&&!window.NoelImages?.src(id))return `<img class="${ech(cls)}" src="img/bouteille.webp" alt="${ech(alt)}">`;
+    if(id==="noel-bouteille"&&!window.NoelImages?.src(id))return `<img class="${ech(cls)}" src="${dessinJeu("bouteille")}" alt="${ech(alt)}">`;
     return window.NoelImages?.html(id,alt,cls) || `<span class="noel-image-manquante ${ech(cls)}" role="img" aria-label="${ech(alt)}"></span>`;
   };
   const dessinPorte = ouverte => window.NoelImages?.src(ouverte?"noel-porte-ouverte":"noel-porte-fermee") ? image(ouverte?"noel-porte-ouverte":"noel-porte-fermee","") : '<span class="noel-porte-dessin"><span class="noel-porte-panneau"></span><span class="noel-porte-poignee"></span></span>';
@@ -12968,7 +13007,7 @@ window.NoelUI = (() => {
     const lecteurs = rituel&&prochaine ? prochaine : jour || prochaine || portes().find(p=>p.date>=date) || portes().at(-1);
     const fond = window.NoelImages?.src("noel-fond-calendrier");
     return `<section class="noel-calendrier"${fond?` style="--noel-calendrier-image:url('${ech(fond)}')"`:""}>
-      <header class="noel-entete noel-calendrier-entete"><div><h2>Le calendrier de Noël</h2><span class="noel-progression">${portes().filter(p=>e.portes[p.id]?.indiceLe).length} / ${portes().length} indices</span></div><img class="noel-calendrier-kiko" data-theme-preview src="img/theme-noel-perroquet-salut.png" alt="Kiko nous accompagne pour Noël"></header>
+      <header class="noel-entete noel-calendrier-entete"><div><h2>Le calendrier de Noël</h2><span class="noel-progression">${portes().filter(p=>e.portes[p.id]?.indiceLe).length} / ${portes().length} indices</span></div><img class="noel-calendrier-kiko" data-theme-preview src="${Themes.image("perroquet-salut","noel")}" alt="Kiko nous accompagne pour Noël"></header>
       ${date<donnees().prologue.date&&!rituel?`<div class="noel-avant-depart"><p>Rendez-vous le 30 novembre</p>${bouton("essais","Essayer Noël",{classe:"prim"})}</div>`:""}
       ${binomeHTML(lecteurs, lecteurs.date===date ? "Les lecteurs du jour" : `Les lecteurs du ${dateTexte(lecteurs.date,true)}`)}
       ${rituel&&!prochaine ? `<div class="noel-actions noel-suite-rituel">${bouton("commencer",ile?"Partir pour l’île au trésor":"Commencer le rituel",{classe:"prim"})}</div>` : ""}
@@ -13023,7 +13062,7 @@ window.NoelUI = (() => {
       <header>
         <h2>Le coffre du Père Noël</h2>
         <p>Comparez vos 11 indices pour trouver le code à 4 chiffres.</p>
-        <img src="img/ile-noel-coffre-ferme.webp" alt="Coffre fermé">
+        <img src="${dessinJeu("ile-noel-coffre-ferme")}" alt="Coffre fermé">
       </header>
       <div class="noel-serrure">
         <div class="noel-combinaison" role="status" aria-label="Code proposé" aria-atomic="true">
@@ -13083,7 +13122,7 @@ window.NoelUI = (() => {
     const lecteurs=duo?.length===2 && duo.every(Boolean)?duo.join(" et "):"deux matelots";
     const {reponse,consigne}=donnees().cachette;
     return `<section class="noel-coffre-ouvert">
-      <img src="img/ile-noel-coffre-ouvert.webp" alt="Dans le coffre ouvert, un parchemin noué d’un ruban rouge">
+      <img src="${dessinJeu("ile-noel-coffre-ouvert")}" alt="Dans le coffre ouvert, un parchemin noué d’un ruban rouge">
       <div class="noel-cachette">
         <h2>Bravo, le coffre est ouvert !</h2>
         <p><strong>${ech(reponse)}</strong></p>
@@ -13226,7 +13265,7 @@ window.NoelUI = (() => {
   ];
   function menuEssaisHTML() {
     const nbBinomes=Object.values(etat().binomes||{}).filter(p=>p.length===2).length;
-    return `<section class="noel-menu-essais" data-noel-essais><div class="noel-essais-titre"><img data-theme-preview src="img/theme-noel-perroquet-salut.png" alt="Kiko en tenue de Noël"><div><h2>Essayer Noël</h2>${nbBinomes===11?'<p class="noel-binomes-prets">22 élèves · 11 binômes</p>':""}</div></div><div class="noel-scenarios">${scenarios.map(s=>`<button class="noel-scenario" data-go="noel-essai-${s.id}" data-noel-action="essai" data-noel-id="${s.id}"><span class="noel-scenario-icone" aria-hidden="true">${s.icone}</span><span class="noel-scenario-texte"><strong>${s.titre}</strong><small>${s.detail}</small></span><span class="noel-scenario-fleche" aria-hidden="true">→</span></button>`).join("")}</div><details class="noel-essai-avance"><summary>Essayer une autre date</summary><label for="noel-date-essai">Date de l’essai</label><input id="noel-date-essai" type="date" value="${ech(Noel.date())}">${bouton("essai-date","Voir le calendrier à cette date",{classe:"mer"})}</details></section>`;
+    return `<section class="noel-menu-essais" data-noel-essais><div class="noel-essais-titre"><img data-theme-preview src="${Themes.image("perroquet-salut","noel")}" alt="Kiko en tenue de Noël"><div><h2>Essayer Noël</h2>${nbBinomes===11?'<p class="noel-binomes-prets">22 élèves · 11 binômes</p>':""}</div></div><div class="noel-scenarios">${scenarios.map(s=>`<button class="noel-scenario" data-go="noel-essai-${s.id}" data-noel-action="essai" data-noel-id="${s.id}"><span class="noel-scenario-icone" aria-hidden="true">${s.icone}</span><span class="noel-scenario-texte"><strong>${s.titre}</strong><small>${s.detail}</small></span><span class="noel-scenario-fleche" aria-hidden="true">→</span></button>`).join("")}</div><details class="noel-essai-avance"><summary>Essayer une autre date</summary><label for="noel-date-essai">Date de l’essai</label><input id="noel-date-essai" type="date" value="${ech(Noel.date())}">${bouton("essai-date","Voir le calendrier à cette date",{classe:"mer"})}</details></section>`;
   }
   function barreEssaisHTML(menu=false) {
     return `<div class="noel-essai-barre"><span><b>ESSAI</b> Classe inchangée</span>${menu?"":bouton("menu-essais","Revenir aux essais")}</div>`;
@@ -14507,7 +14546,7 @@ window.CoffreUI = (() => {
   // Une seule source de vérité pour la collection, le coffre et les accessoires portés.
   const objets = window.Coffre.CATALOGUE;
   const cible=o=>o?.cible==="kiko"?"kiko":"bateau";
-  const imageObjet=o=>o?.image||`img/recompense-${o.id}.png`;
+  const imageObjet=o=>window.VersionJeu?.active?dessinJeu("recompense-"+o.id):o?.image||`img/recompense-${o.id}.png`;
   const destination=o=>cible(o)==="kiko"?"Kiko":"notre bateau";
   const connu=id=>objets.find(o=>o.id===id);
   const html=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -14528,7 +14567,7 @@ window.CoffreUI = (() => {
     const o=connu(id);return cible(o)==="kiko"?`<div class="coffre-kiko-recompense">${porteKiko(id)}<div class="coffre-broche-detail">${miniature(id)}<span>Sa nouvelle broche</span></div></div>`:miniature(id);
   }
   function coffre(ouvert=false){
-    return `<span class="coffre-dessin${ouvert?" coffre-dessin-ouvert":""}" aria-hidden="true"><img class="coffre-image-fermee" src="img/coffre-ferme.png" alt="" width="1254" height="1254" decoding="async"><img class="coffre-image-ouverte" src="img/coffre-ouvert.png" alt="" width="1254" height="1254" decoding="async"></span>`;
+    return `<span class="coffre-dessin${ouvert?" coffre-dessin-ouvert":""}" aria-hidden="true"><img class="coffre-image-fermee" src="${dessinJeu("coffre-ferme","png")}" alt="" width="1254" height="1254" decoding="async"><img class="coffre-image-ouverte" src="${dessinJeu("coffre-ouvert","png")}" alt="" width="1254" height="1254" decoding="async"></span>`;
   }
   function progression(r){
     const fini=r.debloques.length===objets.length, pret=r.nouveaux.length>0;
@@ -14649,7 +14688,7 @@ window.CoffreUI = (() => {
     if(!mutation)rafraichitDialogue();
   }
   window.addEventListener("coffrechange",()=>{if(!mutation)actualise();});
-  /* Chaque dessin affiché dans le coffre est la même image PNG portée dans le jeu. */
+  /* Chaque dessin affiché dans le coffre est la même illustration portée dans le jeu. */
   let equipesCache=null,coffreCache=null;
   function equipes(){
     const etat=typeof S!=="undefined"?S.coffre:null;
@@ -14661,7 +14700,13 @@ window.CoffreUI = (() => {
   function chargeImage(src){
     if(images.has(src))return images.get(src);
     const im=new Image(),entree={image:im,zone:null,pret:null};im.decoding="async";
-    entree.pret=new Promise(resolve=>{im.onload=()=>{entree.zone=zoneOpaque(im);resolve(entree);};im.onerror=()=>resolve(null);});
+    entree.pret=new Promise(resolve=>{
+      im.onload=()=>{
+        entree.zone=src.startsWith("v3/illustrations/pont-")?[0,0,im.naturalWidth,im.naturalHeight]:zoneOpaque(im);
+        resolve(entree);
+      };
+      im.onerror=()=>resolve(null);
+    });
     images.set(src,entree);im.src=src;return entree;
   }
   function zoneOpaque(im){
@@ -14682,11 +14727,18 @@ window.CoffreUI = (() => {
   }
   // Le support doré n’est pas à la même place dans chaque dessin détouré.
   const supports={dauphin:[.35,.68],"proue-hippocampe":[.14,.84],"proue-dragon":[.48,.86],"proue-phoque":[.44,.85]};
+  // En mode 2D, chaque pièce V3 est déjà projetée dans le même cadrage
+  // que la coque. Conserver les marges garde la position de ses attaches.
+  const vueBateau=o=>window.VersionJeu?.active?"v3/illustrations/pont-"+o.id+".webp":imageObjet(o);
   function dessineBateau(g,{w,h}){
-    const places=Navires.accessoires();
+    const places=window.VersionJeu?.active?null:Navires.accessoires();
     for(const id of equipes()){
       const o=connu(id);if(!o||cible(o)!=="bateau")continue;
-      const {image,zone}=chargeImage(imageObjet(o));if(!zone)continue;
+      const {image,zone}=chargeImage(vueBateau(o));if(!zone)continue;
+      if(!places){
+        g.drawImage(image,-w/2,-h,w,h);
+        continue;
+      }
       const slot=categorie(o),p=places[slot];if(!p)continue;
       g.save();g.translate(-w/2,-h);
       if(slot==="voile"){
@@ -14742,7 +14794,7 @@ window.CoffreUI = (() => {
     if(cv.dataset.rendu===cle)return;
     cv.dataset.rendu=cle;
     d.querySelector("ul").innerHTML=accessoires.map(o=>`<li>${miniature(o.id)}${html(o.nom)}</li>`).join("");
-    const [base]=await Promise.all([chargeImage(src).pret,...accessoires.map(o=>chargeImage(imageObjet(o)).pret)]);
+    const [base]=await Promise.all([chargeImage(src).pret,...accessoires.map(o=>chargeImage(vueBateau(o)).pret)]);
     if(!base||!d.open||cv.dataset.rendu!==cle)return;
     const im=base.image,w=im.naturalWidth,h=im.naturalHeight;
     cv.width=Math.ceil(w*1.08);cv.height=h; // la figure de proue dépasse la coque
@@ -14776,7 +14828,7 @@ window.CoffreUI = (() => {
       if(!base||!broche)return source;
       const c=document.createElement("canvas"),im=base.image;c.width=im.naturalWidth;c.height=im.naturalHeight;
       const g=c.getContext("2d");g.drawImage(im,0,0);
-      const p=(posesKiko[theme]||posesKiko.base)[pose]||posesKiko.base.salut,taille=c.height*p.taille;
+      const p=window.VersionJeu?.active?{x:166/300,y:218/320,taille:44/320}:(posesKiko[theme]||posesKiko.base)[pose]||posesKiko.base.salut,taille=c.height*p.taille;
       imageDans(g,broche,c.width*p.x-taille/2,c.height*p.y-taille/2,taille,taille);
       return c.toDataURL("image/png");
     });compositesKiko.set(cle,promise);
@@ -14944,6 +14996,7 @@ window.CoffreLiaison=(()=>{
 /* L'expédition de l'île : les votes ne sont jamais des réponses scolaires.
    Chaque transition est conservée dans la séance ; la promotion est reçue une fois. */
 const IleTresor = (() => {
+  const imageIle=(nom,format="webp")=>window.VersionJeu?.active?dessinJeu(nom):"img/"+nom+"."+format;
   const lieux = [
     {nom:"La grotte",x:24,y:27,objet:"Une boussole ancienne",texte:"Elle indique l'est… mais le trésor n'est pas dans la grotte.",icone:"◈"},
     {nom:"Le volcan",x:74,y:18,objet:"Une pierre qui étincelle",texte:"Kiko souffle dessus : c'est de la poussière dorée ! Le vrai coffre est ailleurs.",icone:"✦"},
@@ -15005,8 +15058,8 @@ const IleTresor = (() => {
   function montre(html,etape){layer.innerHTML=`<section class="ile-tresor${enNoel()?" ile-noel":""}" data-ile-etape="${etape}" aria-label="${enNoel()?titreNoel:"L'île au trésor"}">${html}</section>`;}
   const titre = (petit,grand) => `<header class="ile-entete"><div><div class="ile-surtitre">${petit}</div><h2>${grand}</h2></div><span class="ile-embleme" aria-hidden="true">✦</span></header>`;
   const kiko = (pose="salut") => enNoel()
-    ? `<img class="ile-kiko" data-theme-preview src="img/theme-noel-perroquet-${pose}.png" alt="Kiko">`
-    : `<img class="ile-kiko" src="${e(Themes.image("perroquet-"+pose))}" alt="Kiko">`;
+    && !window.VersionJeu?.active ? `<img class="ile-kiko" data-theme-preview src="${Themes.image("perroquet-"+pose,"noel")}" alt="Kiko">`
+    : `<img class="ile-kiko" data-theme-image="perroquet-${pose}" src="${e(Themes.image("perroquet-"+pose))}" alt="Kiko">`;
   const bouton = (go,texte,prim=true) => `<button class="btn ${prim?"prim":""} big" data-go="${go}">${texte}</button>`;
   const particules = () => `<div class="ile-particules" aria-hidden="true">${Array.from({length:18},(_,i)=>`<i style="--i:${i};--x:${(i*37)%100}%"></i>`).join("")}</div>`;
   const cles = n => `<div class="ile-cles" aria-label="${n} clés sur 3">${[1,2,3].map(k=>`<span class="${k<=n?"acquise":""}"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="12" r="7"/><path d="m18 17 15 15m-5-5 4-4m-9-1 4-4"/></g></svg><small>Clé ${k}</small></span>`).join("")}</div>`;
@@ -15022,7 +15075,7 @@ const IleTresor = (() => {
     const noel=enNoel(), options=noel?lieuxNoel:lieux;
     const faits=visites(num);
     const fond=noel
-      ? '<img class="ile-carte-image" src="img/ile-noel-carte.webp" alt="Île enneigée. En haut, la grotte de glace et le phare. En bas, le traîneau et l’atelier.">'
+      ? `<img class="ile-carte-image" src="${imageIle("ile-noel-carte")}" alt="Île enneigée. En haut, la grotte de glace et le phare. En bas, le traîneau et l’atelier.">`
       : '<img class="ile-carte-image" src="img/ile-carte.webp" alt="Île : grotte en haut à gauche, volcan en haut à droite, épave en bas à gauche, temple gardé par deux oiseaux en bas à droite. Une rivière sépare les deux côtés."><div class="ile-brume" aria-hidden="true"></div><div class="ile-rose" aria-hidden="true"><b>N</b><span>✧</span></div>';
     return `<div class="ile-carte">${fond}
       ${options.map((l,k)=>{
@@ -15039,7 +15092,7 @@ const IleTresor = (() => {
     if(window.NoelVoyage?.actif()){
       return `<section class="ile-tresor ile-intro ile-noel" data-ile-etape="intro">
         ${titre("La grande expédition de Noël",titreNoel)}
-        <div class="ile-intro-paysage"><img src="img/ile-noel-accueil.webp" alt="Le Père Noël survole l’île enneigée en traîneau, près du phare et de son atelier.">
+        <div class="ile-intro-paysage"><img src="${imageIle("ile-noel-accueil")}" alt="Le Père Noël survole l’île enneigée en traîneau, près du phare et de son atelier.">
           <div class="ile-intro-voile"></div><div class="ile-intro-texte"><span>Où est la clé de Kiko ?</span>
           <p>${Math.max(1,n)} défis · 3 fouilles · 1 trésor</p></div></div>
         <div class="ile-intro-bas"><p>Les lutins ont caché la clé du coffre de Kiko. À chaque fouille, votez pour un nouveau lieu.
@@ -15105,14 +15158,14 @@ const IleTresor = (() => {
     const acquis=trouvailles.slice(0,num-1);
     if(!acquis.length)return `<div class="ile-sac">${kiko()}</div><h3>À vous de choisir !</h3>`;
     return `<h3>Dans notre sac</h3>
-      <div class="ile-sac">${acquis.map(t=>`<img src="img/ile-noel-${t.id}.webp" alt="${t.nom}">`).join("")}</div>`;
+      <div class="ile-sac">${acquis.map(t=>`<img src="${imageIle("ile-noel-"+t.id)}" alt="${t.nom}">`).join("")}</div>`;
   }
   function resultatNoel(num,choix){
     const t=trouvailles[num-1], lieu=lieuxNoel[choix], fin=num===3;
     montre(`${titre(`Fouille ${num} · ${lieu.nom}`,fin?"Vous avez trouvé la clé !":"Une trouvaille dans la neige !")}
       <div class="ile-expedition ile-decouverte">${carte(num,choix)}
         <aside class="ile-carnet ile-trouvaille" data-trouvaille="${t.id}">
-          <div class="ile-objet"><img src="img/ile-noel-${t.id}.webp" alt=""></div>
+          <div class="ile-objet"><img src="${imageIle("ile-noel-"+t.id)}" alt=""></div>
           <h3>${t.nom}</h3><p>${lieu.detail}</p><p>${t.suite}</p>
         </aside>
       </div>
@@ -15156,7 +15209,7 @@ const IleTresor = (() => {
       }
       const l=lieux[m.choix],fin=num===3,trouve=noel?fin:m.choix===3;
       if(noel)resultatNoel(num,m.choix);
-      else montre(`${titre(`${repere?"Clé":"Fouille"} ${num} · ${e(l.nom)}`,trouve?(repere?"De retour au coffre du temple":"Vous avez trouvé le coffre !"):e(l.objet))}<div class="ile-expedition ile-decouverte">${carte(num,m.choix)}<aside class="ile-carnet ile-trouvaille"><div class="ile-objet ${trouve?"coffre":""}" aria-hidden="true">${trouve?'<img src="img/coffre-ferme.png" alt="">':l.icone}</div><h3>${trouve?(fin?"Les trois clés sont réunies !":"Trois serrures protègent le trésor"):e(l.objet)}</h3><p>${trouve?(fin?"Vous avez trouvé le bon endroit et réuni les trois clés. Le coffre peut maintenant s'ouvrir !":`Bravo, le trésor est bien ici ! Vous avez ${num} clé${num>1?"s":""} sur 3. Il manque encore ${3-num===1?"une clé":"deux clés"} pour l'ouvrir. Continuons les défis !`):e(l.texte)}</p>${fin&&!trouve?'<p class="ile-aide">Cherchez le lieu où deux oiseaux de pierre gardent l’entrée.</p>':cles(num)}</aside></div><footer class="ile-pied"><p>${fin&&!trouve?"Le carnet de Kiko garde tous vos indices.":trouve?(fin?"Le grand secret est à portée de clé !":"La cachette est trouvée : gagnons les clés restantes !"):"Chaque découverte nous rapproche du secret."}</p>${bouton("ile-resultat-suite",fin?(trouve?"Approcher du coffre":"Relire les indices et réessayer"):trouve?"Gagner la clé suivante":"Continuer l'expédition")}</footer>`,"resultat");
+      else montre(`${titre(`${repere?"Clé":"Fouille"} ${num} · ${e(l.nom)}`,trouve?(repere?"De retour au coffre du temple":"Vous avez trouvé le coffre !"):e(l.objet))}<div class="ile-expedition ile-decouverte">${carte(num,m.choix)}<aside class="ile-carnet ile-trouvaille"><div class="ile-objet ${trouve?"coffre":""}" aria-hidden="true">${trouve?`<img src="${imageIle("coffre-ferme","png")}" alt="">`:l.icone}</div><h3>${trouve?(fin?"Les trois clés sont réunies !":"Trois serrures protègent le trésor"):e(l.objet)}</h3><p>${trouve?(fin?"Vous avez trouvé le bon endroit et réuni les trois clés. Le coffre peut maintenant s'ouvrir !":`Bravo, le trésor est bien ici ! Vous avez ${num} clé${num>1?"s":""} sur 3. Il manque encore ${3-num===1?"une clé":"deux clés"} pour l'ouvrir. Continuons les défis !`):e(l.texte)}</p>${fin&&!trouve?'<p class="ile-aide">Cherchez le lieu où deux oiseaux de pierre gardent l’entrée.</p>':cles(num)}</aside></div><footer class="ile-pied"><p>${fin&&!trouve?"Le carnet de Kiko garde tous vos indices.":trouve?(fin?"Le grand secret est à portée de clé !":"La cachette est trouvée : gagnons les clés restantes !"):"Chaque découverte nous rapproche du secret."}</p>${bouton("ile-resultat-suite",fin?(trouve?"Approcher du coffre":"Relire les indices et réessayer"):trouve?"Gagner la clé suivante":"Continuer l'expédition")}</footer>`,"resultat");
       await attendre();if(generation!==GEN)return false;
       if(fin&&!trouve){m.essais++;m.phase="vote";sauveEtape();continue;}
       m.phase="terminee";sauveEtape();return true;
@@ -15175,13 +15228,13 @@ const IleTresor = (() => {
     if(st.phase!=="bapteme")fermeVote(st);const n=navire(st),noel=enNoel();
     if(st.phase==="coffre"){
       montre(`${titre(noel?"L’île du Père Noël":"Les trois clés · le dernier secret",noel?"Le coffre de Kiko":"Le trésor vous attend")}
-        <div class="ile-coffre-scene">${particules()}<div class="ile-halo"></div><img class="ile-grand-coffre" src="${noel?"img/ile-noel-coffre-ferme.webp":"img/coffre-ferme.png"}" alt="Le coffre au trésor">
+        <div class="ile-coffre-scene">${particules()}<div class="ile-halo"></div><img class="ile-grand-coffre" src="${noel?imageIle("ile-noel-coffre-ferme"):imageIle("coffre-ferme","png")}" alt="Le coffre au trésor">
         ${noel?`<p>Glissez la clé dans la serrure en forme de flocon.</p>`:`${cles(3)}<p>Trois clés. Un seul équipage.<br>Prêts à découvrir ce qui se cache à l'intérieur ?</p>`}</div><footer class="ile-pied ile-centre">${bouton("ile-coffre-ouvrir","Ouvrir le grand coffre")}</footer>`,"coffre");
       await attendre();if(generation!==GEN)return false;st.phase="lettre";sauveEtape();Son.fanfare();
     }
     if(st.phase==="lettre"){
       montre(`${titre("Le message secret de Kiko","Ce trésor, vous l'avez mérité")}
-        <div class="ile-lettre-scene"><div class="ile-messager">${kiko("bravo")}<img class="ile-coffre-ouvert" src="${noel?"img/ile-noel-coffre-ouvert.webp":"img/coffre-ouvert.png"}" alt="Le coffre est ouvert"></div><article class="ile-lettre"><span class="ile-cachet" aria-hidden="true">✦</span><p>À mon incroyable équipage,</p><p>Vous avez cherché, réfléchi et uni vos idées. Aujourd'hui, votre courage et votre entraide ouvrent une nouvelle page de notre voyage.</p><strong>${st.nouveau?"Je vous nomme":"Vous portez fièrement le titre de"}<br><em>${e(n.grade)}</em></strong><p>${st.nouveau?"Et un équipage comme le vôtre mérite un nouveau navire…":"Votre navire et son nom vous attendent. Célébrons cette nouvelle expédition !"}</p><span class="ile-signature">Votre fidèle Kiko</span></article></div><footer class="ile-pied ile-centre">${bouton("ile-lettre-suite",st.nouveau?"Découvrir notre nouveau navire":"Retrouver notre navire")}</footer>`,"lettre");
+        <div class="ile-lettre-scene"><div class="ile-messager">${kiko("bravo")}<img class="ile-coffre-ouvert" src="${noel?imageIle("ile-noel-coffre-ouvert"):imageIle("coffre-ouvert","png")}" alt="Le coffre est ouvert"></div><article class="ile-lettre"><span class="ile-cachet" aria-hidden="true">✦</span><p>À mon incroyable équipage,</p><p>Vous avez cherché, réfléchi et uni vos idées. Aujourd'hui, votre courage et votre entraide ouvrent une nouvelle page de notre voyage.</p><strong>${st.nouveau?"Je vous nomme":"Vous portez fièrement le titre de"}<br><em>${e(n.grade)}</em></strong><p>${st.nouveau?"Et un équipage comme le vôtre mérite un nouveau navire…":"Votre navire et son nom vous attendent. Célébrons cette nouvelle expédition !"}</p><span class="ile-signature">Votre fidèle Kiko</span></article></div><footer class="ile-pied ile-centre">${bouton("ile-lettre-suite",st.nouveau?"Découvrir notre nouveau navire":"Retrouver notre navire")}</footer>`,"lettre");
       await attendre();if(generation!==GEN)return false;st.phase="navire";sauveEtape();Son.fanfare();
     }
     if(st.phase==="navire"){

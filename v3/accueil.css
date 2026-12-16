@@ -138,7 +138,6 @@ html[data-version=v3]:not(.v3-webgl) #stage:has(#v3-pont)>#sea{visibility:hidden
 html[data-version=v3] :is(#aa-ecran,#scr-choix,#aa-intro .ciel){background:linear-gradient(#003678b3,transparent 58%,#002d79a1),#0578b7 url(illustrations/large.webp) center/cover;color:#0a3b67}
 html[data-version=v3] :is(#aa-ecran,#aa-intro) :is(.mer,.mer2){display:none}
 html[data-version=v3] #aa-intro .bateau,html[data-version=v3] .ec-equipage img:last-child{content:url(illustrations/navire.webp)}
-html[data-version=v3] :is(#aa-intro,#scr-choix,.ec-equipage) .perro{content:url(illustrations/kiko.svg)}
 html[data-version=v3] :is(.ec-tuile,#scr-choix .box,#scr-choix .choix button,.aut-accueil){border-radius:25px;border:2px solid #fff9d8;background:#fffbeb;color:#113e65;box-shadow:0 6px #ecd098,0 11px 22px #00224359}
 html[data-version=v3] .ec-tuile b{color:#0a3763}
 html[data-version=v3] :is(.ec-tuile .go,#ec-theme){background:#ffde59;color:#07305d;box-shadow:0 4px #d38b1c}
@@ -152,7 +151,6 @@ html[data-version=v3] dialog.bateau-grand[open]>.v3-mer{grid-area:auto;inset:0;m
 html[data-version=v3] .coffre-image-fermee{content:url(illustrations/coffre-ferme.svg)}
 html[data-version=v3] :is(.coffre-image-ouverte,img[src="img/tresor.webp"]){content:url(illustrations/coffre-ouvert.svg)}
 html[data-version=v3] img[src="img/bouteille.webp"]{content:url(illustrations/bouteille.svg)}
-html[data-version=v3] :is(.coffre-objet-image,.coffre-kiko-apercu,img[src*="/recompense-"],img[src*="/noel-animal-"]){filter:url("#v3-figurine")}
 html[data-version=v3] #stage>.hud{color:#fffcf0;background:#003d77e6;border:2px solid #fff9bf;border-radius:20px;box-shadow:0 4px #062d58}
 html[data-version=v3] #v3-pont,html[data-version=v3] #v3-pont *{font-synthesis:none}
 

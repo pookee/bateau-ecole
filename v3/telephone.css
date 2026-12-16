@@ -46,7 +46,7 @@ body.v3-tel {
 .v3-tel #aa-bienvenue:has(.perro) .aa-etape h1 {color:var(--soleil);text-shadow:0 2px #ad520b,0 4px #062d60;font-size:clamp(2rem,8vw,2.75rem);letter-spacing:-.02em}
 .v3-tel #aa-bienvenue:has(.perro) .aa-actions {width:100%}
 .v3-tel #aa-bienvenue:has(.perro) .aa-pied {color:#daf1ff}
-.v3-tel #aa-bienvenue .perro {content:url(illustrations/kiko.svg);width:min(54vw,29svh,230px);filter:drop-shadow(0 6px 9px #00326b80)}
+.v3-tel #aa-bienvenue .perro {width:min(54vw,29svh,230px);filter:drop-shadow(0 6px 9px #00326b80)}
 .v3-tel #aa-bienvenue .cl-motif,.v3-tel .aa-carte-demo {background:white}
 .v3-tel :is(.aa-appel,.aa-actions,.aa-bloc,.cl-liste,.aa-etape,.aut-fenetre,.pv-t-cote,.pv-t-lien,.pv-t-cam,.aa-tele-b) {min-width:0}
 .v3-tel .aa-bloc,.v3-tel .aa-etape,.v3-tel .aut-fenetre {grid-template-columns:minmax(0,1fr)}
