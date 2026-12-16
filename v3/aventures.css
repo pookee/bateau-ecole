@@ -1,0 +1,586 @@
+/* Le carnet et les escales de la V3. Les commandes et les illustrations
+   des variantes saisonnières restent celles du moteur commun. */
+html[data-version=v3] {
+  --av-encre: #0b3766;
+  --av-mer: #075693;
+  --av-bleu: #dcedf6;
+  --av-ivoire: #fffbee;
+  --av-or: #ffda58;
+  --av-ligne: #d8d6bf;
+  --av-relief: 0 4px 0 #d9caa4, 0 16px 42px #05285144;
+  --av-ciel: linear-gradient(110deg,#042e67ed 4%,#064e8dcc 63%,#06539455),url(illustrations/accueil.webp) 50% 63%/cover;
+  --av-polaire: linear-gradient(115deg,#07294cdd,#104477aa),url(../img/noel-fond-calendrier.webp) center 55%/cover;
+  --av-gouttiere: clamp(14px,2.1vw,28px);
+  --av-houle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 295 142'%3E%3Cpath fill='%231cbbdf' d='M9 29Q39 30 55 21C79 4 102 27 121 18Q102 32 79 25T9 29M123 94L169 81Q184 77 191 83Q209 94 231 81Q218 100 195 94T161 90ZM18 130Q39 115 79 121L113 110Q91 125 71 125T18 130'/%3E%3Cpath fill='%23b5f9ff' d='M6 31Q39 29 59 19C92 5 69 37 61 24Q63 17 74 21L66 23Q68 27 75 23Q76 16 62 21Q43 30 6 31M112 98L162 82Q185 74 197 86Q182 78 164 85ZM161 43L201 38L191 42ZM228 116L258 115L240 118Z'/%3E%3Cpath fill='%23fff' d='M104 49L105 55L112 57L105 58L104 65L103 58L97 57L103 56ZM251 26L252 30L257 31L252 32L251 36L250 32L246 31L250 30Z'/%3E%3C/svg%3E");
+  --av-vent: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 350 70'%3E%3Cg fill='none' stroke='%23a1edff' stroke-linecap='round'%3E%3Cpath stroke-width='2' d='M5 53C81 45 93 9 153 9C211 9 225 55 293 55Q337 55 332 34C328 13 296 25 309 38Q317 43 320 35'/%3E%3Cpath d='M74 54C151-8 180 33 218 40M245 28Q270 45 291 42'/%3E%3C/g%3E%3C/svg%3E");
+}
+html[data-version=v3] .panneau:has(> :is(.carte-monde,.coffre-panneau,.noel-panneau,.theme-panneau)) {
+  background: #001f48a8;
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+html[data-version=v3] .panneau>.carte:is(.carte-monde,.coffre-panneau,.noel-panneau,.theme-panneau),
+html[data-version=v3] #layer>.carte:is(.carte-monde,.postale-carte,.decouverte-escale,.flotte-demo) {
+  background: var(--av-ivoire);
+  border: 0;
+  border-radius: 26px;
+  padding: var(--av-gouttiere);
+  color: var(--av-encre);
+  box-shadow: var(--av-relief);
+  flex: none;
+  min-width: 0;
+  margin-block: auto;
+  overflow-wrap: anywhere;
+}
+html[data-version=v3] .panneau>.carte:is(.carte-monde,.coffre-panneau,.noel-panneau,.theme-panneau)>.panneau-entete {
+  align-items: center;
+  top: 0;
+  background: var(--av-ivoire);
+  z-index: 6;
+  padding-block: 9px 13px;
+  margin: -8px 0 13px;
+  border-bottom: 1px solid var(--av-ligne);
+  box-shadow: none;
+  gap: 12px;
+}
+html[data-version=v3] .panneau :is(.carte-monde,.coffre-panneau,.noel-panneau,.theme-panneau)>.panneau-entete h2 {
+  margin: 0;
+  color: var(--av-encre);
+  font: 800 clamp(1.42rem,2.65vw,2.25rem)/1.07 var(--display);
+  display: flex;
+  align-items: center;
+  gap: .38em;
+}
+html[data-version=v3] .panneau :is(.carte-monde,.coffre-panneau,.noel-panneau,.theme-panneau)>.panneau-entete h2::before {
+  content: "";
+  flex: none;
+  width: 1.65em;
+  aspect-ratio: 1;
+  background: url(illustrations/objets.svg) left center/300% 100% no-repeat;
+  filter: drop-shadow(0 3px 2px #632d0029);
+}
+html[data-version=v3] .panneau .coffre-panneau>.panneau-entete h2::before {background-position: right center}
+html[data-version=v3] .panneau .carte-monde:has(#c-tabs)>.panneau-entete h2::before {background: url(illustrations/kiko.svg) center/contain no-repeat}
+html[data-version=v3] .panneau .theme-panneau>.panneau-entete h2::before {background: url(barre.svg) center/contain no-repeat}
+html[data-version=v3] .panneau .noel-panneau>.panneau-entete h2::before {background: url(../img/ile-noel-etoile.webp) center/contain no-repeat}
+html[data-version=v3] .panneau>.carte.noel-voyage-panneau>.panneau-entete {
+  justify-content: flex-end;
+  width: fit-content;
+  border: 0;
+  padding: 0;
+  margin: 0 0 -44px auto;
+  border-radius: 14px;
+}
+html[data-version=v3] .noel-voyage-panneau .noel-voyage-carte header {text-align: left; padding-right: 110px}
+html[data-version=v3] :is(.carte-monde,.postale-carte)>:not(.fermer) {margin-inline: 0}
+html[data-version=v3] .carte-monde>.note {margin: 0 0 10px; color: #355977; line-height: 1.36}
+html[data-version=v3] :is(.carte-monde,.postale-carte,.decouverte-escale,.ile-tresor,.coffre-panneau,.coffre-grand,.noel-ui,.flotte-demo) .btn {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 1.14;
+}
+html[data-version=v3] :is(.carte-monde,.postale-carte,.decouverte-escale,.ile-tresor,.coffre-panneau,.coffre-grand,.noel-ui) .btn:is(.prim,.jaune) {
+  background: linear-gradient(#ffe785,#ffcd37);
+  color: #173b5b;
+  border: 1px solid #e8ab21;
+  box-shadow: 0 3px #be7016;
+  text-shadow: none;
+}
+html[data-version=v3] :is(.carte-monde,.postale-carte,.decouverte-escale,.ile-tresor,.coffre-panneau,.coffre-grand,.noel-ui) .btn.mer {
+  background: #0867ab;
+  color: #fff;
+  border: 1px solid #07508b;
+  box-shadow: 0 3px #0e3c6b;
+}
+html[data-version=v3] :is(.carte-monde,.postale-carte,.decouverte-escale,.ile-tresor,.coffre-panneau,.coffre-grand,.noel-ui) .btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* Deux échelles de lecture de la vraie carte. Le défilement natif assure
+   le déplacement sur les écrans tactiles sans intercepter leurs gestes. */
+html[data-version=v3] :is(.av-atlas,.geo-cartes .monde,.noel-voyage-atlas>svg,.noel-repere>svg) {
+  background-color: #127ab5;
+  background-image:
+    var(--av-houle),
+    linear-gradient(#b1fcff25 1px,transparent 1px),
+    linear-gradient(90deg,#b1fcff25 1px,transparent 1px),
+    linear-gradient(160deg,#165aaf,#117bc8 58%,#0862ad);
+  background-size: 262px 126px,7.5% 16.666%,7.5% 16.666%,cover;
+  border: 0;
+  border-radius: 18px;
+  box-shadow: inset 0 2px 6px #002f6452,0 2px 0 #fff;
+}
+html[data-version=v3] .av-atlas {overflow: auto; overscroll-behavior: contain; scrollbar-color: #136799 #d1e8ed}
+html[data-version=v3] .av-atlas>.monde {max-width: none; background: none; border: 0; border-radius: 0}
+html[data-version=v3] .av-atlas.av-zoom {height: min(52vh,500px)}
+html[data-version=v3] .av-atlas.av-zoom>.monde {width: max(1640px,260%)}
+html[data-version=v3] :is(.monde .terre,.noel-voyage-terres) {
+  fill: #f9db8d;
+  stroke: #fff7cd;
+  stroke-width: .41;
+  stroke-linejoin: round;
+}
+html[data-version=v3] :is(.monde .route,.noel-voyage-route) {stroke: #e4faff; stroke-width: .56; stroke-dasharray: 1.3 1.25}
+html[data-version=v3] :is(.monde .faite,.noel-voyage-route-faite) {stroke: #ffdc43; stroke-width: .99}
+html[data-version=v3] .monde .esc {fill: #f7fcff; stroke: #084677}
+html[data-version=v3] .monde .esc.ok {fill: #e94134; stroke: white}
+html[data-version=v3] .monde text {font-family: var(--display); font-weight: 800; fill: #113a63; stroke: #fffce9; stroke-width: .76px}
+html[data-version=v3] .monde [data-esc]:has(.ok) {cursor: pointer}
+html[data-version=v3] .monde [data-esc]:has(.ok):hover .ok {stroke: #ffdd4c; stroke-width: 1}
+html[data-version=v3] .monde .av-navire {pointer-events: none}
+html[data-version=v3] .av-marine :is(.av-littoral,.av-relief,.av-rose,.av-navire) {pointer-events: none}
+html[data-version=v3] .av-marine .av-navire {filter: drop-shadow(0 .32px .2px #06386588)}
+html[data-version=v3] .av-marine .av-rose text {font: 800 5px var(--display); fill: white; stroke: #03386d; stroke-width: 1.4px}
+html[data-version=v3] .geo-cartes .av-littoral use {vector-effect: non-scaling-stroke}
+html[data-version=v3] #geo-carte .av-littoral>use:first-child {stroke-width: 8}
+html[data-version=v3] #geo-carte .av-littoral>use:last-child {stroke-width: 3}
+html[data-version=v3] :is(.geo-repere .monde,.noel-repere>svg) {background-size: 108px 52px,20% 30%,20% 30%,cover}
+html[data-version=v3] .monde .av-trait {stroke: #193b5a; stroke-width: .25; pointer-events: none}
+html[data-version=v3] .av-atlas .monde [data-esc] text {font-size: 2.85px}
+html[data-version=v3] :is(.av-vues,.av-ports,#c-tabs) {display: flex; flex-wrap: wrap; gap: 7px; align-items: center}
+html[data-version=v3] .av-vues {margin-block: 10px 12px}
+html[data-version=v3] .av-vues .note {flex: 1 1 29ch; margin: 0!important; line-height: 1.32}
+html[data-version=v3] .av-ports:not(:empty) {margin-top: 12px}
+html[data-version=v3] :is(.av-vues,.av-ports,#c-tabs) button {
+  padding: .48em .94em;
+  border-radius: 14px;
+  min-height: 42px;
+  font: 800 clamp(.95rem,1.3vw,1.17rem)/1.12 var(--display);
+  background: #deedf7;
+  color: var(--av-encre);
+}
+html[data-version=v3] :is(.av-vues,#c-tabs) button:is(.act,[aria-pressed=true]) {
+  color: white;
+  background: var(--av-mer);
+  box-shadow: 0 3px 0 #013e70;
+}
+html[data-version=v3] .av-ports button {background: white; border: 1px solid #c5d6e0; font-size: .99rem}
+html[data-version=v3] .av-ports button::before {
+  display: inline-block;
+  content: "";
+  height: .6em;
+  width: .6em;
+  background: #ea4934;
+  border-radius: 50%;
+  margin-right: .4em;
+}
+html[data-version=v3] :is(.av-vues,.av-ports,#c-tabs) button:hover {box-shadow: inset 0 0 0 2px #2988bd}
+html[data-version=v3] .geo-cartes .geo-repere {border: 2px solid #fff9ec; background: var(--av-ivoire); border-radius: 12px}
+html[data-version=v3] .geo-repere .monde {border-radius: 7px}
+html[data-version=v3] .geo-nord {
+  display: grid;
+  justify-items: center;
+  padding: 0;
+  line-height: 1;
+  color: #fff;
+  background: none;
+  text-shadow: 0 1px 2px #002245,1px 0 #002245,-1px 0 #002245,0 -1px #002245;
+}
+html[data-version=v3] :is(.ile-rose,.geo-nord) svg {display: block; width: clamp(40px,5vw,65px); height: auto; filter: drop-shadow(0 2px #062d6277)}
+html[data-version=v3] .geo-infos span {background: #e2f4f6; font: 800 clamp(1rem,1.6vw,1.32rem)/1.18 var(--display); overflow-wrap: anywhere}
+html[data-version=v3] .geo-infos b {color: #246283; font-size: .78rem; margin-bottom: 3px}
+html[data-version=v3] .geo-question {line-height: 1.35; color: #345372}
+html[data-version=v3] .geo-statut {color: var(--av-mer)}
+
+/* Le passeport et les souvenirs. */
+html[data-version=v3] .carte-monde:has(#c-corps)>.note:has(.etoiles) {
+  border-radius: 16px;
+  padding: 14px 18px;
+  max-width: none;
+  background: var(--av-vent) no-repeat 98% center/32% auto,#064f87;
+  color: #fff;
+  font: 700 clamp(1.02rem,1.5vw,1.28rem)/1.25 var(--display);
+  text-shadow: 0 1px 3px #002452;
+}
+html[data-version=v3] .carte-monde .etoiles {color: var(--av-or); white-space: nowrap}
+html[data-version=v3] .carte-monde .etoiles .vides {color: #fff7}
+html[data-version=v3] #c-tabs {margin-block: 16px}
+html[data-version=v3] .carte-monde .passeport {
+  max-width: none;
+  gap: clamp(5px,.75vw,10px);
+  grid-template-columns: repeat(7,minmax(0,1fr));
+}
+html[data-version=v3] .carte-monde .case {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 78px;
+  aspect-ratio: auto;
+  padding: 23px 4px 8px;
+  background: #f9f7e9;
+  border: 1.6px dashed #c1c6b9;
+  border-radius: 13px;
+  color: #425f79;
+}
+html[data-version=v3] .case .n {color: #53738d; line-height: 1.06}
+html[data-version=v3] .case .v {color: inherit; font-size: clamp(.85rem,1.19vw,1.07rem); overflow-wrap: anywhere}
+html[data-version=v3] .case .d {font-weight: 700; font-size: .8rem; color: #704317}
+html[data-version=v3] .passeport .case::before {
+  content: "";
+  position: absolute;
+  inset: auto -2px -2px;
+  height: 23%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 165 22' preserveAspectRatio='none'%3E%3Cpath fill='%23b3deeb' d='M0 10Q15-2 39 5Q67 17 95 8T165 4V22H0Z'/%3E%3Cpath fill='%237ebdd5' d='M0 15Q25 5 54 12T137 7Q158 12 165 8V22H0Z'/%3E%3Cpath fill='%23e4fbff' d='M42 13 Q60 17 96 10Q120 7 110 13Q106 14 106 11Q109 13 111 10Q108 8 96 12T42 13'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+  opacity: .46;
+  pointer-events: none;
+}
+html[data-version=v3] .passeport .case:nth-child(2n)::before {transform: scaleX(-1)}
+html[data-version=v3] .passeport .case:is(.fait,.atteint,.a-tamponner)::before {display: none}
+html[data-version=v3] .case:is(.fait,.atteint) {
+  color: var(--av-encre);
+  background: #fff1bd;
+  border: 2px solid #eeb958;
+}
+html[data-version=v3] .case.fait :is(.v,.d) {text-shadow: 0 1px 1px #fff,0 0 4px #fff,0 0 7px #fff}
+html[data-version=v3] .case.a-tamponner {
+  background: #ffdf63;
+  color: #103969;
+  border: 2px solid #ef702c;
+  box-shadow: 0 3px 0 #bd4d21,0 0 0 4px #fff3bd;
+}
+html[data-version=v3] :is(.case.a-tamponner,.vignette.ok):focus-visible {outline: 3px solid #03619b; outline-offset: 3px}
+html[data-version=v3] .carte-monde .msg-big {font-weight: 800; color: var(--av-encre)!important}
+html[data-version=v3] .carte-monde .sous {color: #326181!important}
+html[data-version=v3] #c-corps .album {grid-template-columns: repeat(auto-fit,minmax(min(150px,45%),1fr))}
+html[data-version=v3] .vignette {background: white; border: 1px solid #dfe4cf; box-shadow: 0 2px #dce1cb}
+html[data-version=v3] .vignette.ok {border: 2px solid #e8ba5b; background: #fffae7; box-shadow: 0 3px #d79e3b}
+html[data-version=v3] #c-corps .vignette.ok:hover {border-color: #1380b3; box-shadow: 0 3px #126197}
+html[data-version=v3] :is(.vignette .mystere,.noel-voyage-mystere) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 140/118;
+  font-size: clamp(2.75rem,4.3vw,4.4rem);
+  line-height: 1;
+  font-weight: 800;
+  color: #fff3ae;
+  text-shadow: 0 3px #ae5e18,0 5px #06386b;
+  -webkit-text-stroke: 2px #113e69;
+  background: #88e5ef;
+}
+html[data-version=v3] .noel-voyage-mystere {width: 100%; aspect-ratio: auto}
+html[data-version=v3] :is(.mystere,.noel-voyage-mystere)>svg {position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1}
+html[data-version=v3] .vignette:nth-child(2n) .mystere>svg {transform: scaleX(-1)}
+html[data-version=v3] .vignette:nth-child(4n) .mystere>svg {filter: hue-rotate(19deg)}
+html[data-version=v3] .vignette:nth-child(4n+1) .mystere>svg {filter: hue-rotate(-14deg)}
+html[data-version=v3] .album .vignette.ok img {aspect-ratio: 140/118}
+html[data-version=v3] .vignette figcaption {padding: 9px; gap: 3px; text-align: center; color: var(--av-encre)}
+html[data-version=v3] .vignette figcaption b {font-weight: 800; font-size: 1rem}
+html[data-version=v3] .vignette figcaption span {color: #516e80; font-size: .91rem}
+
+/* L'escale, la découverte en classe et le travail d'écriture. */
+html[data-version=v3] :is(.postale,.carte-monde.arrivee-geo,.correction-carte,.decouverte-entete) h2 {
+  color: var(--av-encre);
+  font-weight: 800;
+  text-wrap: balance;
+  margin-right: 0;
+}
+html[data-version=v3] :is(.postale,.carte-monde.arrivee-geo,.correction-carte) h2 small,
+html[data-version=v3] .decouverte-entete>div>span {
+  color: #9c511b;
+  font-size: clamp(.85rem,1.25vw,1.08rem);
+  margin-bottom: .35em;
+  letter-spacing: .075em;
+}
+html[data-version=v3] .postale-carte .timbre-cadre {transform: rotate(-3deg); filter: drop-shadow(0 7px 7px #50351740)}
+html[data-version=v3] .postale-carte .av-oblitere {
+  position: absolute;
+  width: 51%;
+  bottom: 1%;
+  left: -3%;
+  transform: rotate(-14deg);
+  opacity: .92;
+  filter: drop-shadow(0 1px 0 #ffffe3);
+}
+html[data-version=v3] .postale-carte::after {
+  content: "";
+  display: block;
+  height: 5px;
+  margin: 15px 0 -7px;
+  background: repeating-linear-gradient(-50deg,#d75537 0 14px,transparent 14px 21px,#117bb7 21px 35px,transparent 35px 42px);
+  border-radius: 6px;
+}
+html[data-version=v3] .postale dl {row-gap: .4em}
+html[data-version=v3] :is(.postale dd,.consigne,.correction-reperes,.carte-modele) {color: #18395b}
+html[data-version=v3] :is(.postale dt,.mots b,.connecteurs h3) {color: #086a91; font-weight: 800}
+html[data-version=v3] .postale-carte .mots span {background: white; border: 1px solid #cedbcf; font-weight: 700}
+html[data-version=v3] .postale-carte .consigne li::marker {color: #bf6024; font-weight: 700}
+html[data-version=v3] :is(.connecteurs,.decouverte-reperes article,.geo-infos span) {
+  background-color: #e5f4f8;
+  border: 1px solid #c5e0e9;
+  color: var(--av-encre);
+}
+html[data-version=v3] .connecteurs-groupes span {background: white; color: #075778}
+html[data-version=v3] :is(.coup-de-pouce,.decouverte-mon-regard) {color: #633d0e; background: #ffefb9; border: 1px solid #f3d683}
+html[data-version=v3] .correction-exemple>img {transform: rotate(-2deg); box-shadow: 0 0 0 6px #fff,0 7px 20px #02224221}
+html[data-version=v3] .carte-modele {background: white; border: 1px solid #e7d4a3; box-shadow: 0 3px #ebddbb}
+html[data-version=v3] .carte-modele strong {color: #005874; background: #d8f6fa}
+html[data-version=v3] .decouverte-illustration {height: clamp(245px,33vh,365px); box-shadow: 0 4px 0 #09336228}
+html[data-version=v3] .decouverte-escale .decouverte-invitation {background: linear-gradient(transparent,#03234bee)}
+html[data-version=v3] .decouverte-escale :is(.decouverte-mission h3,.decouverte-reperes h3) {color: var(--av-encre)}
+html[data-version=v3] .decouverte-pistes article>span {background: var(--av-or); color: var(--av-encre)}
+html[data-version=v3] .decouverte-azulejo {color: #1063a5; border-color: #1063a5}
+
+/* Perles et accessoires. Les images des accessoires restent liées aux gains. */
+html[data-version=v3] :is(.coffre-bilan,.coffre-compact) {
+  border-color: #e7d49e;
+  background: var(--av-ivoire);
+  color: var(--av-encre);
+}
+html[data-version=v3] .coffre-bilan h3 {color: var(--av-encre)!important}
+html[data-version=v3] .coffre-a-ouvrir {background: #fff0b0; border-color: #f2b638}
+html[data-version=v3] .coffre-jauge {background: #d7e8ef; box-shadow: inset 0 2px 3px #00346333}
+html[data-version=v3] .coffre-jauge i {background: linear-gradient(#ffeb82,#ffca39 72%,#ee9d09)}
+html[data-version=v3] .coffre-panneau .coffre-reserve {
+  border-radius: 20px;
+  padding: clamp(14px,2.4vw,25px);
+  background: var(--av-ciel);
+  color: #fff;
+  text-shadow: 0 1px 3px #002b65;
+}
+html[data-version=v3] .coffre-reserve .coffre-dessin {filter: drop-shadow(0 6px 6px #00214188)}
+html[data-version=v3] .coffre-reserve .coffre-surtitre {color: var(--av-or); letter-spacing: .1em}
+html[data-version=v3] .coffre-reserve .coffre-grand-compteur {color: white}
+html[data-version=v3] .coffre-reserve .coffre-note {color: #d6f5ff}
+html[data-version=v3] .coffre-reserve .coffre-jauge {background: #053567; border: 1px solid #86c5e0}
+html[data-version=v3] .coffre-panneau :is(.coffre-categorie-nom strong,.coffre-objet h4,.coffre-collection-titre,.coffre-reglages h3) {color: var(--av-encre)}
+html[data-version=v3] .coffre-collection-titre span {color: var(--av-mer); background: #dfeff6}
+html[data-version=v3] .coffre-categorie {background: #fff; border-color: #d5dfdc}
+html[data-version=v3] .coffre-categorie>summary {padding: 9px 14px; gap: 10px}
+html[data-version=v3] .coffre-categorie[open]>summary {background: #e8f4fb; margin-bottom: 12px}
+html[data-version=v3] .coffre-categorie .coffre-emplacement-vide {font-weight: 800; color: #4a81a2}
+html[data-version=v3] .coffre-categorie :is(.coffre-categorie-nom small,.coffre-categorie-compteur,.coffre-objet p,.coffre-secret-note) {color: #44637d}
+html[data-version=v3] .coffre-categorie .coffre-objet.est-secret {background: #f4f9fa; border-color: #d4e5e9}
+html[data-version=v3] .coffre-objet.est-secret .coffre-objet-visuel {background: none}
+html[data-version=v3] .coffre-objet .coffre-mystere {color: #4384a8; background: #deeff5; border-color: #c3dee8}
+html[data-version=v3] .coffre-objet.est-gagne {border-color: #ebc162; background: #fff9e8}
+html[data-version=v3] .coffre-objet .coffre-objet-saison {color: #8e5311; font-size: .79rem}
+html[data-version=v3] .coffre-objet:has([aria-pressed=true]) {border-color: #098978; background: #d9f6ec}
+html[data-version=v3] .coffre-panneau .coffre-decouverte {
+  background: radial-gradient(ellipse at 50% 40%,#198dca,#014578 73%,#032a56);
+  border-radius: 20px;
+  padding: 22px 14px;
+  color: white;
+}
+html[data-version=v3] .coffre-panneau .coffre-decouverte :is(.coffre-surtitre,h3) {color: var(--av-or); text-shadow: 0 2px 0 #092e5a}
+html[data-version=v3] .coffre-decouverte :is(.coffre-note,.coffre-lien,.coffre-broche-detail span) {color: #e2f5ff}
+html[data-version=v3] .coffre-grand[open] {
+  background: linear-gradient(110deg,#082651bf,transparent 64%),linear-gradient(transparent 65%,#074c8a9c),#157fcd url(illustrations/large.webp) center/cover;
+}
+html[data-version=v3] .coffre-grand h2 {background: #063867e8; color: var(--av-or); text-shadow: 0 2px #0f3253}
+html[data-version=v3] :is(.bateau-grand ul,.kiko-grand figure) {background: var(--av-ivoire); border: 1px solid #f8d879; color: var(--av-encre)}
+
+/* L'île, le vote et la grande promotion. Les repères des quatre lieux
+   restent aux mêmes positions relatives, même sur un petit écran. */
+html[data-version=v3] #layer>.ile-tresor {
+  --ile-nuit: var(--av-encre);
+  --ile-vert: #035e86;
+  --ile-ivoire: var(--av-ivoire);
+  --ile-or: var(--av-or);
+  border: 0;
+  box-shadow: var(--av-relief);
+}
+html[data-version=v3] .ile-tresor .ile-entete {
+  background: linear-gradient(110deg,#06396b,#07679d);
+  border-bottom: 3px solid #ffc943;
+  color: #fff;
+}
+html[data-version=v3] .ile-entete .ile-surtitre {color: #ffde69; font: 800 clamp(.8rem,1.15vw,1.05rem)/1.2 var(--display)}
+html[data-version=v3] .ile-entete h2 {color: white; text-shadow: 0 2px #063363}
+html[data-version=v3] .ile-entete .ile-embleme {
+  color: transparent;
+  flex: none;
+  width: 1.4em;
+  aspect-ratio: 1;
+  background: url(illustrations/objets.svg) right center/300% 100% no-repeat;
+  filter: drop-shadow(0 4px 3px #04224a55);
+}
+html[data-version=v3] .ile-noel .ile-entete {background: var(--av-polaire)}
+html[data-version=v3] .ile-noel .ile-embleme {background: url(../img/ile-noel-etoile.webp) center/contain no-repeat}
+html[data-version=v3] .ile-intro:not(.ile-noel) .ile-intro-paysage>img {object-position: center 44%}
+html[data-version=v3] .ile-tresor:not(.ile-noel) .ile-carte-image {object-fit: fill}
+html[data-version=v3] .ile-tresor:not(.ile-noel) .ile-entete {
+  background: var(--av-vent) no-repeat 88% 40%/min(39%,350px) auto,#07528f;
+}
+html[data-version=v3] .ile-cles span:not(.acquise) svg {filter: grayscale(1); opacity: .46}
+html[data-version=v3] .ile-cles .acquise svg {filter: drop-shadow(0 2px #87542240)}
+html[data-version=v3] .ile-cles>span:not(.acquise) {color: #506981}
+html[data-version=v3] .ile-objet .av-trouvaille {
+  display: block;
+  width: clamp(72px,14vh,124px);
+  margin: auto;
+  filter: drop-shadow(0 5px 2px #8b4e132b);
+}
+html[data-version=v3] .ile-rose {pointer-events: none; font-family: var(--display)}
+html[data-version=v3] .ile-carte .ile-rose span {font-size: 0}
+html[data-version=v3] .ile-carte .ile-rose b {color: white; text-shadow: 1px 1px 0 #00284f,-1px -1px #00284f}
+html[data-version=v3] .ile-intro:not(.ile-noel) .ile-intro-voile {background: linear-gradient(0deg,#03274be8,transparent 80%)}
+html[data-version=v3] .ile-intro .ile-intro-texte>span {color: var(--av-or); text-shadow: 0 2px #073161,0 1px 9px #032241}
+html[data-version=v3] .ile-intro .ile-intro-texte p {color: white; text-shadow: 0 1px 8px #032241}
+html[data-version=v3] .ile-tresor :is(.ile-pied,.ile-intro-bas,.ile-carnet) {background: var(--av-ivoire); color: var(--av-encre)}
+html[data-version=v3] .ile-carte .ile-lieu:not(.deja-fouille) {background: #053963f7; border-color: #fff5cd; color: white}
+html[data-version=v3] .ile-carte .ile-lieu:not(.deja-fouille) strong {background: var(--av-or); color: var(--av-encre)}
+html[data-version=v3] .ile-carte .ile-lieu.fouille {background: #9c3d17; border-color: white}
+html[data-version=v3] .ile-carte .ile-lieu:enabled:hover {background: #096fa7}
+html[data-version=v3] .ile-carnet :is(h3,.ile-indices li.nouveau) {color: var(--av-encre)}
+html[data-version=v3] .ile-indices li {color: #335878}
+html[data-version=v3] .ile-indices li>span {background: #d8edf8; color: #145579}
+html[data-version=v3] .ile-indices li.nouveau>span {background: var(--av-or); color: var(--av-encre)}
+html[data-version=v3] .ile-tresor .ile-aide {background: #fff0bd; color: #82420d}
+html[data-version=v3] .ile-tresor .ile-conseil {color: #276286}
+html[data-version=v3] .ile-tresor :is(.ile-coffre-scene,.ile-celebration) {
+  background: radial-gradient(ellipse at 50% 45%,#087eacad,#052c5ae6),url(illustrations/ile.webp) center/cover;
+  text-shadow: 0 2px 5px #042f57;
+}
+html[data-version=v3] .ile-noel :is(.ile-coffre-scene,.ile-celebration) {background: var(--av-polaire)}
+html[data-version=v3] .ile-lettre-scene {background: linear-gradient(#9be9ff,#309ad4)}
+html[data-version=v3] .ile-lettre {background: #fffbef; box-shadow: 0 12px 24px #02234e3d}
+html[data-version=v3] .ile-tresor :is(.ile-lettre strong,.ile-signature) {color: var(--av-mer)}
+html[data-version=v3] .ile-lettre em {color: #a74b13}
+html[data-version=v3] .ile-tresor .ile-navire-scene {
+  background:
+    var(--av-vent) no-repeat 90% 16%/45% auto,
+    linear-gradient(#176fc8,#73d7fd 61%,#b1fdff 61%,#b1fdff 62%,transparent 62%),
+    var(--av-houle) repeat 0 100%/295px 142px,#0b69be;
+}
+html[data-version=v3] .ile-carte .ile-carte-legende {background: #06315ee6; color: #fff7ce; border-radius: 26px; padding: 4px 12px; font-style: normal}
+html[data-version=v3] .ile-noel .ile-navire-scene {background: linear-gradient(#02294f,#118498 62%,#02688b 63%,#011e48)}
+html[data-version=v3] .ile-tresor .ile-grade {background: #052d5c; border-color: #ffcc50; color: var(--av-or)}
+html[data-version=v3] :is(.ile-nom-choix,.ile-noms-form label) > span {color: var(--av-encre); background: var(--av-or)}
+html[data-version=v3] .ile-tresor :is(.ile-nom-choix,.ile-noms-form input) {border-color: #abd1e3; background: #fff; color: var(--av-encre)}
+html[data-version=v3] .ile-tresor .ile-nom-choix:is(:hover,:focus-visible) {background: #fff2c0; outline-color: #d47c1d}
+html[data-version=v3] .flotte-demo .flotte-demo-grille article {background: #fff; border: 1px solid #c6dce9; box-shadow: 0 3px 0 #ccdee7}
+html[data-version=v3] .flotte-demo-kicker {color: #93531a}
+
+/* Le Grand Nord. L'image du calendrier et les animations d'ouverture,
+   les codes et les états des portes viennent du module de Noël. */
+html[data-version=v3] .noel-ui {
+  --noel-vert: #095783;
+  --noel-rouge: #ac3445;
+  --noel-or: #f6bd44;
+  color: var(--av-encre);
+}
+html[data-version=v3] #layer :is(.noel-voyage-ecran,.noel-rituel) {border: none; box-shadow: var(--av-relief); padding: var(--av-gouttiere)!important}
+html[data-version=v3] .noel-calendrier {border: 0; background: linear-gradient(#053363,#074f88 52%,#092c59); box-shadow: inset 0 0 38px #091c4c61}
+html[data-version=v3] .noel-calendrier .noel-calendrier-entete {padding-top: clamp(12px,4vh,46px)}
+html[data-version=v3] .noel-calendrier .noel-entete h2 {color: #ffe580; text-shadow: 0 3px #713512,0 5px 12px #062349}
+html[data-version=v3] .noel-ui :is(h2,h3)[tabindex="-1"]:focus {outline: none!important; box-shadow: none!important}
+html[data-version=v3] .noel-calendrier .noel-progression {background: #052c55e6; border-color: #ffda7c; color: #ffe692}
+html[data-version=v3] .noel-porte.a-ouvrir {background: radial-gradient(ellipse,#ffcd5f66,transparent 72%); box-shadow: 0 0 0 2px #ffda62}
+html[data-version=v3] .noel-porte.a-ouvrir .noel-porte-jour {background: #ffe178; color: #173c60}
+html[data-version=v3] .noel-porte.ouverte .noel-porte-jour {background: #ddf6f7; color: #064467; border-color: #96ddf1}
+html[data-version=v3] .noel-ui :is(.noel-ouverture,.noel-scenario,.noel-essai-barre,.noel-illustration) {border-radius: 18px}
+html[data-version=v3] .noel-ui :is(.noel-repere,.noel-lecteurs,.noel-binomes li,.noel-indices li.revele,.noel-bouteille) {
+  color: var(--av-encre);
+  background: #e4f4fa;
+  border-color: #bfdce8;
+}
+html[data-version=v3] .noel-ui :is(.noel-scenario,.noel-indices li) {background: #fffdf5; border-color: #ead7ac}
+html[data-version=v3] .noel-ui .noel-scenario:hover {background: #fff0bf}
+html[data-version=v3] .noel-ui .noel-indices .vide p {color: #62685d}
+html[data-version=v3] .noel-ui .noel-indice-numero {background: #dbeaf3; color: #143859}
+html[data-version=v3] .noel-ui .revele .noel-indice-numero {background: var(--av-mer); color: #fff}
+html[data-version=v3] .noel-ui :is(.noel-parchemin,.noel-indice-decouvert,.noel-cachette) {
+  border-color: #e6ba64;
+  color: #563a22;
+  box-shadow: 0 4px 0 #b5873821;
+}
+html[data-version=v3] .noel-ui :is(.noel-coffre,.noel-coffre-ouvert) h2 {color: var(--av-encre)}
+html[data-version=v3] .noel-serrure {background: linear-gradient(135deg,#0d6593,#072b52)}
+html[data-version=v3] .noel-combinaison {background: #041f3d}
+html[data-version=v3] .noel-clavier .btn {color: #0b315d; min-height: clamp(48px,7vh,65px)}
+html[data-version=v3] .noel-voyage-atlas {background: #e4f5fb; border-color: #b7dcea}
+html[data-version=v3] .noel-voyage-atlas>svg {background-color: #045387}
+html[data-version=v3] :is(.noel-voyage-equateur,.noel-repere>svg>path[stroke-dasharray]) {stroke: #bef2fe}
+html[data-version=v3] .noel-voyage-repere circle {stroke: #0a4175; fill: #fff8df}
+html[data-version=v3] .noel-voyage-repere.visite circle {fill: var(--av-or)}
+html[data-version=v3] .noel-voyage-repere text {fill: var(--av-encre)}
+html[data-version=v3] .noel-voyage-itineraire li[aria-current] {background: #fff; border-color: #f0bf5f; box-shadow: 0 3px #dfaa43}
+html[data-version=v3] .noel-voyage-itineraire li>span {background: var(--av-mer)}
+html[data-version=v3] .noel-voyage-itineraire strong {color: var(--av-encre)}
+html[data-version=v3] .noel-voyage-avance progress {accent-color: #0674ae}
+html[data-version=v3] .noel-ui :is(.noel-voyage-tampon,.noel-voyage-animal,.noel-voyage-culture) {border-color: #c5dce7; color: var(--av-encre)}
+html[data-version=v3] .noel-ui .noel-voyage-tampon.acquis {background: #fff1be; border-color: #dda745}
+html[data-version=v3] .theme-grille .theme-option {background: #fff; border-color: #dbe3da; box-shadow: 0 3px 0 #e4e6d7}
+html[data-version=v3] .theme-grille .theme-option:is(:has(input:checked),.selectionne) {background: #fff3cc; border-color: #eeb736; box-shadow: 0 3px 0 #ba7d20}
+html[data-version=v3] .theme-option .theme-coche {background: var(--av-encre); color: var(--av-or)}
+html[data-version=v3] .theme-option .theme-nom {color: var(--av-encre)}
+html[data-version=v3] .theme-option .theme-description {color: #3a586d}
+
+/* La carte, ses repères et les commandes tiennent côte à côte au tableau. */
+@media(min-width:881px) {
+  html[data-version=v3] #layer>.carte-monde.arrivee-geo {
+    display: grid;
+    grid-template-columns: minmax(0,3fr) minmax(193px,1fr);
+    gap: clamp(10px,1.3vw,18px);
+    align-items: center;
+  }
+  html[data-version=v3] #layer>.carte-monde.arrivee-geo>* {margin: 0}
+  html[data-version=v3] .arrivee-geo .geo-infos {flex-direction: column; gap: 8px; align-self: stretch}
+  html[data-version=v3] .arrivee-geo .geo-infos span {display: grid; align-content: center; min-width: 0}
+  html[data-version=v3] .arrivee-geo :is(.geo-question,.centre) {grid-column: 1/-1}
+  html[data-version=v3] .arrivee-geo .geo-statut {text-align: right; text-wrap: balance}
+  html[data-version=v3] .arrivee-geo .geo-question {max-width: none}
+}
+@media(min-width:881px) and (max-height:800px) {
+  html[data-version=v3] #layer>.carte:is(.carte-monde,.postale-carte,.decouverte-escale) {padding: 15px 20px 19px}
+  html[data-version=v3] #layer>.carte.correction-carte>:not(.fermer) {margin-block: 9px}
+  html[data-version=v3] .correction-exemple {grid-template-columns: minmax(155px,26%) minmax(0,1fr)}
+  html[data-version=v3] .correction-exemple .carte-modele {line-height: 1.28; padding: 14px 18px}
+  html[data-version=v3] .carte-modele p {margin-bottom: 6px}
+  html[data-version=v3] .carte-monde .case {min-height: 68px}
+}
+
+/* La présentation étroite garde les commandes accessibles au doigt. */
+@media(max-width:850px) {
+  html[data-version=v3] .carte-monde .passeport {grid-template-columns: repeat(5,minmax(0,1fr))}
+  html[data-version=v3] .carte-monde .case {min-height: 76px}
+  html[data-version=v3] .carte-monde .av-vues button {min-height: 44px}
+  html[data-version=v3] .ile-tresor .ile-carnet {padding: 14px}
+}
+@media(max-width:650px) {
+  html[data-version=v3] .ile-tresor:not(.ile-noel) .ile-entete {background-image: none}
+  html[data-version=v3] .ile-carte .ile-carte-legende {left: 7px; bottom: 6px; padding: 3px 8px; font-size: .79rem}
+  html[data-version=v3] .panneau>.carte:is(.carte-monde,.coffre-panneau,.noel-panneau,.theme-panneau)>.panneau-entete {gap: 8px; padding-block: 7px 10px}
+  html[data-version=v3] .panneau :is(.carte-monde,.coffre-panneau,.noel-panneau,.theme-panneau)>.panneau-entete h2 {font-size: clamp(1.2rem,5.3vw,1.55rem)}
+  html[data-version=v3] .panneau :is(.carte-monde,.coffre-panneau,.noel-panneau,.theme-panneau)>.panneau-entete .fermer {font-size: .95rem; padding-inline: .62em}
+  html[data-version=v3] .panneau .carte-monde:has(#c-corps)>.note:has(.etoiles) {padding: 12px 14px}
+  html[data-version=v3] .carte-monde:has(#c-corps)>.note:has(.etoiles) {background-image: none}
+  html[data-version=v3] .carte-monde .passeport {grid-template-columns: repeat(4,minmax(0,1fr))}
+  html[data-version=v3] .carte-monde .case {min-height: 74px; padding-inline: 3px}
+  html[data-version=v3] .carte-monde .case .v {font-size: .8rem; hyphens: auto}
+  html[data-version=v3] #c-tabs {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4px}
+  html[data-version=v3] #c-tabs button {font-size: .89rem; padding: 5px 4px; min-height: 50px}
+  html[data-version=v3] .av-vues button {flex: auto; padding-inline: .45em}
+  html[data-version=v3] .av-vues .note {flex-basis: 100%; margin-bottom: 5px!important}
+  html[data-version=v3] .av-atlas:not(.av-zoom) .monde text {visibility: hidden}
+  html[data-version=v3] .av-ports button {min-height: 44px}
+  html[data-version=v3] .coffre-categorie>summary {padding: 8px; gap: 7px}
+  html[data-version=v3] .coffre-categorie .coffre-categorie-apercu {width: 42px; height: 45px}
+  html[data-version=v3] .coffre-categorie .coffre-categorie-nom strong {font-size: 1.05rem}
+  html[data-version=v3] .coffre-categorie>.coffre-collection {padding: 0 8px 10px}
+  html[data-version=v3] .coffre-categorie .coffre-objet {padding-inline: 5px}
+  html[data-version=v3] .coffre-reserve .coffre-regle {line-height: 1.33}
+  html[data-version=v3] .coffre-reserve>.coffre-dessin {align-self: start}
+  html[data-version=v3] .coffre-reserve .coffre-note {font-size: .88rem}
+  html[data-version=v3] .noel-voyage-atlas {padding: 10px}
+  html[data-version=v3] .noel-panneau .noel-indices-coffre header {position: static}
+  html[data-version=v3] #layer .decouverte-illustration {height: 215px}
+  html[data-version=v3] :is(.postale-carte,.arrivee-geo,.decouverte-escale) .centre {display: grid; grid-template-columns: minmax(0,1fr); gap: 11px}
+}
+@media(max-width:420px) {
+  html[data-version=v3] .carte-monde .passeport {grid-template-columns: repeat(3,minmax(0,1fr))}
+  html[data-version=v3] .carte-monde .case .v {font-size: .86rem}
+}
+@media(max-width:350px) {
+  html[data-version=v3] .panneau :is(.carte-monde,.coffre-panneau,.noel-panneau,.theme-panneau)>.panneau-entete h2::before {display: none}
+  html[data-version=v3] #c-tabs {grid-template-columns: minmax(0,1fr)}
+  html[data-version=v3] #c-tabs button {min-height: 44px}
+}
+@media(prefers-reduced-motion:reduce) {
+  html[data-version=v3] :is(.passeport .case,.passeport .tp,.timbre-cadre .tampon,.theme-option,.flotte-demo-mer img,.noel-porte) {animation: none; transition: none}
+}

@@ -1,0 +1,85 @@
+/* Même traitement dans l’album, la carte postale et les rappels. On ne
+   sélectionne que les illustrations du jeu, jamais les photos documentaires. */
+html[data-version=v3] img:is(
+  [src^="img/escale0"][src$=".webp"],
+  [src^="img/escale1"][src$=".webp"],
+  [src^="img/escale2"][src$=".webp"],
+  [src^="img/noel-case-"],
+  [src="img/noel-courrier.webp"],
+  [src="img/noel-islande.webp"],
+  [src="img/noel-laponie.webp"],
+  [src="img/noel-pole-nord.webp"],
+  [src^="img/noel-animal-"]
+) {filter:url("#v3-carnet")}
+
+html[data-version=v3] svg.matelot {
+  filter:url("#v3-figurine") drop-shadow(0 2px 0 #12366440);
+}
+html[data-version=v3] .album .vignette.ok {position:relative}
+html[data-version=v3] .album .vignette.ok::before {
+  content:"";
+  pointer-events:none;
+  position:absolute;
+  z-index:1;
+  inset:0 0 auto;
+  aspect-ratio:1;
+  border-radius:13px 13px 0 0;
+  box-shadow:inset 0 0 0 2px #fffada,inset 0 0 0 3px #8e500757;
+}
+
+/* Miniatures et agrandissements partagent le même dessin à toute échelle. */
+html[data-version=v3] .flotte-demo .flotte-demo-mer,
+html[data-version=v3] .theme-grille .theme-option[data-theme-option] .theme-apercu {
+  background:#68cffa var(--v3-horizon) center/100% 100% no-repeat;
+}
+html[data-version=v3] .flotte-demo-mer::after,
+html[data-version=v3] .theme-option .theme-apercu::before,
+html[data-version=v3] .theme-option .theme-apercu::after {content:none}
+
+html[data-version=v3] .flotte-demo-mer img[data-theme-preview],
+html[data-version=v3] .theme-grille .theme-option[data-theme-option] img.theme-apercu-bateau {
+  height:93%;
+  width:96%;
+  object-fit:contain;
+  opacity:1;
+  filter:none;
+}
+html[data-version=v3] .theme-option[data-theme-option] img.theme-apercu-bateau {bottom:3%}
+html[data-version=v3] .theme-option .theme-icone {
+  font-size:0;
+  background:#fffbe8 var(--v3-insigne) center/85% no-repeat;
+  border:1px solid #fff;
+  border-radius:50%;
+}
+html[data-version=v3] #layer .flotte-demo .flotte-demo-themes button.btn {
+  background-image:var(--v3-insigne);
+  background-size:21px;
+  background-repeat:no-repeat;
+  background-position:7px center;
+  padding-left:30px;
+}
+html[data-version=v3] .flotte-demo-themes [data-go^="flotte-theme-"]::first-letter {font-size:0}
+html[data-version=v3] .flotte-demo-zoom .flotte-demo-agrandir {
+  bottom:4px;
+  right:4px;
+  background:#0f396e;
+  color:#fff9dd;
+  padding:4px 8px;
+}
+html[data-version=v3] .ile-tresor :is(img.ile-navire,.ile-noms-vote>img) {
+  filter:drop-shadow(0 5px 0 #0e487944);
+}
+@media (max-width:1024px) {
+  html[data-version=v3] .flotte-demo-zoom .flotte-demo-agrandir {
+    font-size:0;
+    top:4px;
+    bottom:auto;
+    width:24px;
+    height:24px;
+    padding:0;
+  }
+  html[data-version=v3] .flotte-demo-zoom .flotte-demo-agrandir::after {content:"↗"; font:800 16px/24px var(--display)}
+}
+@media (max-width:600px) {
+  html[data-version=v3] .theme-grille .theme-option:last-of-type .theme-icone {display:none}
+}

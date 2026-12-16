@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="256 0 128 128">
+<!-- Trois vignettes de 128 unités. Les boutons du tableau et du téléphone partagent la planche. -->
+<g id="boussole" stroke-linejoin="round">
+  <!-- Carte pliée et rose à huit pointes, avec le même losange que le brigantin -->
+  <path fill="#623720" d="M5 87 27 37l27-5 41 9 23 35-8 39-35-5-25 12-39-9 5-24z"/>
+  <path fill="#ffdc84" d="m9 85 22-44 66 8 17 26-8 35-31-5-23 13-38-9 6-24z"/>
+  <path fill="#fff3bc" d="m9 85 21-45 21 5 1 66-37-8 5-19zm66 19 5-42 33 12-8 30z"/>
+  <path fill="#d49448" d="m21 100 19-4 12 15-37-8zm55 3 2-17 19-9 3 12z"/>
+  <path fill="none" stroke="#dc4f2c" stroke-dasharray="5 5" stroke-width="3" d="M23 90q16 22 49 6t27-5"/>
+  <path d="m91 98 15-12m-13 0 11 13" stroke="#b93020" stroke-width="4"/>
+  <g transform="rotate(18 60 59)">
+    <path d="M51 24C24 10 16 34 3 34c8 2 14 2 21 0l-9 10c17-3 15-14 40-12Z" fill="#931e20"/>
+    <path d="M55 22C35 4 25 27 4 22l13 7-9 5c20 0 25-16 46-5" fill="#f13b26"/>
+    <circle cx="60" cy="14" r="11" fill="none" stroke="#542717" stroke-width="6"/>
+    <circle cx="60" cy="13" r="10" fill="none" stroke="#ffbb27" stroke-width="5"/>
+    <path d="M54 19h12v10H54z" fill="#ffcc3e" stroke="#75361b" stroke-width="2"/>
+    <circle cx="60" cy="66" r="44" fill="#82321a" stroke="#4b2618" stroke-width="3"/>
+    <circle cx="60" cy="62" r="44" fill="#ffca37" stroke="#833a11" stroke-width="2"/>
+    <path fill="#ffef82" d="M18 61A42 42 0 0 1 79 25L54 64Z"/>
+    <path fill="#e17d12" d="m37 97 41-65 12 2q20 23 3 55L71 103z"/>
+    <circle cx="60" cy="62" r="35.5" fill="#006f7c" stroke="#9e4c15" stroke-width="3"/>
+    <path fill="#073c57" d="M26 62a34 34 0 0 1 68 0Q73 25 26 74Z"/>
+    <circle cx="60" cy="62" r="27" stroke="#31bcc3" stroke-width="2" fill="none"/>
+    <path fill="#ffbd3c" d="m34 36 26 14 26-14-14 26 14 26-26-14-26 14 14-26Z"/>
+    <path fill="#fff5c3" d="m60 23 8 31 31 8-31 8-8 31-8-31-31-8 31-8Z" stroke="#213e4a" stroke-width="1.5"/>
+    <path fill="#53b7af" d="M21 62h39l-8 8Zm39 0h39l-31 8Zm0 0v39l-8-31Z"/>
+    <path fill="#fc4627" d="m60 17 9 37-9 8-9-8Z"/>
+    <path fill="#a22120" d="m60 17 9 37-9 8Z"/>
+    <circle cx="60" cy="62" r="7" fill="#ffb726" stroke="#733b1d" stroke-width="2"/>
+    <circle cx="58" cy="60" r="3" fill="#fff6ae"/>
+    <path fill="#fffcce" d="m27 28 3 10 10 2-10 3-3 10-2-10-10-3 10-2Z"/>
+  </g>
+</g>
+<g id="grain" transform="translate(128)">
+  <!-- Rouleaux du nuage et contre-courants blancs -->
+  <path fill="#252258" d="M22 66C-6 59 3 23 28 25 37-5 76-5 88 16c27-5 45 29 24 44-1 14-33 21-43 7-14 21-41 13-47-1"/>
+  <path fill="#514794" d="M12 58C0 42 15 24 32 29 38 3 72-3 86 21c21-6 40 14 28 32-1-12-10-17-19-14-13 30-45 11-27-6 11-9 23 6 11 10 3-6-4-7-6-2-1 10 17 8 17-6-1-21-46-17-36 13-17-11-36-5-42 10"/>
+  <path fill="#9183d0" d="M10 44Q14 24 34 30C43 2 72 4 83 21 54 7 37 29 50 40q6 4 7-4l-3 1q-5-6 3-8c11 1 5 24-13 14Q23 27 10 44m75-22c19-7 32 9 30 20q-9-16-26-12Z"/>
+  <path fill="#39377c" d="M8 49q14-14 28-3c11 8 1 18-8 14-6-4-1-10 4-6-1-6-11-6-12 0-3 17 24 15 27 0 8 19-28 25-39-5m88-5c20-12 23 15 7 12q-8-3 0-9c-10-2-13 15 3 14-20 13-37-1-10-17Z"/>
+  <path fill="#0b5996" d="M2 101q24 12 34-4c17-31 39-1 59-15 17-12 31 10 26 20q-8-10-15-6c8 20-23 27-43 23-22-5-43 5-61-18"/>
+  <path fill="#06b9cf" d="M0 94q15 11 34-8c22-20 30 12 59-5 21-14 33 3 31 16-6-11-22-10-27 4-6 19-36 10-55 13 12-8 30-5 29-14-3-14-25-3-20 2q4 4 8-2c-2 17-45 10-59-6"/>
+  <path fill="#edfff8" d="M0 94q18 5 30-9c27-31 42 12 67-8 19-10 32 9 27 20q-8-17-25-9 9 0 10 5C95 89 94 107 77 103l8-6c-13 1-29-24-49-8Q18 106 0 94m103 12q11 0 20-4-7 10-24 10Zm-98 5q16 6 27 3-6 9-27-3"/>
+  <path fill="#703621" d="m58 37 41-4-26 29 20-4-56 67 13-45-21 5z"/>
+  <path fill="#ffb319" d="m59 36 36-4-30 34 22-5-46 57 13-42-21 5Z"/>
+  <path fill="#fff77a" d="m60 36 25-3-30 38 18-2-29 40 10-33-20 5Z"/>
+  <path fill="#fffbec" d="m15 17 11-1 2-12 3 12 11 1-11 3-3 10-2-10Zm74 83 4 6 7 3-8 2-2 8-3-8-6-2 6-2Z"/>
+  <path fill="#21a3ca" d="M20 70Q21 84 11 83 5 79 20 70m90-9q1 14-9 12-5-3 9-12"/>
+</g>
+<g id="tresor" transform="translate(256)" stroke-linejoin="round">
+  <path fill="#eead35" d="M2 102q7-15 47-16l41-4q22-4 35 15-8 15-45 15-57 8-78-10"/>
+  <path fill="#fff09c" d="M3 99q39-28 119-8l-14 5 4 4q-58 17-109-1"/>
+  <path d="M17 92q-1-37 18-63l4-1Q24 62 32 94Z" fill="#99411b"/>
+  <path d="M20 86q3-25 7-30l-5 6 4-15 8-12-7 20-2 12 1 21Z" fill="#f2a035"/>
+  <path fill="#08745b" d="M35 32Q28 5 61 2L42 25Q65 9 77 34L56 30l-6-7 2 7-12 3Q20 36 8 58 5 33 24 30l-22 3Q13 7 35 32"/>
+  <path fill="#7ecc32" d="M35 28Q35 7 61 2 43 7 35 28M2 33q15-24 32-6Q19 22 2 33m6 22q3-24 26-24Q17 39 8 55m34-30q19-16 34 6-17-10-34-6"/>
+  <!-- Coffre de teck et ferrures découpées -->
+  <g id="couvercle">
+    <path fill="#90321a" stroke="#492639" stroke-width="3.3" d="M38 66 24 34q-3-18 17-19l51 7q13 4 18 37L89 76Z"/>
+    <path fill="#fbb83a" d="M35 64 25 31q1-18 19-14 7 1 10 7L42 49l52-9-5-16q17 7 19 34L75 71Z"/>
+    <path fill="#582039" d="M40 59 31 32q-1-8 7-8l42 6 10 27Z"/>
+    <path fill="#d5521a" d="m49 20 39 5 8 9-41-6Z"/>
+    <path fill="#ffea68" d="M24 33q2-22 21-16L77 22 41 20Q31 20 24 33"/>
+  </g>
+  <g id="butin">
+    <path fill="#ffb41f" stroke="#a44c12" stroke-width="2" d="M26 65Q20 46 41 47q0-12 14-8 17-14 27 2 15-4 18 9l12 13-43 21Z"/>
+    <path fill="#fff386" d="M24 61q0-14 16-9l7-9 10 7 23-11 2 13-22 12Z"/>
+    <path fill="#00b6bb" stroke="#084d65" stroke-width="2" d="m55 46 5-14 15-2 8 11-5 21-15 1Z"/>
+    <path fill="#9cfff1" d="m56 45 5-12 14-2-7 7-2 11Z"/>
+    <path fill="#08758e" d="m73 38 9 3-5 20-10-1Z"/>
+    <path fill="#f14532" d="m29 54 11-9 10 5v13L37 68Z"/>
+  </g>
+  <path fill="#88351c" stroke="#522332" stroke-width="3" d="M23 56 85 63l29-15-5 53-32 19-47-12Z"/>
+  <path fill="#dc551c" d="m31 66 45 6-2 38-41-9Z"/>
+  <path fill="#942722" d="m35 78 44 6v3Zm-2 11 43 8-2 3Z"/>
+  <path fill="#fbb92d" d="m24 56 60 6 30-14-1 10-4 2-3 35 4-1-1 7-32 18-47-11-1-8 6 1-4-35-6-1Zm15 11 3 36 26 6 3-38Zm52 1-3 37 11-6 3-36Z" fill-rule="evenodd"/>
+  <path fill="#fff17c" d="M24 56 85 62l29-14-27 19-8 5 1-7-52-5Zm7 43 46 11-2 3-44-11Z"/>
+  <path fill="#b56610" d="m84 68-4 48 28-16 1-6-22 13 3-38 12-7-3 37 6-3 4-37Z"/>
+  <path d="M49 66 69 69 67 89 51 86Z" fill="#ffdc3a" stroke="#8f4421" stroke-width="2"/>
+  <path fill="#562438" d="M57 77q-6-9 3-8 7 3 1 9l1 6-7-1Z"/>
+  <path fill="#fffce1" d="m13 43 11-3 3-13 3 13 12 3-12 2-3 12-3-12Zm75-8 10-3 2-11 3 11 11 3-11 3-3 12-2-12Z"/>
+</g></svg>

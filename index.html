@@ -661,6 +661,40 @@ body{box-sizing:border-box;padding:env(safe-area-inset-top,0px) env(safe-area-in
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--nuit);z-index:100;pointer-events:none}
 img{max-width:100%}
 </style>
+<script>
+/* Seule la préférence d'affichage est propre à chaque appareil.
+   Les deux versions gardent la même origine, la même classe et la même liaison. */
+(() => {
+  const cle = "bateau-ecole-version";
+  let version = new URLSearchParams(location.search).get("version");
+  if (version !== "1" && version !== "3") {
+    try { version = localStorage.getItem(cle); } catch {}
+  }
+  const active = version === "3" || (version !== "1" &&
+    !!(window.Capacitor?.isNativePlatform?.() || window.BATEAU_LOCAL));
+  document.documentElement.dataset.version = active ? "v3" : "v1";
+  window.VersionJeu = {
+    active,
+    choisir(n) {
+      if (n !== 1 && n !== 3) return;
+      try { localStorage.setItem(cle, String(n)); } catch {}
+      const cible = new URL(location.href);
+      cible.searchParams.set("version", n);
+      location.replace(cible);
+    }
+  };
+  if (active) {
+    document.querySelector('meta[name="theme-color"]').content = "#073b76";
+    for (const nom of ["accueil", "tableau", "aventures", "telephone", "portraits"]) {
+      const css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = "v3/" + nom + ".css";
+      document.head.append(css);
+    }
+  }
+})();
+
+</script>
 </head>
 <body>
 <div id="app">
@@ -1894,7 +1928,7 @@ const Autonome = (() => {
       })().catch(e=>{ console.error("liaison", e); return null; });
       return promesse;
     }
-    const lienWeb = c => WEB + "#lien=" + (c||code);
+    const lienWeb = c => WEB + (window.VersionJeu?.active ? "?version=3" : "") + "#lien=" + (c||code);
     return { ouvre, code:()=>code, normalise, WEB, lienWeb,
       async fixe(c){ c = normalise(c); if (!c) return false; if (Serveur && c!==code && Serveur.infos().actif) await Serveur.arrete().then(()=>Stock.set("bateau-ecole-serveur","1")); await Stock.set(CLE, c); return true; },
       async oublie(){ await Stock.del(CLE); },
@@ -8932,6 +8966,13 @@ window.Themes = (() => {
   const get = id => parId.get(id===undefined ? etat.id : id);
   function image(nom,id){
     const affiche=id===undefined;
+    if(window.VersionJeu?.active){
+      if(nom==="perroquet-salut") return "v3/illustrations/kiko.svg";
+      if(nom==="perroquet-tempete" || nom==="perroquet-bravo") return "v3/illustrations/"+nom.replace("perroquet","kiko")+".svg";
+      if(affiche && nom==="bateau") return "v3/illustrations/navire.webp";
+      if(affiche && nom==="bateau-dessus") return "v3/illustrations/dessus.webp";
+      if(affiche && nom==="ciel") return "v3/illustrations/large.webp";
+    }
     if(!valide(id))id=etat.id;
     // Pendant les défis de l’île, Kiko garde le même costume que sur la carte.
     if(affiche && /^perroquet-(salut|bravo|tempete)$/.test(nom) && window.IleTresor?.enNoel())id="noel";
@@ -9875,7 +9916,8 @@ async function useCap(name){
 }
 const IMG = {};
 ["ciel-orage","soleil","nuage1","nuage2","nuage3","bateau-calme","orage1","orage2","vague-claire","vague-foncee",
- "port","ile","rocher1","rocher2","rocher3","bouteille"].forEach(n=>{ const i=new Image(); i.decoding="async"; i.src=`img/${n}.webp`; IMG[n]=i; });
+ "port","ile","rocher1","rocher2","rocher3","bouteille"].forEach(n=>{ const i=new Image(); i.decoding="async"; const objet=window.VersionJeu?.active && (n==="bouteille" || n.startsWith("rocher"));
+   i.src=objet?`v3/illustrations/${n.replace(/[123]$/,"")}.svg`:`img/${n}.webp`; IMG[n]=i; });
 function imagesTheme(){
   ["ciel","bateau","bateau-dessus"].forEach(n=>{ const i=new Image(); i.decoding="async"; i.onerror=()=>{if(i.getAttribute("src")===window.NoelImages?.src(n))NoelImages.indisponible(n);}; i.src=Themes.image(n); IMG[n]=i; });
 }
@@ -9958,6 +10000,11 @@ const Mer = (() => {
     // Chaque thème conserve son ciel ; le thème de base retrouve soleil et nuages animés.
     const theme=Themes.get(), original=theme.id==="base";
     const noel=!!window.Noel?.actif?.();
+    // Même horloge, même géométrie des questions et du combat pour les deux rendus.
+    if(window.Voyage3D?.traversee({cv,g,W,H,st,mer,s,combat,now,theme,noel,port,etiquette})){
+      requestAnimationFrame(frame);
+      return;
+    }
     g.fillStyle=theme.scene.sky; g.fillRect(0,0,W,H);
     couvre(IMG.ciel,1,true); couvre(IMG["ciel-orage"],o);
     const sol=Math.max(70,Math.min(W,H)*.16);
@@ -10925,6 +10972,7 @@ const MiniJeu = (() => {
     return {cv,g,hud,W:r.width,H:r.height,fin(){cv.remove();hud.remove();}};
   }
   function fondEau(g,W,H,t){
+    if(window.Voyage3D) return Voyage3D.lagon(g,W,H,t);
     const gr=g.createLinearGradient(0,0,0,H); gr.addColorStop(0,"#151E47"); gr.addColorStop(1,"#102F58"); g.fillStyle=gr; g.fillRect(0,0,W,H);
     g.strokeStyle="rgba(196,178,239,.3)"; g.lineWidth=3;
     for(let y=30;y<H;y+=46){ g.beginPath(); for(let x=-40;x<W+40;x+=20){ const xx=x-((t*120)%40); g.lineTo(xx,y+Math.sin((xx+y)/30+t*2)*5); } g.stroke(); }
@@ -16286,6 +16334,14 @@ const Accueil = (() => {
   }
 
   /* ---------- lancer une activité ---------- */
+  function boutonVersion(parent){
+    if (!window.VersionJeu || VersionJeu.active || !parent) return;
+    const bouton = document.createElement("button");
+    bouton.className = "btn petit jaune";
+    bouton.textContent = "Découvrir la V3";
+    bouton.onclick = ()=>VersionJeu.choisir(3);
+    parent.append(bouton);
+  }
   function ouvreActivite(id, aDistance){
     const a = ACTIVITES.find(x=>x.id===id); if (!a || a.bientot) return;
     if (id==="pavillons"){
@@ -16314,7 +16370,7 @@ const Accueil = (() => {
       // Les rectangles couvrent aussi les boutons d'un dialog en top layer.
       const libelle = b => b.textContent.trim() || b.getAttribute("aria-label") || "";
       const commandes = cible => [...cible.querySelectorAll(estIndice(cible)?'[data-go="noel-fermer-indice"]':'[data-go]')]
-        .filter(b=>b.getClientRects().length && !b.disabled && libelle(b));
+        .filter(b=>(b.getClientRects().length || b.closest("[data-commandes]")) && !b.disabled && libelle(b));
       const lis = () => {
         if(courant!=="scr-tbi")return [];
         const cible=zone();
@@ -16406,6 +16462,7 @@ const Accueil = (() => {
         </div>
         <p class="aa-pied">Pas de compte, pas de publicité : les prénoms restent sur tes appareils.<br>Les messages entre le téléphone et l'écran sont chiffrés.</p>
       </div>`;
+    boutonVersion(s.querySelector(".aa-pied"));
     s.onclick = e=>{
       const a = e.target.closest("[data-act]"); if (a){ ouvreActivite(a.dataset.act); return; }
       const v = e.target.closest("[data-v]"); if (!v) return;
@@ -16614,6 +16671,7 @@ const Accueil = (() => {
           ${a.id==="bateau"?`<div class="ec-equipage">${perro("salut")}<img data-theme-image="bateau" src="${imgAct(a)}" alt=""></div>`:`<img src="${imgAct(a)}" alt="">`}
           <b>${esc(a.nom)}</b><em data-etat="${a.id}"></em><i class="go">${a.bientot?"Bientôt":"Jouer"}</i></button>`).join("")}
       </div></div><div class="mer"></div><div class="mer2"></div>`;
+    boutonVersion(s.querySelector(".ec-haut"));
     s.onclick = e=>{ if (e.target.closest("#ec-theme")){ Themes.ouvre(); return; } const a = e.target.closest("[data-act]"); if (a) ouvreActivite(a.dataset.act); const p = e.target.closest("#ec-tel"); if (p && !tbiVuTel){ if (!tbiLance){ tbiLance = true; lanceTBI(); ajouteMaisonTBI(); montre("aa-ecran"); } ongletR = "tel"; montre("scr-tbi"); ouvreReglages(); } };
     const p = s.querySelector('[data-etat="pavillons"]'); if (p) p.textContent = "Tables, additions et soustractions";
     const e = s.querySelector('[data-etat="bateau"]'); if (e) e.textContent = await etatBateau();
@@ -16671,7 +16729,8 @@ const Accueil = (() => {
         room.on("cmd", m=>{ const d = m.data||{}; if (d.a!=="activite") return; // le téléphone choisit l'activité, sauf en pleine partie
           const libre = courant==="aa-ecran" || (courant==="pv-ecran" && !Pavillons.occupe()) || (courant==="scr-tbi" && typeof enJeu!=="undefined" && !enJeu);
           if (libre && !(courant==="pv-ecran" && d.id==="pavillons") && !(courant==="scr-tbi" && d.id==="bateau")) ouvreActivite(d.id, true); }); }
-      ecran();
+      if (window.VersionJeu?.active) ouvreActivite("bateau");
+      else ecran();
     } else {
       if (room){ room.presence({role:"scanner"}).catch(()=>{});
         room.onPeers(ch=>{ tbiVu = ch.peers.some(p=>p.presence && p.presence.role==="tbi"); dessineEcran(); });
@@ -18157,6 +18216,16 @@ function lanceTel(){ $("#scr-choix").hidden=true; $("#scr-tel").hidden=false; wi
   if (window.speechSynthesis) speechSynthesis.getVoices();
 })();
 
+</script>
+<script>
+if (VersionJeu.active) {
+  for (const nom of ["mer", "accueil", "tableau", "aventures", "telephone", "portraits"]) {
+    const script = document.createElement("script");
+    script.async = false;
+    script.src = "v3/" + nom + ".js";
+    document.body.append(script);
+  }
+}
 </script>
 </body>
 </html>

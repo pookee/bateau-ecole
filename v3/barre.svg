@@ -1,0 +1,11 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <g id="axe">
+    <path d="M29 5a3 3 0 1 1 6 0l-2 7 1 16h-4l1-16zM29 59a3 3 0 0 0 6 0l-2-7 1-16h-4l1 16z" fill="#ffb823"/>
+    <path fill="#fff394" d="M30 4q1-3 4-1l-1 2-2 1zM30 58l3 2-3 1z"/>
+  </g>
+  <use href="#axe" transform="rotate(45 32 32)"/><use href="#axe" transform="rotate(90 32 32)"/><use href="#axe" transform="rotate(135 32 32)"/>
+  <g stroke-width="6" fill="none"><circle cx="32" cy="33" r="21" stroke="#a64719"/><circle cx="32" cy="31" r="21" stroke="#ffbb27"/></g>
+  <path fill="#fff498" d="M8 32A24 24 0 0 1 50 16Q19 3 8 32"/>
+  <circle cx="32" cy="32" r="9" stroke="#ffdc49" stroke-width="3" fill="#006c87"/>
+  <path fill="#ffef9f" d="m32 25 2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+</svg>
