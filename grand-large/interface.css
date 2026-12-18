@@ -2233,6 +2233,20 @@ body.v2-tel {
  #aa-ecran .ec-tuile em{max-width:90vw}
 }
 
+/* Le bandeau habituel contient déjà un voilier peint sur la mer. */
+.v2-tel .aa-tete:has(.bat[src*="/navire-"][src$="-noel.webp"]) {
+  background-image:linear-gradient(90deg,#003a84cd,#04387885 33%,transparent 64%),
+    linear-gradient(0deg,#074079,transparent 33%),url(illustrations/noel/baie.webp);
+}
+.v2-tel .aa-tete .bat[src*="/navire-"][src$="-noel.webp"] {
+  display:block;
+  width:36%;
+  height:min(68%,100% - 55px);
+  object-fit:contain;
+  object-position:center bottom;
+  right:2%;
+  bottom:max(22%,45px);
+}
 /* Les boutons du calendrier gardent leur contraste au survol, même sur le tableau. */
 .noel-ui .noel-calendrier .noel-actions .btn:not(.prim):enabled:hover {
   color: white;

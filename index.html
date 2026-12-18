@@ -844,9 +844,12 @@ window.AttachesV2 = (() => {
 
   const supports={dauphin:[.17,.95],"proue-hippocampe":[.29,.94],"proue-dragon":[.27,.93],"proue-phoque":[.44,.94]};
   return {
-    // L'événement de Noël conserve le voilier turquoise à tous les grades.
-    // Seules les variantes explicites de la flotte ont un gréement de Noël.
-    bateau:(niveau,theme,source="")=>source.endsWith("/noel-bateau.webp")?classique:(attaches[theme]||attaches.base)[niveau],
+    // L'île de Noël change le gréement affiché sans changer le thème enregistré.
+    bateau(niveau,theme,source=""){
+      if(source.endsWith("/noel-bateau.webp"))return classique;
+      if(source.endsWith("-noel.webp"))return attaches.noel[niveau];
+      return (attaches[theme]||attaches.base)[niveau];
+    },
     broche:(pose,theme,source)=>(source.includes("noel-perroquet")?posesKiko.noel:posesKiko[theme]||posesKiko.base)[pose],
     supports
   };
@@ -9043,12 +9046,16 @@ window.Navires = (() => {
     if(window.VersionJeu?.v2)return AttachesV2.bateau(borne(n),theme(id),arguments.length?"":Themes.image("bateau"));
     return (!n&&petitCap[id])||amarrages[borne(n)];
   }
-  let dernier=-1,dernierTheme="";
+  let dernier=-1,dernierTheme="",derniereImage="";
   function actualise(){
-    const n=niveau(),id=theme(),change=n!==dernier||id!==dernierTheme;
-    dernier=n;dernierTheme=id;
+    const n=niveau(),id=theme(),bateau=Themes.image("bateau");
+    const change=n!==dernier||id!==dernierTheme||bateau!==derniereImage;
+    dernier=n;dernierTheme=id;derniereImage=bateau;
     document.documentElement.dataset.navire=liste[n].id;
-    document.querySelectorAll('img[data-theme-image="bateau"],img[data-theme-image="bateau-dessus"]').forEach(im=>{const src=window.VersionJeu?.v2?Themes.image(im.dataset.themeImage):image(n,theme(),im.dataset.themeImage==="bateau-dessus");if(im.getAttribute("src")!==src)im.src=src;});
+    document.querySelectorAll('img[data-theme-image="bateau"],img[data-theme-image="bateau-dessus"]').forEach(im=>{
+      const src=im.dataset.themeImage==="bateau"?bateau:Themes.image("bateau-dessus");
+      if(im.getAttribute("src")!==src)im.src=src;
+    });
     document.querySelectorAll('.theme-option[data-theme-option] img[data-theme-preview]').forEach(im=>{const src=image(n,im.closest("[data-theme-option]").dataset.themeOption);if(im.getAttribute("src")!==src)im.src=src;});
     if(change)window.dispatchEvent(new CustomEvent("navirechange",{detail:{niveau:n,navire:liste[n]}}));
   }
@@ -9187,7 +9194,16 @@ window.Themes = (() => {
     }
     if(!valide(id))id=actuel();
     if(window.VersionJeu?.v2 && affiche && nom==="ciel" && window.Noel?.actif?.())id="noel";
-    if(window.VersionJeu?.v2 && affiche && nom==="bateau-dessus" && window.Noel?.actif?.())return Navires.imageDessus(0,"base");
+    if(affiche && (nom==="bateau" || nom==="bateau-dessus") && window.Noel?.actif?.()){
+      // Dès le baptême, conserver le navire de l'île, même après une reconnexion.
+      // Un grade gagné avant cette campagne ne suffit pas à remplacer le voilier.
+      const periode=Expeditions.periode(new Date(NoelDonnees.fin+"T12:00:00"));
+      const niveau=Navires.niveau();
+      if(niveau && S.expeditions?.acquis?.[periode.cle]?.niveau===niveau){
+        return Navires.image(niveau,"noel",nom==="bateau-dessus");
+      }
+      if(nom==="bateau-dessus" && window.VersionJeu?.v2)return Navires.imageDessus(0,"base");
+    }
     // Pendant les défis de l’île, Kiko garde le même costume que sur la carte.
     if(affiche && /^perroquet-(salut|bravo|tempete)$/.test(nom) && window.IleTresor?.enNoel())id="noel";
     // L'aventure de Noël habille temporairement la vue, jamais le choix enregistré.
